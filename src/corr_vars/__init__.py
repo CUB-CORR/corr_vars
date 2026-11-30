@@ -1,6 +1,6 @@
 """corr_vars - Build clinical study cohorts from ICU and hospital data sources."""
 
-__version__ = "2.1.1"
+__version__ = "2.2.0"
 __author__ = "Moritz Thiele"
 
 import contextlib
