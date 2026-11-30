@@ -27,6 +27,7 @@ from tqdm.contrib.logging import logging_redirect_tqdm
 import corr_vars.sources as loader
 from corr_vars import __, logger, utils
 from corr_vars.core.change_tracker import ChangeTrackerContext, ChangeTrackerPipeline
+from corr_vars.core.codebook import DEFAULT_MIN_COUNT, build_codebook, write_codebook
 from corr_vars.core.file_manager import TemporaryDirectoryManager
 from corr_vars.definitions import (
     CohortDataError,
@@ -2274,6 +2275,49 @@ class Cohort:
     @property
     def stata(self) -> pd.DataFrame | None:
         return self.to_stata()
+
+    def codebook(
+        self,
+        output_dir: str | PathLike[str] | None = None,
+        *,
+        min_count: int = DEFAULT_MIN_COUNT,
+    ) -> dict[str, Any]:
+        """Describe obs and obsm without any patient-level value.
+
+        Per obs column: dtype, n, % missing, n unique, and by kind percentiles
+        (no min/max, only with `min_count` values on each side), level counts
+        (also for numeric columns with few distinct values) or, for datetimes,
+        the month of the percentiles and counts per year. Counts below
+        `min_count` are suppressed without naming the level; ID-like,
+        free-text and date-of-birth columns show missingness only. Per obsm
+        frame, restricted to observations in obs: columns, rows per
+        observation, hours from ``t_eligible`` and the ``value`` /
+        ``value_unit`` distribution. See :mod:`corr_vars.core.codebook`.
+
+        Args:
+            output_dir (str | PathLike[str] | None): When given, also write
+                ``codebook.md`` and ``codebook.json`` there.
+            min_count (int): Smallest count published.
+
+        Returns:
+            dict[str, Any]: The codebook (the content of ``codebook.json``).
+
+        Examples:
+            >>> cohort = Cohort.load("output/cohort.corr3")
+            >>> cohort.codebook("output_agg")
+        """
+        anchor = self.t_eligible if self.t_eligible in self._obs.columns else self.t_min
+        codebook = build_codebook(
+            self._obs,
+            self._obsm,
+            primary_key=self.primary_key,
+            anchor=anchor,
+            min_count=min_count,
+            concept_versions=getattr(self, "concept_versions", None),
+        )
+        if output_dir is not None:
+            write_codebook(codebook, output_dir)
+        return codebook
 
     def to_tableone(
         self,

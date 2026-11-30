@@ -1,0 +1,24 @@
+"""Inclusion and exclusion criteria."""
+
+from __future__ import annotations
+
+import polars as pl
+
+
+def run(cohort, cfg, log):
+    cohort.include(
+        variable="age_on_admission",
+        operation=f">= {cfg.MIN_AGE}",
+        operations_done=f"Age >= {cfg.MIN_AGE} years",
+        label="Adults",
+    )
+    log.info("after age: n = %d", cohort.obs.height)
+
+    cohort.exclude(
+        variable=cfg.T0,
+        operation=pl.col(cfg.T0) > cfg.DATA_CUTOFF,
+        operations_done=f"Admitted after the data cutoff {cfg.DATA_CUTOFF:%Y-%m-%d}",
+        label="Data cutoff",
+    )
+    log.info("after data cutoff: n = %d", cohort.obs.height)
+    return cohort

@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-import os
 import random
 import time
 
 import httpx
 
 from corr_vars import __, logger
+from corr_vars.concepts.credentials import API_KEY_ENV_VAR, resolve_api_key
 from corr_vars.definitions.exceptions import (
     AmbiguousConceptError,
     ConceptNotFoundError,
@@ -22,8 +22,6 @@ from typing import TYPE_CHECKING, Any, Final
 
 if TYPE_CHECKING:
     from corr_vars.concepts.spec import VersionSelector
-
-API_KEY_ENV_VAR: Final[str] = "CORR_CONCEPTS_API_KEY"
 
 DEFAULT_TIMEOUT: Final[httpx.Timeout] = httpx.Timeout(
     connect=5.0, read=30.0, write=30.0, pool=5.0
@@ -51,6 +49,10 @@ PROJECTS_PATH: Final[str] = "/projects"
 #: Listing of every concept in a taxonomy. Project-scoped like the other reads;
 #: the ``taxonomy`` query parameter is optional and the API defaults it.
 CONCEPTS_PATH: Final[str] = "/concepts"
+
+#: The concept browser's table: searches names (typo-tolerant), description
+#: and the three documentation fields, ranked by relevance. Project-scoped.
+TABLE_PATH: Final[str] = "/concepts/table"
 
 #: Keys a project row may carry its name under, in preference order.
 PROJECT_NAME_KEYS: Final[tuple[str, ...]] = ("name", "slug", "key", "project")
@@ -296,6 +298,8 @@ class SourceConcept:
         json (dict[str, Any]): The declarative definition, equivalent to a
             ``vars.json`` entry.
         py (str | None): Bare function source text, or ``None``.
+        py_locked (bool): The API withheld `py` because the key lacks the
+            ``can_read_detail`` permission.
         files (tuple[ConceptFile, ...]): Attached data files.
         version_info (VersionInfo): Provenance of the served definition.
     """
@@ -303,6 +307,7 @@ class SourceConcept:
     source: str
     json: dict[str, Any] = field(default_factory=dict)
     py: str | None = None
+    py_locked: bool = False
     files: tuple[ConceptFile, ...] = ()
     version_info: VersionInfo = field(default_factory=VersionInfo)
 
@@ -321,6 +326,7 @@ class SourceConcept:
             source=source,
             json=dict(payload.get("json") or {}),
             py=payload.get("py"),
+            py_locked=bool(payload.get("py_locked")),
             files=tuple(
                 ConceptFile.from_payload(item) for item in payload.get("files") or ()
             ),
@@ -484,7 +490,8 @@ class ConceptsApiClient:
         base_url (str): Endpoint base URL, e.g. ``"https://concepts.example.edu/api"``.
         project (str): Project name; the API requires it on every read.
         api_key (str | None): Bearer token. Falls back to the
-            ``CORR_CONCEPTS_API_KEY`` environment variable.
+            ``CORR_CONCEPTS_API_KEY`` environment variable, then to
+            ``~/.config/corr/.env`` (see :mod:`corr_vars.concepts.credentials`).
         timeout (httpx.Timeout | float | None): Per-request timeouts.
         max_retries (int): Attempts for transient failures (network errors and
             the retryable status codes in :data:`RETRY_STATUS_CODES`).
@@ -517,11 +524,11 @@ class ConceptsApiClient:
         # Keys read from an environment file or pasted into a notebook routinely
         # carry surrounding whitespace, which the endpoint answers with an
         # opaque 401 rather than anything pointing at the key.
-        resolved_key = (api_key or os.environ.get(API_KEY_ENV_VAR) or "").strip()
+        resolved_key = resolve_api_key(api_key) or ""
         if not resolved_key:
             raise ConceptsApiConfigurationError(
-                "No Concepts API key. Pass Cohort(api_key='...') or set the "
-                f"{API_KEY_ENV_VAR} environment variable."
+                "No Concepts API key. Pass Cohort(api_key='...'), set the "
+                f"{API_KEY_ENV_VAR} environment variable or run `corr login`."
             )
 
         self.base_url = base_url.rstrip("/")
@@ -574,7 +581,7 @@ class ConceptsApiClient:
     def _request(
         self,
         url: str,
-        params: Mapping[str, str],
+        params: Mapping[str, str | list[str]],
         *,
         context: str,
         project_scoped: bool = True,
@@ -586,7 +593,8 @@ class ConceptsApiClient:
             url (str): Endpoint-relative path beginning with ``/``, or an
                 absolute URL served by the API. Query parameters already present
                 on `url` are preserved and `params` is merged on top.
-            params (Mapping[str, str]): Query parameters, without ``project``.
+            params (Mapping[str, str | list[str]]): Query parameters, without
+                ``project``; a list repeats the parameter.
             context (str): Human-readable description used in error messages.
             project_scoped (bool): Whether to attribute the read to this
                 client's project. ``False`` for the routes that answer before a
@@ -998,6 +1006,57 @@ class ConceptsApiClient:
         )
         self._concept_name_cache[key] = names
         return names
+
+    def search(
+        self,
+        query: str,
+        *,
+        taxonomy: str | None = None,
+        status: Sequence[str] = (),
+        source: Sequence[str] = (),
+        types: Sequence[str] = (),
+        page_size: int = 50,
+    ) -> dict[str, Any]:
+        """Search concepts like the concept browser does (``GET /concepts/table``).
+
+        Matches identifiers and display names (separator-insensitive, with a
+        small typo budget), the description and the clinical, implementation
+        and caveat documentation, ranked by relevance. Not the ``py`` or
+        ``json`` definitions.
+
+        Args:
+            query (str): Search term, e.g. ``"lactate"``.
+            taxonomy (str | None): Taxonomy to search, default the API's.
+            status (Sequence[str]): Keep only these ``doc_status`` values.
+            source (Sequence[str]): Keep only concepts configured for these sources.
+            types (Sequence[str]): Keep only concepts of these config types.
+            page_size (int): Rows to return (the API allows up to 200).
+
+        Returns:
+            dict[str, Any]: The first page as served: ``rows`` (``name``,
+            ``types``, ``sources``, ``doc_status``, ``doc_clinical_excerpt``,
+            …), ``total`` and the ``statuses`` / ``sources`` / ``types`` facets.
+
+        Raises:
+            ConceptsApiError: On any API or transport failure, including a body
+                that is not the documented page.
+        """
+        params: dict[str, str | list[str]] = {"q": query, "page_size": str(page_size)}
+        if taxonomy:
+            params["taxonomy"] = taxonomy
+        for key, values in (("status", status), ("source", source), ("type", types)):
+            if values:
+                params[key] = list(values)
+        context = f"the concept search for {query!r}"
+        payload = self._request(TABLE_PATH, params, context=context).json()
+        if not isinstance(payload, Mapping) or not isinstance(
+            payload.get("rows"), list
+        ):
+            raise ConceptsApiError(
+                f"The Concepts API at {self.base_url} answered {context} with a "
+                f"{type(payload).__name__} rather than a page of concepts."
+            )
+        return dict(payload)
 
     def get_history(self, concept_id: str | int) -> list[dict[str, Any]]:
         """Fetch the version history of one concept.

@@ -1,0 +1,38 @@
+# $study_name
+
+Study built with corr-vars on the CORR platform. Use the `corr` skill
+(`.claude/skills/corr/`) for how to write the code.
+
+## Question
+
+<!-- One paragraph: population, exposure, comparator, outcome. -->
+
+## Protocol summary
+
+<!-- Source: protocol/. One line per criterion with threshold, unit and window. -->
+
+| Item | Protocol | Concept | Status |
+|---|---|---|---|
+| Adults | age >= 18 y | `age_on_admission` | implemented |
+
+## Decisions
+
+<!-- Dated, with the reason. Deviations from the protocol go here and into the
+     comment of the constant in config.py. -->
+
+## Open questions / TBD
+
+<!-- Never invent a value for a TBD: list it here and ask. -->
+
+## Running
+
+On the server, from the study root:
+
+```shell
+python -m extraction.main                 # writes output/cohort.corr3 and output_agg/codebook.md
+python -m extraction.main --from 3        # resume from output/checkpoint_02.corr3
+python -m analysis.main                   # writes output_agg/
+```
+
+On the laptop: `corr push`, run the above on the server, `corr pull`.
+`output/` (patient-level) stays on the server; only `output_agg/` comes back.

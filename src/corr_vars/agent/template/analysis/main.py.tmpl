@@ -1,0 +1,40 @@
+"""Analysis: reads output/cohort.corr3 (no credentials needed), writes output_agg/.
+
+    python -m analysis.main [--cohort PATH] [--only NN] [--stop-after NN]
+"""
+
+from __future__ import annotations
+
+import argparse
+
+from corr_vars import Cohort
+
+import config
+from analysis import a01_table1
+from common import get_logger
+
+STEPS = [a01_table1]
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--cohort", default=str(config.COHORT_FILE))
+    parser.add_argument("--only", type=int)
+    parser.add_argument("--stop-after", type=int)
+    parser.add_argument("--log-level", default="INFO")
+    args = parser.parse_args(argv)
+
+    log = get_logger("analysis", args.log_level)
+    config.OUTPUT_AGG_DIR.mkdir(exist_ok=True)
+    cohort = Cohort.load(args.cohort)
+    for number, step in enumerate(STEPS, 1):
+        if args.only is not None and number != args.only:
+            continue
+        log.info("step %02d: %s", number, step.__name__)
+        step.run(cohort, config, log)
+        if number == args.stop_after:
+            break
+
+
+if __name__ == "__main__":
+    main()

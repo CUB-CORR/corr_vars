@@ -1,0 +1,17 @@
+"""Cohort build and time zero."""
+
+from __future__ import annotations
+
+from corr_vars import Cohort
+
+
+def run(cohort, cfg, log):
+    cohort = Cohort(
+        obs_level=cfg.OBS_LEVEL,
+        sources=cfg.SOURCES,
+        project=cfg.PROJECT,
+        api_key=cfg.API_KEY,
+        load_default_vars=False,  # loaded after the filters (s03)
+    )
+    cohort.set_t_eligible(cfg.T0, drop_ineligible=False)
+    return cohort

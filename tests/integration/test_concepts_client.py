@@ -925,3 +925,40 @@ class TestListConceptNames:
         client = make_client(lambda _: httpx.Response(200, json=[concept_row()]))
         client.list_concept_names("corr_v1")
         assert client.__getstate__()["_concept_name_cache"] == {}
+
+
+class TestSearch:
+    def test_queries_the_table_with_filters(self) -> None:
+        seen: list[httpx.Request] = []
+        page = {"rows": [{"name": "blood_lactate"}], "total": 1}
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen.append(request)
+            return httpx.Response(200, json=page)
+
+        result = make_client(handler).search(
+            "lactate",
+            status=["Publication ready"],
+            types=["laboratory", "native_dynamic"],
+        )
+        assert result == page
+        params = seen[0].url.params
+        assert seen[0].url.path.endswith("/concepts/table")
+        assert params["q"] == "lactate"
+        assert params["project"] == "demo"
+        assert params.get_list("type") == ["laboratory", "native_dynamic"]
+        assert params["status"] == "Publication ready"
+        assert "source" not in params
+
+    def test_rejects_other_bodies(self) -> None:
+        client = make_client(lambda _: httpx.Response(200, json=[{"name": "x"}]))
+        with pytest.raises(ConceptsApiError, match="search"):
+            client.search("lac")
+
+
+class TestPyLocked:
+    def test_flag_is_parsed(self) -> None:
+        element = concept_element()
+        element["sources"]["demo_source"].update(py=None, py_locked=True)
+        concept = Concept.from_payload(element)
+        assert concept.sources["demo_source"].py_locked

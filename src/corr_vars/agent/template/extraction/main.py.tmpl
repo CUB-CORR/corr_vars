@@ -1,0 +1,61 @@
+"""Extraction: build the cohort step by step, one protocol section per step.
+
+Run from the study root, on the server:
+
+    python -m extraction.main [--from NN] [--stop-after NN] [--no-checkpoint]
+
+After each step the cohort is saved to ``output/checkpoint_NN.corr3``, so
+``--from NN`` resumes from checkpoint NN-1. The final cohort goes to
+``output/cohort.corr3`` and its codebook to ``output_agg/``.
+"""
+
+from __future__ import annotations
+
+import argparse
+
+from corr_vars import Cohort
+
+import config
+from common import get_logger, preflight
+from extraction import s01_cohort_build, s02_eligibility, s03_baseline
+
+# Ordered; every module exposes run(cohort, cfg, log) -> cohort and nothing else.
+STEPS = [s01_cohort_build, s02_eligibility, s03_baseline]
+
+
+def checkpoint(step: int):
+    return config.OUTPUT_DIR / f"checkpoint_{step:02d}.corr3"
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--from", dest="start", type=int, default=1)
+    parser.add_argument("--stop-after", type=int)
+    parser.add_argument("--no-checkpoint", action="store_true")
+    parser.add_argument("--log-level", default="INFO")
+    args = parser.parse_args(argv)
+
+    log = get_logger("extraction", args.log_level)
+    preflight()
+    config.OUTPUT_DIR.mkdir(exist_ok=True)
+
+    cohort = Cohort.load(checkpoint(args.start - 1)) if args.start > 1 else None
+    for number, step in enumerate(STEPS, 1):
+        if number < args.start:
+            continue
+        log.info("step %02d: %s", number, step.__name__)
+        cohort = step.run(cohort, config, log)
+        log.info("step %02d done: n = %d", number, cohort.obs.height)
+        if not args.no_checkpoint:
+            cohort.save(checkpoint(number))
+        if number == args.stop_after:
+            log.info("stopped after step %02d", number)
+            return
+
+    cohort.save(config.COHORT_FILE)
+    cohort.codebook(config.OUTPUT_AGG_DIR)
+    log.info("saved %s, codebook in %s", config.COHORT_FILE, config.OUTPUT_AGG_DIR)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,49 @@
+"""Study configuration: the single source of truth.
+
+Every threshold, window, code list, concept name and output column lives here.
+Each constant has a comment with its protocol section, its unit and any
+deviation from the protocol ("protocol: > 18; implemented >= 18, study decision").
+Unit conversions are computed, not typed: ``LACTATE_MIN = 2.0 * 9.008  # mmol/L -> mg/dL``.
+"""
+
+from __future__ import annotations
+
+import tomllib
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+with (ROOT / "corr.toml").open("rb") as _f:
+    _CORR = tomllib.load(_f)
+
+# --- Paths ------------------------------------------------------------------
+PROJECT: str = _CORR["study"]["project"]  # Concepts API project
+API_KEY: str | None = _CORR["study"].get("api_key")  # None: ~/.config/corr/.env
+OUTPUT_DIR = ROOT / "output"  # patient-level; stays on the server
+OUTPUT_AGG_DIR = ROOT / "output_agg"  # aggregated; `corr pull` fetches it
+COHORT_FILE = OUTPUT_DIR / "cohort.corr3"
+PLAUSIBILITY_FILE = ROOT / "plausibility.toml"
+
+# --- Source -----------------------------------------------------------------
+OBS_LEVEL = "icu_stay"  # patient | hospital_stay | icu_stay | procedure
+# The source's settings are documented in corr_vars/sources/<source>/config.py.
+SOURCES = $sources
+
+# --- Time zero and windows ----------------------------------------------------
+# Windows are (start_offset, end_offset) relative to T0; None means "at T0".
+# Offsets: optional sign, then <digits><unit>, units ns us ms s m h d w mo q y
+# (m = minutes, mo = months). Names ending in _WINDOW are checked by
+# common.preflight(). Adjacent windows must not overlap.
+T0 = "icu_admission"  # Protocol §?: time zero
+BASELINE_WINDOW = ("-24h", "-1s")  # Protocol §?: ends 1 s before T0
+
+# Freeze the data: admissions after this are excluded, so a re-extraction does
+# not silently add patients.
+DATA_CUTOFF = datetime(2026, 1, 1)
+
+# --- Eligibility --------------------------------------------------------------
+MIN_AGE = 18  # Protocol §?: years, inclusive
+
+# Protocol criteria that cannot be implemented stay here, switched off, with
+# the reason:
+# EXCLUDE_KETOACIDOSIS = False  # concept flagged "Revision needed"
