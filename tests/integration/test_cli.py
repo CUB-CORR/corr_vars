@@ -232,6 +232,31 @@ class TestMain:
         monkeypatch.delenv("CORR_CONCEPTS_PROJECT", raising=False)
         assert main(["concepts", "search", "lactate"]) == 1
 
+    def test_concepts_search_says_when_truncated(
+        self, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        from corr_vars.concepts.client import ConceptsApiClient
+
+        page = {
+            "rows": [
+                {
+                    "name": "blood_lactate",
+                    "types": ["laboratory"],
+                    "doc_clinical_excerpt": "Lactate in blood.",
+                }
+            ],
+            "total": 3,
+        }
+        monkeypatch.setenv("CORR_CONCEPTS_API_KEY", "k")
+        monkeypatch.setattr(ConceptsApiClient, "search", lambda *_a, **_k: page)
+        assert (
+            main(["concepts", "search", "lact", "--project", "p", "--limit", "1"]) == 0
+        )
+        out = capsys.readouterr().out
+        assert "blood_lactate  types=laboratory" in out
+        assert "Lactate in blood." in out
+        assert "(1 of 3;" in out
+
     def test_codebook(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         from corr_vars import Cohort
 

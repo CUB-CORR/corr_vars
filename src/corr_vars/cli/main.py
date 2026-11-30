@@ -46,7 +46,7 @@ a new study, when ``--source`` is not given."""
 PROJECT_ENV_VAR: Final[str] = "CORR_CONCEPTS_PROJECT"
 """Fallback for ``--project`` outside a study."""
 
-SEARCH_FIELDS: Final[tuple[str, ...]] = ("type", "types", "doc_status", "unit")
+SEARCH_FIELDS: Final[tuple[str, ...]] = ("types", "sources", "doc_status")
 """Row fields ``corr concepts search`` prints after the name, when present."""
 
 
@@ -200,16 +200,33 @@ def cmd_skill_install(args: argparse.Namespace) -> None:
 
 
 def cmd_concepts_search(args: argparse.Namespace) -> None:
-    """Search concepts by substring."""
-    rows = _client(args).search(args.term)
+    """Search concepts like the concept browser (names, description, docs)."""
+    page = _client(args).search(
+        args.term,
+        taxonomy=args.taxonomy,
+        status=args.status,
+        source=args.filter_source,
+        types=args.type,
+        page_size=args.limit,
+    )
     if args.json:
-        _out(json.dumps(rows, indent=2, default=str))
+        _out(json.dumps(page, indent=2, default=str))
         return
+    rows = page["rows"]
     for row in rows:
-        extra = [f"{key}={row[key]}" for key in SEARCH_FIELDS if row.get(key)]
+        extra = [f"{key}={_join(row[key])}" for key in SEARCH_FIELDS if row.get(key)]
         _out("  ".join([str(row.get("name", "?")), *extra]))
+        if row.get("doc_clinical_excerpt"):
+            _out(f"    {row['doc_clinical_excerpt']}")
+    total = page.get("total", len(rows))
     if not rows:
         _out(f"No concept matches {args.term!r}.")
+    elif total > len(rows):
+        _out(f"({len(rows)} of {total}; --limit up to 200, or narrow the term)")
+
+
+def _join(value: Any) -> str:
+    return ",".join(map(str, value)) if isinstance(value, list) else str(value)
 
 
 def _concept_dict(concept: Any) -> dict[str, Any]:
@@ -224,7 +241,7 @@ def _concept_dict(concept: Any) -> dict[str, Any]:
         "doc_implementation": concept.doc_implementation,
         "doc_caveats": concept.doc_caveats,
         "sources": {
-            name: {"json": source.json, "py": source.py}
+            name: {"json": source.json, "py": source.py, "py_locked": source.py_locked}
             for name, source in concept.sources.items()
         },
     }
@@ -310,9 +327,22 @@ def build_parser() -> argparse.ArgumentParser:
 
     concepts = sub.add_parser("concepts", help="look up concepts")
     concepts_sub = concepts.add_subparsers(required=True, metavar="action")
-    p = concepts_sub.add_parser("search", help="substring search")
+    p = concepts_sub.add_parser(
+        "search", help="search names, description and docs, like the browser"
+    )
     p.add_argument("term")
-    p.add_argument("--json", action="store_true", help="print the raw rows")
+    p.add_argument("--status", action="append", default=[], help="doc_status")
+    p.add_argument(
+        "--only-source",
+        dest="filter_source",
+        action="append",
+        default=[],
+        help="configured for this source",
+    )
+    p.add_argument("--type", action="append", default=[], help="config type")
+    p.add_argument("--taxonomy", help="default: the API's")
+    p.add_argument("--limit", type=int, default=50, help="rows (max 200)")
+    p.add_argument("--json", action="store_true", help="print the raw page")
     _api_options(p)
     p.set_defaults(func=cmd_concepts_search)
     p = concepts_sub.add_parser("show", help="documentation and definition")

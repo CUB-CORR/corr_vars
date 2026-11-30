@@ -50,8 +50,9 @@ PROJECTS_PATH: Final[str] = "/projects"
 #: the ``taxonomy`` query parameter is optional and the API defaults it.
 CONCEPTS_PATH: Final[str] = "/concepts"
 
-#: Substring search over concept names (and docs). Project-scoped.
-SEARCH_PATH: Final[str] = "/concepts/search"
+#: The concept browser's table: searches names (typo-tolerant), description
+#: and the three documentation fields, ranked by relevance. Project-scoped.
+TABLE_PATH: Final[str] = "/concepts/table"
 
 #: Keys a project row may carry its name under, in preference order.
 PROJECT_NAME_KEYS: Final[tuple[str, ...]] = ("name", "slug", "key", "project")
@@ -297,6 +298,8 @@ class SourceConcept:
         json (dict[str, Any]): The declarative definition, equivalent to a
             ``vars.json`` entry.
         py (str | None): Bare function source text, or ``None``.
+        py_locked (bool): The API withheld `py` because the key lacks the
+            ``can_read_detail`` permission.
         files (tuple[ConceptFile, ...]): Attached data files.
         version_info (VersionInfo): Provenance of the served definition.
     """
@@ -304,6 +307,7 @@ class SourceConcept:
     source: str
     json: dict[str, Any] = field(default_factory=dict)
     py: str | None = None
+    py_locked: bool = False
     files: tuple[ConceptFile, ...] = ()
     version_info: VersionInfo = field(default_factory=VersionInfo)
 
@@ -322,6 +326,7 @@ class SourceConcept:
             source=source,
             json=dict(payload.get("json") or {}),
             py=payload.get("py"),
+            py_locked=bool(payload.get("py_locked")),
             files=tuple(
                 ConceptFile.from_payload(item) for item in payload.get("files") or ()
             ),
@@ -576,7 +581,7 @@ class ConceptsApiClient:
     def _request(
         self,
         url: str,
-        params: Mapping[str, str],
+        params: Mapping[str, str | list[str]],
         *,
         context: str,
         project_scoped: bool = True,
@@ -588,7 +593,8 @@ class ConceptsApiClient:
             url (str): Endpoint-relative path beginning with ``/``, or an
                 absolute URL served by the API. Query parameters already present
                 on `url` are preserved and `params` is merged on top.
-            params (Mapping[str, str]): Query parameters, without ``project``.
+            params (Mapping[str, str | list[str]]): Query parameters, without
+                ``project``; a list repeats the parameter.
             context (str): Human-readable description used in error messages.
             project_scoped (bool): Whether to attribute the read to this
                 client's project. ``False`` for the routes that answer before a
@@ -1001,30 +1007,56 @@ class ConceptsApiClient:
         self._concept_name_cache[key] = names
         return names
 
-    def search(self, query: str) -> list[dict[str, Any]]:
-        """Search the project's concepts by substring (``GET /concepts/search``).
+    def search(
+        self,
+        query: str,
+        *,
+        taxonomy: str | None = None,
+        status: Sequence[str] = (),
+        source: Sequence[str] = (),
+        types: Sequence[str] = (),
+        page_size: int = 50,
+    ) -> dict[str, Any]:
+        """Search concepts like the concept browser does (``GET /concepts/table``).
+
+        Matches identifiers and display names (separator-insensitive, with a
+        small typo budget), the description and the clinical, implementation
+        and caveat documentation, ranked by relevance. Not the ``py`` or
+        ``json`` definitions.
 
         Args:
             query (str): Search term, e.g. ``"lactate"``.
+            taxonomy (str | None): Taxonomy to search, default the API's.
+            status (Sequence[str]): Keep only these ``doc_status`` values.
+            source (Sequence[str]): Keep only concepts configured for these sources.
+            types (Sequence[str]): Keep only concepts of these config types.
+            page_size (int): Rows to return (the API allows up to 200).
 
         Returns:
-            list[dict[str, Any]]: The matching rows as served, one per concept.
+            dict[str, Any]: The first page as served: ``rows`` (``name``,
+            ``types``, ``sources``, ``doc_status``, ``doc_clinical_excerpt``,
+            …), ``total`` and the ``statuses`` / ``sources`` / ``types`` facets.
 
         Raises:
             ConceptsApiError: On any API or transport failure, including a body
-                that is not a list.
+                that is not the documented page.
         """
+        params: dict[str, str | list[str]] = {"q": query, "page_size": str(page_size)}
+        if taxonomy:
+            params["taxonomy"] = taxonomy
+        for key, values in (("status", status), ("source", source), ("type", types)):
+            if values:
+                params[key] = list(values)
         context = f"the concept search for {query!r}"
-        payload = self._request(SEARCH_PATH, {"q": query}, context=context).json()
-        if isinstance(payload, Mapping):
-            # Tolerate an envelope ({"results": [...]}) as well as a bare list.
-            payload = payload.get("results", payload.get("items"))
-        if not isinstance(payload, list):
+        payload = self._request(TABLE_PATH, params, context=context).json()
+        if not isinstance(payload, Mapping) or not isinstance(
+            payload.get("rows"), list
+        ):
             raise ConceptsApiError(
                 f"The Concepts API at {self.base_url} answered {context} with a "
-                f"{type(payload).__name__} rather than a list of concepts."
+                f"{type(payload).__name__} rather than a page of concepts."
             )
-        return [dict(row) for row in payload if isinstance(row, Mapping)]
+        return dict(payload)
 
     def get_history(self, concept_id: str | int) -> list[dict[str, Any]]:
         """Fetch the version history of one concept.

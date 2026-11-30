@@ -63,8 +63,8 @@ follow the existing layout of the study.
 
 | Command | Does |
 |---|---|
-| `corr concepts search <term>` | substring search (`--json` for raw rows) |
-| `corr concepts show <name>` | docs, caveats and per-source definition |
+| `corr concepts search <term>` | search names, description and docs, like the browser |
+| `corr concepts show <name>` | docs, caveats, per-source `json` and `py` |
 | `corr codebook <file.corr3> [-o output_agg]` | privacy-safe codebook |
 | `corr push` / `corr pull` (`--dry-run`) | code to the server / `output_agg/` back |
 | `corr login` | store the API key in `~/.config/corr/.env` |
