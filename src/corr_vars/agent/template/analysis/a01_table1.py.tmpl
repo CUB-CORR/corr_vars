@@ -1,0 +1,9 @@
+"""Table 1 of the cohort, written to output_agg/."""
+
+from __future__ import annotations
+
+
+def run(cohort, cfg, log):
+    path = cfg.OUTPUT_AGG_DIR / "table1.csv"
+    cohort.tableone.to_csv(path)  # a property; use cohort.to_tableone(...) for options
+    log.info("wrote %s", path)

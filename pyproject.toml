@@ -86,6 +86,9 @@ dev = [
     {include-group = "docs"},
 ]
 
+[project.scripts]
+corr = "corr_vars.cli:main"
+
 [project.urls]
 Homepage = "https://github.com/CUB-CORR/corr_vars"
 Documentation = "https://docs.corr-vars.de"

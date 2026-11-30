@@ -173,6 +173,46 @@ def _dummy_load_variable(
     )
 
 
+def patch_dummy_loaders(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Swap the cohort and variable loaders for Hypothesis-drawn dummy data.
+
+    Any ``Cohort(sources={"dummy": {}}, project=..., api_key=...)`` built while
+    the patches are active loads dummy obs, dummy variables and no defaults,
+    without a database or network.
+    """
+    # Patch the loader that Cohort imports
+    monkeypatch.setattr(
+        cohort_module.loader.cohort_loader,
+        "load_cohort_data",
+        _dummy_load_cohort_data,
+    )
+
+    monkeypatch.setattr(
+        cohort_module.loader.var_loader,
+        "load_variable",
+        _dummy_load_variable,
+    )
+
+    monkeypatch.setattr(
+        cohort_module.loader.var_loader,
+        "load_default_variables",
+        lambda _cohort, _time_window: [],
+    )
+
+    monkeypatch.setattr(
+        cohort_module.loader.config_loader,
+        "load_default_config_data",
+        lambda sources: sources,
+    )
+
+    # "dummy" is not pinned local, so it matches the wildcard endpoint and the
+    # cohort verifies its Concepts API credentials on construction. The loaders
+    # above are patched out, and so is the authentication handshake: there is no
+    # endpoint behind this made-up source, and an offline test must never reach
+    # the real one.
+    monkeypatch.setattr(ConceptsApiClient, "verify_access", lambda self: None)
+
+
 @pytest.fixture(
     params=[
         ("patient",),
@@ -192,38 +232,7 @@ def dummy_cohort(
     without relying on external data sources.
     """
     obs_level = request.param[0]
-
-    # Patch the loader that Cohort imports
-    monkeypatch.setattr(
-        cohort_module.loader.cohort_loader,
-        "load_cohort_data",
-        _dummy_load_cohort_data,
-    )
-
-    monkeypatch.setattr(
-        cohort_module.loader.var_loader,
-        "load_variable",
-        _dummy_load_variable,
-    )
-
-    monkeypatch.setattr(
-        cohort_module.loader.var_loader,
-        "load_default_variables",
-        lambda _cohort, _tmin, _tmax: [],
-    )
-
-    monkeypatch.setattr(
-        cohort_module.loader.config_loader,
-        "load_default_config_data",
-        lambda sources: sources,
-    )
-
-    # "dummy" is not pinned local, so it matches the wildcard endpoint and the
-    # cohort verifies its Concepts API credentials on construction. The loaders
-    # above are patched out, and so is the authentication handshake: there is no
-    # endpoint behind this made-up source, and an offline test must never reach
-    # the real one.
-    monkeypatch.setattr(ConceptsApiClient, "verify_access", lambda self: None)
+    patch_dummy_loaders(monkeypatch)
 
     return Cohort(
         sources={"dummy": {}},

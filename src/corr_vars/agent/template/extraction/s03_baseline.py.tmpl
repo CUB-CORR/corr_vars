@@ -1,0 +1,8 @@
+"""Baseline covariates: default variables, loaded after the filters."""
+
+from __future__ import annotations
+
+
+def run(cohort, cfg, log):
+    cohort.load_default_vars()
+    return cohort

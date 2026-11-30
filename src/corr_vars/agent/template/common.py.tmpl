@@ -1,0 +1,67 @@
+"""Helpers shared by extraction and analysis (never by exploration only)."""
+
+from __future__ import annotations
+
+import logging
+import tomllib
+from types import ModuleType
+
+import polars as pl
+from corr_vars.definitions.typing import TIME_ANCHOR_DELTA_PATTERN
+
+import config
+
+Offset = str | None
+Window = tuple[Offset, Offset]
+
+
+def get_logger(name: str, level: str = "INFO") -> logging.Logger:
+    """The study's logger (corr_vars logs through its own handler)."""
+    log = logging.getLogger(name)
+    if not log.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(asctime)s %(name)s: %(message)s"))
+        log.addHandler(handler)
+    log.setLevel(level)
+    log.propagate = False
+    return log
+
+
+def window(anchor: str, offsets: Window) -> tuple[str | tuple[str, str], ...]:
+    """Turn a config window into ``(tmin, tmax)`` for ``add_variable``."""
+    return tuple(anchor if o is None else (anchor, o) for o in offsets)
+
+
+def preflight(cfg: ModuleType = config) -> None:
+    """Fail fast on malformed windows before a long extraction."""
+    errors = []
+    for name in dir(cfg):
+        if not name.endswith("_WINDOW"):
+            continue
+        value = getattr(cfg, name)
+        if not (isinstance(value, tuple) and len(value) == 2):
+            errors.append(f"{name}: expected (start, end), got {value!r}")
+            continue
+        for offset in value:
+            if offset is not None and not TIME_ANCHOR_DELTA_PATTERN.fullmatch(offset):
+                errors.append(f"{name}: invalid offset {offset!r}")
+    if errors:
+        raise ValueError("config preflight failed:\n  " + "\n  ".join(errors))
+
+
+def load_plausibility() -> dict[str, tuple[float, float]]:
+    with config.PLAUSIBILITY_FILE.open("rb") as f:
+        return {k: (lo, hi) for k, (lo, hi) in tomllib.load(f).items()}
+
+
+def apply_plausibility(df: pl.DataFrame, log: logging.Logger) -> pl.DataFrame:
+    """Set out-of-range values to missing (never clip) and log each removal."""
+    for column, (lo, hi) in load_plausibility().items():
+        if column not in df.columns:
+            continue
+        outside = ~pl.col(column).is_between(lo, hi)
+        n = df.select(outside.sum()).item()
+        if n:
+            log.info("plausibility: %s: %d values outside [%s, %s] set missing", column, n, lo, hi)
+        df = df.with_columns(pl.when(outside).then(None).otherwise(pl.col(column)).alias(column))
+    return df

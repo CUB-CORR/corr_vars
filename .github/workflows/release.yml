@@ -100,8 +100,24 @@ jobs:
           from corr_vars.concepts.routing import load_routing
           assert loader.TABLES and loader.GLOBAL_VARS
           load_routing()
+          # The agent skill and the study template are package data read by the corr CLI.
+          from importlib.metadata import entry_points
+          from importlib.resources import files
+          agent = files('corr_vars.agent')
+          for path in (
+              'skill/corr/SKILL.md',
+              'skill/corr/references/study-code.md',
+              'template/corr.toml.tmpl',
+              'template/CLAUDE.md.tmpl',
+              'template/dot-gitignore.tmpl',
+              'template/extraction/main.py.tmpl',
+              'template/extraction/__init__.py.tmpl',
+          ):
+              assert (agent / path).is_file(), f'missing from the wheel: corr_vars/agent/{path}'
+          assert entry_points(group='console_scripts', name='corr'), 'no corr entry point'
           print('corr_vars', corr_vars.__version__, 'OK')
           "
+          /tmp/smoke/bin/corr --help > /dev/null
 
       - name: Store the distribution packages
         uses: actions/upload-artifact@v5
