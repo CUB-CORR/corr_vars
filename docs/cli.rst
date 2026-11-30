@@ -55,14 +55,16 @@ or ``corr codebook``.
 Commands
 --------
 
-``corr init <dir> [--demo] [--project P] [--host H] [--remote-path PATH] [--no-git]``
+``corr init <dir> (--demo | --host H) [--project P] [--source S] [--url URL] [--remote-path PATH] [--no-git]``
    Scaffold a study into a new or empty directory and run ``git init``
    (``--no-git`` skips it). With ``--demo`` the study uses ``charite_demo`` and
    the public demo key. Without it, ``corr init`` needs a Concepts API key (it
    asks for one when none is stored, see ``corr login``) and a project: it asks
-   when the key can read several. ``--host`` is the server for ``corr push`` /
-   ``corr pull`` (anything ``ssh`` accepts) and ``--remote-path`` the study root
-   there (default ``~/studies/<name>``).
+   when the key can read several. ``--host`` is required without ``--demo`` (and
+   refused with it): the server for ``corr push`` / ``corr pull`` (anything ``ssh``
+   accepts); ``--remote-path`` is the study root there (default
+   ``~/studies/<name>``). ``--source`` names the data source whose routing picks the
+   Concepts API (default ``charite_demo``); ``--url`` overrides the endpoint.
 
 ``corr login``
    Prompt for a Concepts API key, check it with ``GET /projects`` and store it in
@@ -107,13 +109,13 @@ every option.
 .. code-block:: toml
 
    [study]
-   name = "bicarb-fasttrack"
-   project = "bicarb"                    # Concepts API project
+   name = "my-study"
+   project = "my_project"                # Concepts API project
    source = "my_source"                  # data source; its routing picks the Concepts API
 
    [server]
    host = "data-server"                  # anything ssh accepts
-   path = "~/studies/bicarb-fasttrack"   # study root on the server
+   path = "~/studies/my-study"           # study root on the server
 
 It holds no per-user data and is pushed with the code. A demo study has
 ``source = "charite_demo"``, the public demo ``api_key`` under ``[study]`` and
