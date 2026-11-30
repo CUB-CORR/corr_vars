@@ -5,7 +5,7 @@ Charité Demo Source
 Parquet tables shaped like the Charité Health Data Platform, queried with an
 in-process DuckDB. Its variable definitions are served by the public demo Concepts
 API, so it runs without data access or an account. It is the source behind the
-:doc:`../tutorials/charite_demo` tutorial.
+:doc:`../tutorials/charite_demo` tutorial and ``corr init --demo`` (:doc:`../cli`).
 
 Installation
 ------------

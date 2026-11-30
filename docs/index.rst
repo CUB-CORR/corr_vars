@@ -92,7 +92,9 @@ Get started in under 5 minutes:
    No data access yet? The :doc:`tutorials/charite_demo` tutorial runs a complete study
    on a public, fully synthetic ICU dataset (20'000 ICU stays) with the public demo
    Concepts API, no account needed. To run it yourself, download the
-   `quickstart notebook <https://github.com/CUB-CORR/corr_vars/tree/main/examples>`_.
+   `quickstart notebook <https://github.com/CUB-CORR/corr_vars/tree/main/examples>`_,
+   or scaffold a study for a coding agent with ``corr init --demo my-study``
+   (see :doc:`cli`).
 
 .. admonition:: 🎯 **Next Steps**
    :class: tip
@@ -112,6 +114,7 @@ Documentation Structure
       :class-header: bg-primary text-white
       
       * **Getting Started Tutorial** - Your first analysis in 30 minutes
+      * **The corr command line** - Study scaffolding, concept lookup, codebook
       * **Custom Variables Guide** - Create your own clinical variables  
       * **Contributing Guide** - Add variables to the community catalog
       * **Troubleshooting** - Solutions for common issues
@@ -136,6 +139,7 @@ Documentation Structure
       
       tutorials
       tutorials/charite_demo
+      cli
       custom_variables
       contributing_variables
       troubleshooting
@@ -146,6 +150,8 @@ Documentation Structure
       
       api/cohort
       api/core
+      api/codebook
+      api/concepts
       api/sources
       api/plot
       api/utils

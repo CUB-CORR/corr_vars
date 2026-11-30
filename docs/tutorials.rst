@@ -560,6 +560,13 @@ Step 10: Save Your Work
         print(f"   📁 {csv_directory}/ directory with CSV files")
         print(f"   📋 hypernatremia_study_table1.csv")
 
+To share the *shape* of the cohort without any patient-level value (with a
+colleague, a reviewer or a coding agent), write a codebook (see :ref:`codebook`):
+
+.. code-block:: python
+
+    cohort.codebook("hypernatremia_study_codebook")   # codebook.md + codebook.json
+
 .. raw:: html
 
    <div style="background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); color: white; padding: 25px; border-radius: 12px; margin: 20px 0; text-align: center;">
