@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-import os
 import random
 import time
 
 import httpx
 
 from corr_vars import __, logger
+from corr_vars.concepts.credentials import API_KEY_ENV_VAR, resolve_api_key
 from corr_vars.definitions.exceptions import (
     AmbiguousConceptError,
     ConceptNotFoundError,
@@ -22,8 +22,6 @@ from typing import TYPE_CHECKING, Any, Final
 
 if TYPE_CHECKING:
     from corr_vars.concepts.spec import VersionSelector
-
-API_KEY_ENV_VAR: Final[str] = "CORR_CONCEPTS_API_KEY"
 
 DEFAULT_TIMEOUT: Final[httpx.Timeout] = httpx.Timeout(
     connect=5.0, read=30.0, write=30.0, pool=5.0
@@ -51,6 +49,9 @@ PROJECTS_PATH: Final[str] = "/projects"
 #: Listing of every concept in a taxonomy. Project-scoped like the other reads;
 #: the ``taxonomy`` query parameter is optional and the API defaults it.
 CONCEPTS_PATH: Final[str] = "/concepts"
+
+#: Substring search over concept names (and docs). Project-scoped.
+SEARCH_PATH: Final[str] = "/concepts/search"
 
 #: Keys a project row may carry its name under, in preference order.
 PROJECT_NAME_KEYS: Final[tuple[str, ...]] = ("name", "slug", "key", "project")
@@ -484,7 +485,8 @@ class ConceptsApiClient:
         base_url (str): Endpoint base URL, e.g. ``"https://concepts.example.edu/api"``.
         project (str): Project name; the API requires it on every read.
         api_key (str | None): Bearer token. Falls back to the
-            ``CORR_CONCEPTS_API_KEY`` environment variable.
+            ``CORR_CONCEPTS_API_KEY`` environment variable, then to
+            ``~/.config/corr/.env`` (see :mod:`corr_vars.concepts.credentials`).
         timeout (httpx.Timeout | float | None): Per-request timeouts.
         max_retries (int): Attempts for transient failures (network errors and
             the retryable status codes in :data:`RETRY_STATUS_CODES`).
@@ -517,11 +519,11 @@ class ConceptsApiClient:
         # Keys read from an environment file or pasted into a notebook routinely
         # carry surrounding whitespace, which the endpoint answers with an
         # opaque 401 rather than anything pointing at the key.
-        resolved_key = (api_key or os.environ.get(API_KEY_ENV_VAR) or "").strip()
+        resolved_key = resolve_api_key(api_key) or ""
         if not resolved_key:
             raise ConceptsApiConfigurationError(
-                "No Concepts API key. Pass Cohort(api_key='...') or set the "
-                f"{API_KEY_ENV_VAR} environment variable."
+                "No Concepts API key. Pass Cohort(api_key='...'), set the "
+                f"{API_KEY_ENV_VAR} environment variable or run `corr login`."
             )
 
         self.base_url = base_url.rstrip("/")
@@ -998,6 +1000,31 @@ class ConceptsApiClient:
         )
         self._concept_name_cache[key] = names
         return names
+
+    def search(self, query: str) -> list[dict[str, Any]]:
+        """Search the project's concepts by substring (``GET /concepts/search``).
+
+        Args:
+            query (str): Search term, e.g. ``"lactate"``.
+
+        Returns:
+            list[dict[str, Any]]: The matching rows as served, one per concept.
+
+        Raises:
+            ConceptsApiError: On any API or transport failure, including a body
+                that is not a list.
+        """
+        context = f"the concept search for {query!r}"
+        payload = self._request(SEARCH_PATH, {"q": query}, context=context).json()
+        if isinstance(payload, Mapping):
+            # Tolerate an envelope ({"results": [...]}) as well as a bare list.
+            payload = payload.get("results", payload.get("items"))
+        if not isinstance(payload, list):
+            raise ConceptsApiError(
+                f"The Concepts API at {self.base_url} answered {context} with a "
+                f"{type(payload).__name__} rather than a list of concepts."
+            )
+        return [dict(row) for row in payload if isinstance(row, Mapping)]
 
     def get_history(self, concept_id: str | int) -> list[dict[str, Any]]:
         """Fetch the version history of one concept.

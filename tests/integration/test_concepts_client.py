@@ -925,3 +925,28 @@ class TestListConceptNames:
         client = make_client(lambda _: httpx.Response(200, json=[concept_row()]))
         client.list_concept_names("corr_v1")
         assert client.__getstate__()["_concept_name_cache"] == {}
+
+
+class TestSearch:
+    def test_passes_query_and_project(self) -> None:
+        seen: list[httpx.Request] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen.append(request)
+            return httpx.Response(200, json=[{"name": "blood_lactate"}, "junk"])
+
+        rows = make_client(handler).search("lactate")
+        assert rows == [{"name": "blood_lactate"}]
+        assert seen[0].url.path.endswith("/concepts/search")
+        assert seen[0].url.params["q"] == "lactate"
+        assert seen[0].url.params["project"] == "demo"
+
+    def test_accepts_results_envelope(self) -> None:
+        body = {"results": [{"name": "blood_lactate"}]}
+        client = make_client(lambda _: httpx.Response(200, json=body))
+        assert client.search("lac") == [{"name": "blood_lactate"}]
+
+    def test_rejects_other_bodies(self) -> None:
+        client = make_client(lambda _: httpx.Response(200, json="nope"))
+        with pytest.raises(ConceptsApiError, match="search"):
+            client.search("lac")
