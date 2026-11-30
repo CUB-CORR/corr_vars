@@ -174,9 +174,10 @@ def init_study(
         # charite_demo's comorbidity scores need the optional extra.
         "extras": "[charite-demo]" if source == "charite_demo" else "",
         "api_key_line": (
-            f'api_key = "{DEMO_API_KEY}"          # public demo key\n' if demo else ""
+            f'api_key = "{DEMO_API_KEY}"          # public demo key' if demo else ""
         ),
-        "server_block": server_block(host, remote_path),
+        # A demo study runs locally only: no server for push / pull.
+        "server_block": "" if demo else server_block(host, remote_path),
     }
     _render(_agent_files() / "template", directory, values)
     for name in EMPTY_DIRS:

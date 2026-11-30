@@ -297,8 +297,14 @@ class TestMain:
         study = require_study(root)
         assert (study.project, study.source) == ("demo", "charite_demo")
         assert study.api_key == "cak_demo_0d2b53ac"
+        assert "server" not in study.config
         assert '"charite_demo": {}' in (root / "config.py").read_text()
         assert "corr-vars[charite-demo]>=2.2" in (root / "pyproject.toml").read_text()
+
+    def test_init_demo_refuses_a_host(self, tmp_path: Path) -> None:
+        argv = ["init", str(tmp_path / "s"), "--demo", "--host", "h", "--no-git"]
+        assert main(argv) == 1
+        assert not (tmp_path / "s").exists()
 
     def test_push_outside_a_study(
         self,

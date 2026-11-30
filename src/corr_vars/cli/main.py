@@ -184,6 +184,8 @@ def cmd_init(args: argparse.Namespace) -> None:
     directory = Path(args.directory)
     if directory.exists() and any(directory.iterdir()):
         raise StudyError(f"{directory} exists and is not empty.")
+    if args.demo and args.host:
+        raise StudyError("A --demo study runs locally only: drop --host.")
     if not args.host and not args.demo:
         raise StudyError("Pass --host: the server that holds the data (push/pull).")
     project = DEMO_PROJECT if args.demo else _init_project(args)
@@ -198,7 +200,7 @@ def cmd_init(args: argparse.Namespace) -> None:
     )
     if not args.no_git and shutil.which("git"):
         subprocess.run(["git", "init", "-q", str(directory)], check=True)
-    where = f"server {args.host}:{remote_path}" if args.host else "no server"
+    where = "local only" if args.demo else f"server {args.host}:{remote_path}"
     _out(f"Created {directory} (project {project!r}, {where}).")
     _out(
         "Next: cd into it, `uv sync`, `uv run pre-commit install`, then ask your agent."
