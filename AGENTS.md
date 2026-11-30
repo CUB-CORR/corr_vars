@@ -563,6 +563,22 @@ A `py` function receives:
 
 For an API-routed source a `py` function is authored and published as part of the concept, and arrives as a bare snippet named exactly like the variable. It must be self-contained against the `py_env` namespace: no sibling-variable calls, data files reached with `getfile("<uuid>")`, and any new import, shared helper or module constant added to `py_namespace.py` and declared in `py_env.NAMESPACE_NAMES` in the same change. For a pinned-local source the function goes in `mapping/variables.py` under a name exactly matching the `var_name` in `vars.json` — it is looked up by name at load time.
 
+## The `corr` CLI and skill
+
+- `src/corr_vars/cli/` is the `corr` command (`[project.scripts]`);
+  `src/corr_vars/agent/` holds its package data: the `corr` agent skill
+  (`skill/corr/`) and the study template (`template/`, every file `*.tmpl`, so
+  the repo's linters skip it; `dot-x` becomes `.x`).
+- Install the study skill first: `uv run corr skill install .` copies
+  `src/corr_vars/agent/skill/corr/` to `.claude/skills/corr/` (git-ignored).
+  Re-run it after editing the skill; edit the source under `src/`, never the copy.
+- Use the CLI instead of hand-written HTTP calls or guessed names:
+  `uv run corr concepts search <term>` / `uv run corr concepts show <name>`
+  (`--project`, key from `~/.config/corr/.env` via `corr login`), and
+  `uv run corr codebook <file.corr3>` to inspect a saved cohort.
+- The skill and template are public: no institution-specific hosts, paths,
+  database names or credentials (the public demo key is fine).
+
 ## Running tests
 
 ```shell

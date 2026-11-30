@@ -14,6 +14,8 @@
 CLAUDE.md
 dist
 docs/_build/
+# Installed copy of the packaged skill (`corr skill install .`)
+.claude/skills/corr/
 
 # uv lockfile: this is a library, resolution is left to the consumer
 uv.lock
