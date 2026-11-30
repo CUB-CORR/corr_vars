@@ -123,7 +123,7 @@ Documentation Structure
       
       * **Cohort Class** - Main interface for building cohorts
       * **Variable Types** - Native, derived, and aggregation variables
-      * **Data Sources** - ReprodICU, the local source skeleton, and the source plugin system
+      * **Data Sources** - Charité demo, ReprodICU, the local source skeleton, and the source plugin system
       * **Legacy Interface** - Pandas compatibility layer
 
 .. dropdown:: 📖 **Complete Table of Contents**
@@ -147,6 +147,7 @@ Documentation Structure
       api/cohort
       api/core
       api/sources
+      api/plot
       api/utils
 
 Core Architecture
