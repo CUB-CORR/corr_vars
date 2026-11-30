@@ -327,6 +327,52 @@ Data Export
    # Save obs directly as a .dta Stata file
    cohort.to_stata(to_file="path/to/output_folder/my_cohort.dta")
 
+.. _codebook:
+
+Codebook
+^^^^^^^^
+
+:meth:`~corr_vars.core.cohort.Cohort.codebook` describes the *shape* of ``obs``
+and ``obsm`` without any patient-level value, so it can be shared with someone
+(or a coding agent) who has no access to the data:
+
+.. code-block:: python
+
+   cohort = Cohort.load("output/cohort.corr3")
+
+   # Returns the codebook as a dict and writes codebook.md + codebook.json
+   codebook = cohort.codebook("output_agg")
+
+   # Publish only counts of at least 20 (default: 10)
+   cohort.codebook("output_agg", min_count=20)
+
+The same from the shell: ``corr codebook output/cohort.corr3 -o output_agg``
+(see :doc:`../cli`).
+
+Per ``obs`` column it lists dtype, n, % missing and n unique, and by kind:
+
+- **numeric and duration columns**: percentiles p1 / p25 / p50 / p75 / p99,
+  never min or max. A percentile is published only when at least ``min_count``
+  values lie on each side of it, and it is an observed value, not an
+  interpolation. Numeric columns with at most 10 distinct values (flags, scores)
+  get counts per value instead.
+- **categorical and boolean columns**: counts per level. Levels seen fewer than
+  ``min_count`` times are counted but not named; when the suppressed levels add
+  up to fewer than ``min_count``, the next-smallest levels are suppressed too.
+- **datetimes**: only the month of the percentiles and counts per year.
+- **ID-like, free-text and date-of-birth columns**: dtype and missingness only.
+
+Each ``obsm`` frame is summarised over the observations still in ``obs``:
+columns, rows per observation, hours from ``t_eligible`` and the ``value`` /
+``value_unit`` distribution.
+
+.. note::
+
+   The codebook is a safeguard against accidental disclosure, not a formal
+   anonymisation: suppressed counts can still be bounded. Check your data
+   protection rules before sharing it. Module reference:
+   :doc:`codebook`.
+
 Class Reference
 ----------------
 

@@ -9,6 +9,7 @@ Available Sources
 .. toctree::
    :maxdepth: 2
 
+   charite_demo
    reprodicu
    local_datasource
    aggregation
@@ -17,6 +18,11 @@ Overview
 --------
 
 Data sources in CORR-Vars are modular components that handle the extraction and preprocessing of clinical data from different healthcare systems. Each source implements a standardized interface while providing source-specific optimizations and features.
+
+**Charité demo**
+  The public, fully synthetic CHARITÉ mock dataset, read with DuckDB straight from its
+  URL. Its definitions come from the public demo Concepts API, so it needs no data
+  access or account — see :doc:`charite_demo`.
 
 **ReprodICU**
   Parquet-based source for the reprodICU collection of intensive care datasets. It is the

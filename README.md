@@ -6,6 +6,8 @@
 
 Build and manage clinical study cohorts from ICU and hospital data sources. Add, filter and export variables whose definitions are served — and versioned — by the CORR Concepts API.
 
+[Full documentation](https://docs.corr-vars.de)
+
 ## Installation
 
 ```shell
@@ -63,6 +65,30 @@ Install with the extra (`uv add "corr-vars[charite-demo]"`)
 and follow the [demo tutorial](https://docs.corr-vars.de/tutorials/charite_demo.html).
 For a hands-on notebook to run yourself, see [`examples/`](examples/).
 
+### Codebook
+
+`cohort.codebook("output_agg")` writes `codebook.md` and `codebook.json`: dtype,
+missingness and coarse distributions of every `obs` column and `obsm` frame, with
+small counts suppressed and no patient-level value, so the shape of a cohort can be
+shared with someone (or a coding agent) who has no access to the data. See
+[Codebook](https://docs.corr-vars.de/api/cohort.html#codebook).
+
+## Command Line
+
+The package installs a `corr` command for building a study with a coding agent
+(Claude Code, OpenCode). Try it on the demo data, no account needed:
+
+```shell
+uv tool install corr-vars
+corr init --demo my-study    # study on charite_demo + the public demo Concepts API
+```
+
+It also looks up concepts (`corr concepts search`, `corr concepts show`), writes
+codebooks (`corr codebook`), installs the agent skill into any project (`corr skill
+install`) and, when the data stay on a server, copies the code there and the
+aggregated results back (`corr push`, `corr pull`). See the
+[CLI documentation](https://docs.corr-vars.de/cli.html).
+
 ## Observation Levels
 
 | `obs_level`      | Primary key      | One row per …         |
@@ -78,8 +104,9 @@ Sources are plugins: each is a package under `src/corr_vars/sources/` that
 supplies cohort data and, optionally, variable extraction. Multiple sources can
 be combined in a single `Cohort` call.
 
-Two sources ship with the package: `reprodicu`, a ready-to-use example, and
-`local_datasource`, a skeleton you bind to your own store.
+Three sources ship with the package: `charite_demo`, the public synthetic demo
+dataset (see above), `reprodicu`, a ready-to-use example, and `local_datasource`, a
+skeleton you bind to your own store.
 
 ### ReprodICU
 

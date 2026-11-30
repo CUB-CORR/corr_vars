@@ -77,7 +77,7 @@ Getting Started - Your First Analysis
    
    **Time required:** ~30 minutes
    
-   **Prerequisites:** Access to IMI server or local CORR-Vars installation
+   **Prerequisites:** CORR-Vars installed and access to a data source (no access yet? use the public ``charite_demo`` dataset)
 
 .. raw:: html
 
@@ -281,6 +281,17 @@ Step 5: Examining the Data
     # Sodium data availability
     patients_with_sodium = sodium_data['icu_stay_id'].n_unique()
     print(f"   Patients with sodium: {patients_with_sodium:,}/{total_patients:,} ({patients_with_sodium/total_patients*100:.1f}%)")
+
+To look at one hospital case, plot its ICU stays on a timeline (see
+:doc:`api/plot`):
+
+.. code-block:: python
+
+    from corr_vars.plot.movement import plot_movements
+
+    # All ICU stays of the first stay's hospital case
+    case_id = cohort.obs["case_id"][0]
+    fig = plot_movements(cohort, case_id)
 
 .. admonition:: 💡 **What to Look For**
    :class: note
@@ -548,6 +559,13 @@ Step 10: Save Your Work
     if os.path.exists(csv_directory):
         print(f"   📁 {csv_directory}/ directory with CSV files")
         print(f"   📋 hypernatremia_study_table1.csv")
+
+To share the *shape* of the cohort without any patient-level value (with a
+colleague, a reviewer or a coding agent), write a codebook (see :ref:`codebook`):
+
+.. code-block:: python
+
+    cohort.codebook("hypernatremia_study_codebook")   # codebook.md + codebook.json
 
 .. raw:: html
 
