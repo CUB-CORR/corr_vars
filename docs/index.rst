@@ -142,6 +142,7 @@ Documentation Structure
       cli
       custom_variables
       contributing_variables
+      guides/variable-naming
       troubleshooting
 
    .. toctree::
