@@ -5,22 +5,35 @@ patient-level value, so it can leave the server and be read by an analyst or a
 coding agent that has no access to the data:
 
 - every column: dtype, n, % missing, n unique;
-- numeric and duration columns: p1 / p25 / p50 / p75 / p99, no min or max,
-  and no percentiles at all when fewer than ``min_count`` values exist;
-- categorical and boolean columns: counts per level, levels seen fewer than
-  ``min_count`` times are suppressed;
-- datetimes: counts per month, suppressed the same way;
-- ID-like and free-text columns: dtype and missingness only;
-- struct columns (``*_detail``): one entry per field.
+- numeric and duration columns: percentiles from p1 / p25 / p50 / p75 / p99,
+  no min or max. A percentile is published only when at least ``min_count``
+  values lie on each side of it (p25 / p75 need ``4 * min_count`` values, p1 /
+  p99 ``100 * min_count``), and it is an observed value (nearest rank), never
+  an interpolation between two values;
+- numeric columns with at most ``MAX_NUMERIC_LEVELS`` distinct values (0/1
+  flags, scores, years): counts per value like a categorical column, because
+  percentiles of a few distinct values reveal counts;
+- categorical and boolean columns: counts per level. Levels seen fewer than
+  ``min_count`` times are not named, only counted (``n_levels_suppressed``);
+- datetimes: the month of p1 … p99 under the same rule, and counts per year
+  (rare years suppressed like levels). No per-month counts;
+- dates of birth (a date/datetime column named like ``birthdate`` or
+  ``date_of_birth``): dtype and missingness only, as for ID-like and free-text
+  columns;
+- struct columns (``*_detail``): one entry per field;
+- ``obsm`` frames: only rows of observations still in ``obs``.
 
-Suppression is per cell. A suppressed count can still be bounded from the
-total and the published counts; the codebook is a safeguard against
-accidental disclosure, not a formal anonymisation.
+Suppression is complementary: when the suppressed levels add up to fewer than
+``min_count``, the next-smallest published levels are suppressed as well, so a
+small count cannot be read off as the total minus the published counts. It can
+still be bounded; the codebook is a safeguard against accidental disclosure,
+not a formal anonymisation.
 """
 
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import polars as pl
@@ -34,46 +47,77 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
 DEFAULT_MIN_COUNT: Final[int] = 10
-"""Smallest count published; smaller level, month and sample counts are suppressed."""
+"""Smallest count published; smaller level, year and sample counts are suppressed."""
 
 MAX_LEVELS: Final[int] = 50
 """A string column with more distinct values than this is treated as free text."""
 
+MAX_NUMERIC_LEVELS: Final[int] = 10
+"""A numeric column with at most this many distinct values is summarised by
+counts per value instead of percentiles."""
+
 QUANTILES: Final[tuple[float, ...]] = (0.01, 0.25, 0.5, 0.75, 0.99)
-"""Percentiles reported for numeric columns (no min/max: those are single values)."""
+"""Percentiles reported for numeric columns (no min/max: those are single values).
+Each needs ``min_count`` values on either side; see :func:`_quantile_ranks`."""
 
-TAIL_FACTOR: Final[int] = 10
-"""p1 and p99 need ``TAIL_FACTOR * min_count`` values; below that they sit next to
-the minimum and maximum, and only p25 / p50 / p75 are reported."""
-
-SUPPRESSED: Final[str] = "suppressed"
-"""Marker the JSON uses for a count below ``min_count``."""
+_BIRTH_DATE: Final[re.Pattern[str]] = re.compile(
+    r"birth|^dob$|_dob$|^dob_|geburt", re.IGNORECASE
+)
+"""Name of a date/datetime column treated as a date of birth (no distribution)."""
 
 
 def _is_id_like(name: str) -> bool:
     return name in ObsLevel.primary_keys() or name.endswith("_id")
 
 
-def _quantiles(values: pl.Series, min_count: int) -> dict[str, float] | None:
-    values = values.drop_nulls()
-    if values.dtype == pl.Boolean or values.len() < min_count:
-        return None
-    if values.dtype.is_float():
-        values = values.filter(values.is_finite())
-    with_tails = values.len() >= TAIL_FACTOR * min_count
+def _quantile_ranks(n: int, min_count: int) -> dict[str, int]:
+    """Nearest-rank index of each percentile with ``min_count`` values on each side."""
     return {
-        f"p{round(q * 100)}": float(values.quantile(q, interpolation="linear"))  # ty: ignore[invalid-argument-type]
+        f"p{round(q * 100)}": round(q * (n - 1))
         for q in QUANTILES
-        if with_tails or 0.25 <= q <= 0.75
+        if n and min(q, 1 - q) * n >= min_count
     }
 
 
-def _counts(values: pl.Series, min_count: int) -> dict[str, int | str]:
-    """Count each non-null level, replacing counts below `min_count`."""
-    counts = (
-        values.drop_nulls().cast(pl.String).value_counts(sort=True, name="n").rows()
-    )
-    return {str(level): (n if n >= min_count else SUPPRESSED) for level, n in counts}
+def _quantiles(values: pl.Series, min_count: int) -> dict[str, float] | None:
+    values = values.drop_nulls()
+    if values.dtype == pl.Boolean:
+        return None
+    if values.dtype.is_float():
+        values = values.filter(values.is_finite())
+    ranks = _quantile_ranks(values.len(), min_count)
+    if not ranks:
+        return None
+    ordered = values.sort()
+    return {label: float(ordered[i]) for label, i in ranks.items()}
+
+
+def _month_quantiles(values: pl.Series, min_count: int) -> dict[str, str] | None:
+    ordered = values.drop_nulls().sort()
+    ranks = _quantile_ranks(ordered.len(), min_count)
+    if not ranks:
+        return None
+    months = ordered.dt.strftime("%Y-%m")
+    return {label: months[i] for label, i in ranks.items()}
+
+
+def _counts(values: pl.Series, min_count: int) -> tuple[dict[str, int], int]:
+    """Count each non-null level; rare levels are dropped and only counted.
+
+    Returns the published ``{level: n}`` (most frequent first) and the number
+    of suppressed levels. A level seen fewer than `min_count` times is never
+    named. When the suppressed levels add up to fewer than `min_count` values,
+    the smallest published levels are suppressed too, so the total minus the
+    published counts does not reveal a small count.
+    """
+    rows = values.drop_nulls().cast(pl.String).value_counts(sort=True, name="n").rows()
+    shown = [(str(level), n) for level, n in rows if n >= min_count]
+    n_hidden_levels = len(rows) - len(shown)
+    n_hidden = sum(n for _, n in rows if n < min_count)
+    while shown and 0 < n_hidden < min_count:
+        n_hidden += shown.pop()[1]
+        n_hidden_levels += 1
+    return dict(shown), n_hidden_levels
 
 
 def _kind(series: pl.Series, n_unique: int) -> str:
@@ -86,8 +130,8 @@ def _kind(series: pl.Series, n_unique: int) -> str:
         return "numeric"
     if dtype == pl.Duration:
         return "duration"
-    if dtype.is_temporal():
-        return "datetime"
+    if dtype == pl.Date or isinstance(dtype, pl.Datetime):
+        return "date_of_birth" if _BIRTH_DATE.search(series.name) else "datetime"
     if dtype in (pl.String, pl.Categorical) or isinstance(dtype, pl.Enum):
         return "categorical" if n_unique <= MAX_LEVELS else "free_text"
     if isinstance(dtype, pl.Struct):
@@ -106,8 +150,16 @@ def summarise_column(
 
     Returns:
         dict[str, Any]: ``dtype``, ``kind``, ``n``, ``pct_missing``,
-        ``n_unique`` and, by kind, ``quantiles`` / ``levels`` / ``months`` /
-        ``fields``.
+        ``n_unique`` and, by kind:
+
+        - numeric: ``quantiles``, or ``levels`` + ``n_levels_suppressed`` when
+          it has at most ``MAX_NUMERIC_LEVELS`` distinct values;
+        - duration: ``quantiles_hours``;
+        - categorical, boolean: ``levels`` + ``n_levels_suppressed``;
+        - datetime: ``quantiles_month`` (``"YYYY-MM"``) and ``years`` +
+          ``n_years_suppressed``;
+        - struct: ``fields``;
+        - id, date_of_birth, free_text, other: nothing more.
     """
     n = series.len()
     n_missing = series.null_count()
@@ -120,15 +172,19 @@ def summarise_column(
         "pct_missing": round(100 * n_missing / n, 1) if n else None,
         "n_unique": n_unique,
     }
-    if kind == "numeric":
+    if kind == "numeric" and n_unique <= MAX_NUMERIC_LEVELS:
+        entry["levels"], entry["n_levels_suppressed"] = _counts(series, min_count)
+    elif kind == "numeric":
         entry["quantiles"] = _quantiles(series, min_count)
     elif kind == "duration":
         hours = series.dt.total_seconds() / 3600
         entry["quantiles_hours"] = _quantiles(hours, min_count)
     elif kind in ("categorical", "boolean"):
-        entry["levels"] = _counts(series, min_count)
+        entry["levels"], entry["n_levels_suppressed"] = _counts(series, min_count)
     elif kind == "datetime":
-        entry["months"] = _counts(series.dt.strftime("%Y-%m"), min_count)
+        entry["quantiles_month"] = _month_quantiles(series, min_count)
+        years, entry["n_years_suppressed"] = _counts(series.dt.year(), min_count)
+        entry["years"] = dict(sorted(years.items()))
     elif kind == "struct":
         entry["fields"] = {
             field: summarise_column(series.struct.field(field), min_count=min_count)
@@ -143,9 +199,9 @@ def _rows_per_observation(
     per_key = frame.group_by(primary_key).len()
     return {
         "n_with_rows": per_key.height,
-        "pct_with_rows": round(100 * per_key.height / obs_keys.len(), 1)
-        if obs_keys.len()
-        else None,
+        "pct_with_rows": (
+            round(100 * per_key.height / obs_keys.len(), 1) if obs_keys.len() else None
+        ),
         "quantiles": _quantiles(per_key["len"], min_count),
     }
 
@@ -185,8 +241,12 @@ def summarise_frame(
 
     Returns:
         dict[str, Any]: Columns and dtypes, rows per observation, hours from
-        the anchor and summaries of ``value`` and ``value_unit``.
+        the anchor and summaries of ``value`` and ``value_unit``, all counted
+        over the rows whose `primary_key` is in `obs` (``obsm`` can still hold
+        rows of observations excluded after extraction).
     """
+    if primary_key in frame.columns:
+        frame = frame.join(obs.select(primary_key).unique(), on=primary_key, how="semi")
     entry: dict[str, Any] = {
         "n_rows": frame.height,
         "columns": {name: str(dtype) for name, dtype in frame.schema.items()},
@@ -267,21 +327,23 @@ def _fmt(value: Any) -> str:
     return str(value)
 
 
-def _fmt_quantiles(quantiles: Mapping[str, float] | None) -> str:
+def _fmt_quantiles(quantiles: Mapping[str, Any] | None) -> str:
     if not quantiles:
         return ""
-    return " / ".join(_fmt(v) for v in quantiles.values())
+    return " / ".join(f"{label} {_fmt(v)}" for label, v in quantiles.items())
 
 
-def _fmt_counts(counts: Mapping[str, Any], limit: int = 12) -> str:
-    shown = [f"{level}: {n}" for level, n in counts.items() if n != SUPPRESSED]
-    n_suppressed = sum(1 for n in counts.values() if n == SUPPRESSED)
+def _fmt_counts(
+    counts: Mapping[str, int], n_suppressed: int, noun: str = "level", limit: int = 12
+) -> str:
+    shown = [f"{level}: {n}" for level, n in counts.items()]
     text = ", ".join(shown[:limit])
     if len(shown) > limit:
         text += f", … ({len(shown) - limit} more)"
     if n_suppressed:
-        text += f" ({n_suppressed} levels suppressed)"
-    return text
+        plural = "" if n_suppressed == 1 else "s"
+        text += f" ({n_suppressed} {noun}{plural} suppressed)"
+    return text.strip()
 
 
 def _describe(entry: Mapping[str, Any]) -> str:
@@ -290,10 +352,15 @@ def _describe(entry: Mapping[str, Any]) -> str:
     if "quantiles_hours" in entry:
         return f"hours: {_fmt_quantiles(entry['quantiles_hours'])}"
     if "levels" in entry:
-        return _fmt_counts(entry["levels"])
-    if "months" in entry:
-        months = [m for m, n in entry["months"].items() if n != SUPPRESSED]
-        return f"{min(months)} … {max(months)}" if months else ""
+        return _fmt_counts(entry["levels"], entry.get("n_levels_suppressed", 0))
+    if "quantiles_month" in entry:
+        parts = []
+        if entry["quantiles_month"]:
+            parts.append(f"months: {_fmt_quantiles(entry['quantiles_month'])}")
+        years = _fmt_counts(entry["years"], entry["n_years_suppressed"], "year")
+        if years:
+            parts.append(f"years: {years}")
+        return "; ".join(parts)
     return ""
 
 
@@ -323,8 +390,11 @@ def codebook_markdown(codebook: Mapping[str, Any]) -> str:
         "",
         (
             f"{codebook['n_observations']} observations (`{codebook['primary_key']}`). "
-            f"No patient-level values: counts below {k} are suppressed, numeric columns "
-            "show p1 / p25 / p50 / p75 / p99 (p25 / p50 / p75 for small n), datetimes the first … last month."
+            f"No patient-level values: counts below {k} are suppressed (level names "
+            f"too), percentiles (p1 … p99, nearest rank) are shown only with at least "
+            f"{k} values on each side, datetimes as the month of those percentiles "
+            "and counts per year, dates of birth not at all. obsm frames count only "
+            "rows of observations in obs."
         ),
         "",
         "## obs",

@@ -24,6 +24,8 @@ the source database). The usual setup:
    `corr codebook output/cohort.corr3`).
 5. `corr pull` fetches `output_agg/` only. Read `codebook.md` (dtypes,
    missingness, distributions, units), write the analysis, repeat.
+   Counts below `min_count` are hidden: "(2 levels suppressed)" with no
+   counts means a level is rare, not that the column is empty.
 
 This loop is a recommendation, not a prerequisite. In a repo without
 `corr.toml`, ask the user for the Concepts API project and pass `--project`;

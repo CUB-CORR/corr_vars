@@ -2285,11 +2285,14 @@ class Cohort:
         """Describe obs and obsm without any patient-level value.
 
         Per obs column: dtype, n, % missing, n unique, and by kind percentiles
-        (no min/max), level counts or months; counts below `min_count` are
-        suppressed, ID-like and free-text columns show missingness only. Per
-        obsm frame: columns, rows per observation, hours from ``t_eligible``
-        and the ``value`` / ``value_unit`` distribution. See
-        :mod:`corr_vars.core.codebook`.
+        (no min/max, only with `min_count` values on each side), level counts
+        (also for numeric columns with few distinct values) or, for datetimes,
+        the month of the percentiles and counts per year. Counts below
+        `min_count` are suppressed without naming the level; ID-like,
+        free-text and date-of-birth columns show missingness only. Per obsm
+        frame, restricted to observations in obs: columns, rows per
+        observation, hours from ``t_eligible`` and the ``value`` /
+        ``value_unit`` distribution. See :mod:`corr_vars.core.codebook`.
 
         Args:
             output_dir (str | PathLike[str] | None): When given, also write
