@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>corr_vars.core.codebook &#8212; CORR-Variables 2.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2080b43f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=ecfc290d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=ee1b9d3f"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/corr_vars/core/codebook';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/copy-button-enhancement.js?v=25b28c08"></script>
+    <link rel="icon" href="../../../_static/corr_favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">CORR-Variables 2.2.0 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Learning Resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials and Getting Started</a></li>
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/charite_demo.html">Tutorial: a first study on the Charité demo dataset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">The <code class="docutils literal notranslate"><span class="pre">corr</span></code> command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../custom_variables.html">Custom Variables Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing_variables.html">Contributing New Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guides/variable-naming.html">Variable naming guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting.html">Troubleshooting Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api/cohort.html">Cohort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/core.html">Core Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/codebook.html">Codebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/concepts.html">Concepts API</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/sources.html">Data Sources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/charite_demo.html">Charité Demo Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/reprodicu.html">reprodICU Data Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/local_datasource.html">Local Data Source (skeleton)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/aggregation.html">Aggregated Variables</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/plot.html">Plotting</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/utils.html">Utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_time.html">Time Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_base.html">Base Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_frames.html">DataFrame Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_outcomes.html">Free-Day Outcomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_helpers.html">Extraction Helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_tableone.html">TableOne Export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_debug.html">Debug</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars/issues/new?title=Issue%20on%20page%20%2F_modules/corr_vars/core/codebook.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for corr_vars.core.codebook</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Privacy-safe codebook of a cohort: types, missingness and coarse distributions.</span>
+
+<span class="sd">The codebook describes the *shape* of ``obs`` and ``obsm`` without any</span>
+<span class="sd">patient-level value, so it can leave the server and be read by an analyst or a</span>
+<span class="sd">coding agent that has no access to the data:</span>
+
+<span class="sd">- every column: dtype, n, % missing, n unique;</span>
+<span class="sd">- numeric and duration columns: percentiles from p1 / p25 / p50 / p75 / p99,</span>
+<span class="sd">  no min or max. A percentile is published only when at least ``min_count``</span>
+<span class="sd">  values lie on each side of it (p25 / p75 need ``4 * min_count`` values, p1 /</span>
+<span class="sd">  p99 ``100 * min_count``), and it is an observed value (nearest rank), never</span>
+<span class="sd">  an interpolation between two values;</span>
+<span class="sd">- numeric columns with at most ``MAX_NUMERIC_LEVELS`` distinct values (0/1</span>
+<span class="sd">  flags, scores, years): counts per value like a categorical column, because</span>
+<span class="sd">  percentiles of a few distinct values reveal counts;</span>
+<span class="sd">- categorical and boolean columns: counts per level. Levels seen fewer than</span>
+<span class="sd">  ``min_count`` times are not named, only counted (``n_levels_suppressed``);</span>
+<span class="sd">- datetimes: the month of p1 … p99 under the same rule, and counts per year</span>
+<span class="sd">  (rare years suppressed like levels). No per-month counts;</span>
+<span class="sd">- dates of birth (a date/datetime column named like ``birthdate`` or</span>
+<span class="sd">  ``date_of_birth``): dtype and missingness only, as for ID-like and free-text</span>
+<span class="sd">  columns;</span>
+<span class="sd">- struct columns (``*_detail``): one entry per field;</span>
+<span class="sd">- ``obsm`` frames: only rows of observations still in ``obs``.</span>
+
+<span class="sd">Suppression is complementary: when the suppressed levels add up to fewer than</span>
+<span class="sd">``min_count``, the next-smallest published levels are suppressed as well, so a</span>
+<span class="sd">small count cannot be read off as the total minus the published counts. It can</span>
+<span class="sd">still be bounded; the codebook is a safeguard against accidental disclosure,</span>
+<span class="sd">not a formal anonymisation.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.definitions.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ObsLevel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+
+<span class="n">DEFAULT_MIN_COUNT</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="sd">"""Smallest count published; smaller level, year and sample counts are suppressed."""</span>
+
+<span class="n">MAX_LEVELS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="sd">"""A string column with more distinct values than this is treated as free text."""</span>
+
+<span class="n">MAX_NUMERIC_LEVELS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="sd">"""A numeric column with at most this many distinct values is summarised by</span>
+<span class="sd">counts per value instead of percentiles."""</span>
+
+<span class="n">QUANTILES</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">)</span>
+<span class="sd">"""Percentiles reported for numeric columns (no min/max: those are single values).</span>
+<span class="sd">Each needs ``min_count`` values on either side; see :func:`_quantile_ranks`."""</span>
+
+<span class="n">_BIRTH_DATE</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">re</span><span class="o">.</span><span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s2">"birth|^dob$|_dob$|^dob_|geburt"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span>
+<span class="p">)</span>
+<span class="sd">"""Name of a date/datetime column treated as a date of birth (no distribution)."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_id_like</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ObsLevel</span><span class="o">.</span><span class="n">primary_keys</span><span class="p">()</span> <span class="ow">or</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"_id"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_quantile_ranks</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Nearest-rank index of each percentile with ``min_count`` values on each side."""</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="sa">f</span><span class="s2">"p</span><span class="si">{</span><span class="nb">round</span><span class="p">(</span><span class="n">q</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">q</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">QUANTILES</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="ow">and</span> <span class="nb">min</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">q</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="n">min_count</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_quantiles</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">drop_nulls</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">pl</span><span class="o">.</span><span class="n">Boolean</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">dtype</span><span class="o">.</span><span class="n">is_float</span><span class="p">():</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">is_finite</span><span class="p">())</span>
+    <span class="n">ranks</span> <span class="o">=</span> <span class="n">_quantile_ranks</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">len</span><span class="p">(),</span> <span class="n">min_count</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ranks</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">ordered</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">label</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ordered</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ranks</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_month_quantiles</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">ordered</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">drop_nulls</span><span class="p">()</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+    <span class="n">ranks</span> <span class="o">=</span> <span class="n">_quantile_ranks</span><span class="p">(</span><span class="n">ordered</span><span class="o">.</span><span class="n">len</span><span class="p">(),</span> <span class="n">min_count</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ranks</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">months</span> <span class="o">=</span> <span class="n">ordered</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">label</span><span class="p">:</span> <span class="n">months</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ranks</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_counts</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Count each non-null level; rare levels are dropped and only counted.</span>
+
+<span class="sd">    Returns the published ``{level: n}`` (most frequent first) and the number</span>
+<span class="sd">    of suppressed levels. A level seen fewer than `min_count` times is never</span>
+<span class="sd">    named. When the suppressed levels add up to fewer than `min_count` values,</span>
+<span class="sd">    the smallest published levels are suppressed too, so the total minus the</span>
+<span class="sd">    published counts does not reveal a small count.</span>
+<span class="sd">    """</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">drop_nulls</span><span class="p">()</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">String</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"n"</span><span class="p">)</span><span class="o">.</span><span class="n">rows</span><span class="p">()</span>
+    <span class="n">shown</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">str</span><span class="p">(</span><span class="n">level</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="n">min_count</span><span class="p">]</span>
+    <span class="n">n_hidden_levels</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">shown</span><span class="p">)</span>
+    <span class="n">n_hidden</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="n">min_count</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">shown</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">n_hidden</span> <span class="o">&lt;</span> <span class="n">min_count</span><span class="p">:</span>
+        <span class="n">n_hidden</span> <span class="o">+=</span> <span class="n">shown</span><span class="o">.</span><span class="n">pop</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">n_hidden_levels</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">shown</span><span class="p">),</span> <span class="n">n_hidden_levels</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_kind</span><span class="p">(</span><span class="n">series</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">n_unique</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">dtype</span> <span class="o">=</span> <span class="n">series</span><span class="o">.</span><span class="n">dtype</span>
+    <span class="k">if</span> <span class="n">_is_id_like</span><span class="p">(</span><span class="n">series</span><span class="o">.</span><span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"id"</span>
+    <span class="k">if</span> <span class="n">dtype</span> <span class="o">==</span> <span class="n">pl</span><span class="o">.</span><span class="n">Boolean</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"boolean"</span>
+    <span class="k">if</span> <span class="n">dtype</span><span class="o">.</span><span class="n">is_numeric</span><span class="p">():</span>
+        <span class="k">return</span> <span class="s2">"numeric"</span>
+    <span class="k">if</span> <span class="n">dtype</span> <span class="o">==</span> <span class="n">pl</span><span class="o">.</span><span class="n">Duration</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"duration"</span>
+    <span class="k">if</span> <span class="n">dtype</span> <span class="o">==</span> <span class="n">pl</span><span class="o">.</span><span class="n">Date</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dtype</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">Datetime</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"date_of_birth"</span> <span class="k">if</span> <span class="n">_BIRTH_DATE</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">series</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"datetime"</span>
+    <span class="k">if</span> <span class="n">dtype</span> <span class="ow">in</span> <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">String</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">Categorical</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dtype</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">Enum</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"categorical"</span> <span class="k">if</span> <span class="n">n_unique</span> <span class="o">&lt;=</span> <span class="n">MAX_LEVELS</span> <span class="k">else</span> <span class="s2">"free_text"</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dtype</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">Struct</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"struct"</span>
+    <span class="k">return</span> <span class="s2">"other"</span>
+
+
+<div class="viewcode-block" id="summarise_column">
+<a class="viewcode-back" href="../../../api/codebook.html#corr_vars.core.codebook.summarise_column">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">summarise_column</span><span class="p">(</span>
+    <span class="n">series</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_MIN_COUNT</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Describe one column without any patient-level value.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        series (pl.Series): The column.</span>
+<span class="sd">        min_count (int): Smallest count published.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        dict[str, Any]: ``dtype``, ``kind``, ``n``, ``pct_missing``,</span>
+<span class="sd">        ``n_unique`` and, by kind:</span>
+
+<span class="sd">        - numeric: ``quantiles``, or ``levels`` + ``n_levels_suppressed`` when</span>
+<span class="sd">          it has at most ``MAX_NUMERIC_LEVELS`` distinct values;</span>
+<span class="sd">        - duration: ``quantiles_hours``;</span>
+<span class="sd">        - categorical, boolean: ``levels`` + ``n_levels_suppressed``;</span>
+<span class="sd">        - datetime: ``quantiles_month`` (``"YYYY-MM"``) and ``years`` +</span>
+<span class="sd">          ``n_years_suppressed``;</span>
+<span class="sd">        - struct: ``fields``;</span>
+<span class="sd">        - id, date_of_birth, free_text, other: nothing more.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">series</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
+    <span class="n">n_missing</span> <span class="o">=</span> <span class="n">series</span><span class="o">.</span><span class="n">null_count</span><span class="p">()</span>
+    <span class="n">n_unique</span> <span class="o">=</span> <span class="n">series</span><span class="o">.</span><span class="n">drop_nulls</span><span class="p">()</span><span class="o">.</span><span class="n">n_unique</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="n">n_missing</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">_kind</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">n_unique</span><span class="p">)</span>
+    <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"dtype"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">series</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span>
+        <span class="s2">"kind"</span><span class="p">:</span> <span class="n">kind</span><span class="p">,</span>
+        <span class="s2">"n"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
+        <span class="s2">"pct_missing"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">n_missing</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"n_unique"</span><span class="p">:</span> <span class="n">n_unique</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"numeric"</span> <span class="ow">and</span> <span class="n">n_unique</span> <span class="o">&lt;=</span> <span class="n">MAX_NUMERIC_LEVELS</span><span class="p">:</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"levels"</span><span class="p">],</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"n_levels_suppressed"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_counts</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">min_count</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"numeric"</span><span class="p">:</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"quantiles"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_quantiles</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">min_count</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"duration"</span><span class="p">:</span>
+        <span class="n">hours</span> <span class="o">=</span> <span class="n">series</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mi">3600</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"quantiles_hours"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_quantiles</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">min_count</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"categorical"</span><span class="p">,</span> <span class="s2">"boolean"</span><span class="p">):</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"levels"</span><span class="p">],</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"n_levels_suppressed"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_counts</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">min_count</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"datetime"</span><span class="p">:</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"quantiles_month"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_month_quantiles</span><span class="p">(</span><span class="n">series</span><span class="p">,</span> <span class="n">min_count</span><span class="p">)</span>
+        <span class="n">years</span><span class="p">,</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"n_years_suppressed"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_counts</span><span class="p">(</span><span class="n">series</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span><span class="p">(),</span> <span class="n">min_count</span><span class="p">)</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"years"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">years</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+    <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"struct"</span><span class="p">:</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s2">"fields"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">field</span><span class="p">:</span> <span class="n">summarise_column</span><span class="p">(</span><span class="n">series</span><span class="o">.</span><span class="n">struct</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">field</span><span class="p">),</span> <span class="n">min_count</span><span class="o">=</span><span class="n">min_count</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">series</span><span class="o">.</span><span class="n">struct</span><span class="o">.</span><span class="n">fields</span>
+        <span class="p">}</span>
+    <span class="k">return</span> <span class="n">entry</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_rows_per_observation</span><span class="p">(</span>
+    <span class="n">frame</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">obs_keys</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">primary_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+    <span class="n">per_key</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="n">primary_key</span><span class="p">)</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"n_with_rows"</span><span class="p">:</span> <span class="n">per_key</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
+        <span class="s2">"pct_with_rows"</span><span class="p">:</span> <span class="p">(</span>
+            <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">per_key</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="n">obs_keys</span><span class="o">.</span><span class="n">len</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">obs_keys</span><span class="o">.</span><span class="n">len</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">),</span>
+        <span class="s2">"quantiles"</span><span class="p">:</span> <span class="n">_quantiles</span><span class="p">(</span><span class="n">per_key</span><span class="p">[</span><span class="s2">"len"</span><span class="p">],</span> <span class="n">min_count</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_hours_from_anchor</span><span class="p">(</span>
+    <span class="n">frame</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">obs</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">primary_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">anchor</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"recordtime"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span> <span class="ow">or</span> <span class="n">anchor</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">obs</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">joined</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">primary_key</span><span class="p">,</span> <span class="s2">"recordtime"</span><span class="p">)</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="n">obs</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">primary_key</span><span class="p">,</span> <span class="n">anchor</span><span class="p">),</span> <span class="n">on</span><span class="o">=</span><span class="n">primary_key</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span>
+    <span class="p">)</span>
+    <span class="n">hours</span> <span class="o">=</span> <span class="p">(</span><span class="n">joined</span><span class="p">[</span><span class="s2">"recordtime"</span><span class="p">]</span> <span class="o">-</span> <span class="n">joined</span><span class="p">[</span><span class="n">anchor</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mi">3600</span>
+    <span class="k">return</span> <span class="n">_quantiles</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">min_count</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="summarise_frame">
+<a class="viewcode-back" href="../../../api/codebook.html#corr_vars.core.codebook.summarise_frame">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">summarise_frame</span><span class="p">(</span>
+    <span class="n">frame</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">obs</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">primary_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">anchor</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_MIN_COUNT</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Describe one ``obsm`` frame.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        frame (pl.DataFrame): The time-series frame.</span>
+<span class="sd">        obs (pl.DataFrame): The cohort's ``obs`` (for the keys and the anchor).</span>
+<span class="sd">        primary_key (str): Primary key column.</span>
+<span class="sd">        anchor (str): ``obs`` column the record times are measured from.</span>
+<span class="sd">        min_count (int): Smallest count published.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        dict[str, Any]: Columns and dtypes, rows per observation, hours from</span>
+<span class="sd">        the anchor and summaries of ``value`` and ``value_unit``, all counted</span>
+<span class="sd">        over the rows whose `primary_key` is in `obs` (``obsm`` can still hold</span>
+<span class="sd">        rows of observations excluded after extraction).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">primary_key</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">obs</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">primary_key</span><span class="p">)</span><span class="o">.</span><span class="n">unique</span><span class="p">(),</span> <span class="n">on</span><span class="o">=</span><span class="n">primary_key</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"semi"</span><span class="p">)</span>
+    <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"n_rows"</span><span class="p">:</span> <span class="n">frame</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
+        <span class="s2">"columns"</span><span class="p">:</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">dtype</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">dtype</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">schema</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+        <span class="s2">"rows_per_observation"</span><span class="p">:</span> <span class="n">_rows_per_observation</span><span class="p">(</span>
+            <span class="n">frame</span><span class="p">,</span> <span class="n">obs</span><span class="p">[</span><span class="n">primary_key</span><span class="p">],</span> <span class="n">primary_key</span><span class="p">,</span> <span class="n">min_count</span>
+        <span class="p">),</span>
+        <span class="s2">"anchor"</span><span class="p">:</span> <span class="n">anchor</span><span class="p">,</span>
+        <span class="s2">"hours_from_anchor"</span><span class="p">:</span> <span class="n">_hours_from_anchor</span><span class="p">(</span>
+            <span class="n">frame</span><span class="p">,</span> <span class="n">obs</span><span class="p">,</span> <span class="n">primary_key</span><span class="p">,</span> <span class="n">anchor</span><span class="p">,</span> <span class="n">min_count</span>
+        <span class="p">),</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="s2">"value_unit"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">entry</span><span class="p">[</span><span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">summarise_column</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="n">column</span><span class="p">],</span> <span class="n">min_count</span><span class="o">=</span><span class="n">min_count</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">entry</span></div>
+
+
+
+<div class="viewcode-block" id="build_codebook">
+<a class="viewcode-back" href="../../../api/codebook.html#corr_vars.core.codebook.build_codebook">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_codebook</span><span class="p">(</span>
+    <span class="n">obs</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">obsm</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">primary_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">anchor</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">min_count</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_MIN_COUNT</span><span class="p">,</span>
+    <span class="n">concept_versions</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Build the codebook of a cohort's ``obs`` and ``obsm``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        obs (pl.DataFrame): One row per observation.</span>
+<span class="sd">        obsm (Mapping[str, pl.DataFrame]): Time-series frames by variable.</span>
+<span class="sd">        primary_key (str): Primary key column of `obs`.</span>
+<span class="sd">        anchor (str): ``obs`` column the ``obsm`` record times are measured from.</span>
+<span class="sd">        min_count (int): Smallest count published.</span>
+<span class="sd">        concept_versions (Mapping[str, Any] | None): ``Cohort.concept_versions``;</span>
+<span class="sd">            each variable's concept, source and version are copied in.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        dict[str, Any]: ``{"min_count", "n_observations", "obs", "obsm"}``.</span>
+<span class="sd">    """</span>
+    <span class="n">versions</span> <span class="o">=</span> <span class="n">concept_versions</span> <span class="ow">or</span> <span class="p">{}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">provenance</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">records</span> <span class="o">=</span> <span class="n">versions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">records</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"source"</span><span class="p">,</span> <span class="s2">"taxonomy"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"concept_id"</span><span class="p">,</span> <span class="s2">"version"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[{</span><span class="n">k</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">r</span><span class="p">}</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span><span class="p">]</span>
+
+    <span class="n">obs_entries</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">obs</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">obs_entries</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">summarise_column</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">min_count</span><span class="o">=</span><span class="n">min_count</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">concept</span> <span class="o">:=</span> <span class="n">provenance</span><span class="p">(</span><span class="n">name</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">obs_entries</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"concept"</span><span class="p">]</span> <span class="o">=</span> <span class="n">concept</span>
+
+    <span class="n">obsm_entries</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">obsm</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">obsm_entries</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">summarise_frame</span><span class="p">(</span>
+            <span class="n">frame</span><span class="p">,</span> <span class="n">obs</span><span class="p">,</span> <span class="n">primary_key</span><span class="o">=</span><span class="n">primary_key</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">anchor</span><span class="p">,</span> <span class="n">min_count</span><span class="o">=</span><span class="n">min_count</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">concept</span> <span class="o">:=</span> <span class="n">provenance</span><span class="p">(</span><span class="n">name</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">obsm_entries</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"concept"</span><span class="p">]</span> <span class="o">=</span> <span class="n">concept</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"min_count"</span><span class="p">:</span> <span class="n">min_count</span><span class="p">,</span>
+        <span class="s2">"primary_key"</span><span class="p">:</span> <span class="n">primary_key</span><span class="p">,</span>
+        <span class="s2">"n_observations"</span><span class="p">:</span> <span class="n">obs</span><span class="o">.</span><span class="n">height</span><span class="p">,</span>
+        <span class="s2">"obs"</span><span class="p">:</span> <span class="n">obs_entries</span><span class="p">,</span>
+        <span class="s2">"obsm"</span><span class="p">:</span> <span class="n">obsm_entries</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fmt</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fmt_quantiles</span><span class="p">(</span><span class="n">quantiles</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">quantiles</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">""</span>
+    <span class="k">return</span> <span class="s2">" / "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">_fmt</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">quantiles</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fmt_counts</span><span class="p">(</span>
+    <span class="n">counts</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">n_suppressed</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">noun</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"level"</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">shown</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">shown</span><span class="p">[:</span><span class="n">limit</span><span class="p">])</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">shown</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">:</span>
+        <span class="n">text</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">", … (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">shown</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">limit</span><span class="si">}</span><span class="s2"> more)"</span>
+    <span class="k">if</span> <span class="n">n_suppressed</span><span class="p">:</span>
+        <span class="n">plural</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">n_suppressed</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">"s"</span>
+        <span class="n">text</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">" (</span><span class="si">{</span><span class="n">n_suppressed</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">noun</span><span class="si">}{</span><span class="n">plural</span><span class="si">}</span><span class="s2"> suppressed)"</span>
+    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_describe</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"quantiles"</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_fmt_quantiles</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"quantiles"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="s2">"quantiles_hours"</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"hours: </span><span class="si">{</span><span class="n">_fmt_quantiles</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'quantiles_hours'</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="s2">"levels"</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_fmt_counts</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"levels"</span><span class="p">],</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"n_levels_suppressed"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="k">if</span> <span class="s2">"quantiles_month"</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">:</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"quantiles_month"</span><span class="p">]:</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"months: </span><span class="si">{</span><span class="n">_fmt_quantiles</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'quantiles_month'</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">years</span> <span class="o">=</span> <span class="n">_fmt_counts</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"years"</span><span class="p">],</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"n_years_suppressed"</span><span class="p">],</span> <span class="s2">"year"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">years</span><span class="p">:</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"years: </span><span class="si">{</span><span class="n">years</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_obs_rows</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"| `</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">` | </span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'dtype'</span><span class="p">]</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">]</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'n'</span><span class="p">]</span><span class="si">}</span><span class="s2"> | "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_fmt</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'pct_missing'</span><span class="p">])</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'n_unique'</span><span class="p">]</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">_describe</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span><span class="si">}</span><span class="s2"> |"</span>
+    <span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">sub</span> <span class="ow">in</span> <span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fields"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_obs_rows</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">sub</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">rows</span>
+
+
+<div class="viewcode-block" id="codebook_markdown">
+<a class="viewcode-back" href="../../../api/codebook.html#corr_vars.core.codebook.codebook_markdown">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">codebook_markdown</span><span class="p">(</span><span class="n">codebook</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Render a codebook as Markdown, for people and coding agents.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        codebook (Mapping[str, Any]): A result of :func:`build_codebook`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        str: The Markdown document.</span>
+<span class="sd">    """</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">codebook</span><span class="p">[</span><span class="s2">"min_count"</span><span class="p">]</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"# Codebook"</span><span class="p">,</span>
+        <span class="s2">""</span><span class="p">,</span>
+        <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">codebook</span><span class="p">[</span><span class="s1">'n_observations'</span><span class="p">]</span><span class="si">}</span><span class="s2"> observations (`</span><span class="si">{</span><span class="n">codebook</span><span class="p">[</span><span class="s1">'primary_key'</span><span class="p">]</span><span class="si">}</span><span class="s2">`). "</span>
+            <span class="sa">f</span><span class="s2">"No patient-level values: counts below </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> are suppressed (level names "</span>
+            <span class="sa">f</span><span class="s2">"too), percentiles (p1 … p99, nearest rank) are shown only with at least "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> values on each side, datetimes as the month of those percentiles "</span>
+            <span class="s2">"and counts per year, dates of birth not at all. obsm frames count only "</span>
+            <span class="s2">"rows of observations in obs."</span>
+        <span class="p">),</span>
+        <span class="s2">""</span><span class="p">,</span>
+        <span class="s2">"## obs"</span><span class="p">,</span>
+        <span class="s2">""</span><span class="p">,</span>
+        <span class="s2">"| column | dtype | kind | n | % missing | n unique | distribution |"</span><span class="p">,</span>
+        <span class="s2">"|---|---|---|---|---|---|---|"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">codebook</span><span class="p">[</span><span class="s2">"obs"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_obs_rows</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">entry</span><span class="p">))</span>
+
+    <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"## obsm"</span><span class="p">,</span> <span class="s2">""</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">codebook</span><span class="p">[</span><span class="s2">"obsm"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"rows_per_observation"</span><span class="p">]</span>
+        <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">"### `</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">`"</span><span class="p">,</span>
+            <span class="s2">""</span><span class="p">,</span>
+            <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"- rows: </span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'n_rows'</span><span class="p">]</span><span class="si">}</span><span class="s2">, observations with rows: "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rows</span><span class="p">[</span><span class="s1">'n_with_rows'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">_fmt</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s1">'pct_with_rows'</span><span class="p">])</span><span class="si">}</span><span class="s2"> %), rows per "</span>
+                <span class="sa">f</span><span class="s2">"observation: </span><span class="si">{</span><span class="n">_fmt_quantiles</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s1">'quantiles'</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">),</span>
+            <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"- hours from `</span><span class="si">{</span><span class="n">entry</span><span class="p">[</span><span class="s1">'anchor'</span><span class="p">]</span><span class="si">}</span><span class="s2">`: "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_fmt_quantiles</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'hours_from_anchor'</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">),</span>
+            <span class="s2">"- columns: "</span>
+            <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"`</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">` </span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"columns"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()),</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="s2">"value_unit"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">:</span>
+                <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"- </span><span class="si">{</span><span class="n">column</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">_describe</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="n">column</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"concept"</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"- concept: </span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'concept'</span><span class="p">],</span><span class="w"> </span><span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span></div>
+
+
+
+<div class="viewcode-block" id="write_codebook">
+<a class="viewcode-back" href="../../../api/codebook.html#corr_vars.core.codebook.write_codebook">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_codebook</span><span class="p">(</span>
+    <span class="n">codebook</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Write ``codebook.md`` and ``codebook.json`` into `output_dir`.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        codebook (Mapping[str, Any]): A result of :func:`build_codebook`.</span>
+<span class="sd">        output_dir (str | PathLike[str]): Target directory, created if missing.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        tuple[Path, Path]: The Markdown and JSON paths.</span>
+<span class="sd">    """</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">md_path</span><span class="p">,</span> <span class="n">json_path</span> <span class="o">=</span> <span class="n">out</span> <span class="o">/</span> <span class="s2">"codebook.md"</span><span class="p">,</span> <span class="n">out</span> <span class="o">/</span> <span class="s2">"codebook.json"</span>
+    <span class="n">md_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">codebook_markdown</span><span class="p">(</span><span class="n">codebook</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="n">json_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">codebook</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">md_path</span><span class="p">,</span> <span class="n">json_path</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Moritz Thiele, Pedram Ramezani, and Dario von Wedel
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Moritz Thiele, Pedram Ramezani, and Dario von Wedel.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

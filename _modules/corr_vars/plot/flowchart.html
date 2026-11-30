@@ -1,0 +1,1291 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>corr_vars.plot.flowchart &#8212; CORR-Variables 2.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2080b43f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=ecfc290d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=ee1b9d3f"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/corr_vars/plot/flowchart';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/copy-button-enhancement.js?v=25b28c08"></script>
+    <link rel="icon" href="../../../_static/corr_favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">CORR-Variables 2.2.0 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Learning Resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials and Getting Started</a></li>
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/charite_demo.html">Tutorial: a first study on the Charité demo dataset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">The <code class="docutils literal notranslate"><span class="pre">corr</span></code> command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../custom_variables.html">Custom Variables Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing_variables.html">Contributing New Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guides/variable-naming.html">Variable naming guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting.html">Troubleshooting Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api/cohort.html">Cohort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/core.html">Core Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/codebook.html">Codebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/concepts.html">Concepts API</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/sources.html">Data Sources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/charite_demo.html">Charité Demo Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/reprodicu.html">reprodICU Data Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/local_datasource.html">Local Data Source (skeleton)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/aggregation.html">Aggregated Variables</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/plot.html">Plotting</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/utils.html">Utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_time.html">Time Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_base.html">Base Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_frames.html">DataFrame Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_outcomes.html">Free-Day Outcomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_helpers.html">Extraction Helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_tableone.html">TableOne Export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_debug.html">Debug</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars/issues/new?title=Issue%20on%20page%20%2F_modules/corr_vars/plot/flowchart.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for corr_vars.plot.flowchart</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Cohort flowcharts drawn with matplotlib.</span>
+
+<span class="sd">Two layouts read the same :class:`~corr_vars.core.change_tracker.ChangeTrackerPipeline`:</span>
+
+<span class="sd">- ``cascade`` — every tracker step in sequence, each with a dashed side box holding</span>
+<span class="sd">  the number of observations it removed (and its substeps, if any). The audit view.</span>
+<span class="sd">- ``profile`` — a Lancet-style trial profile: screened → one box listing every</span>
+<span class="sd">  exclusion reason → included → optional arms. The publication view.</span>
+
+<span class="sd">Layout uses explicit coordinates: the axes fill the figure, one data unit is one</span>
+<span class="sd">inch and y runs downward from the top of the page, so box heights computed from</span>
+<span class="sd">the font size are exact. Text widths are measured with ``TextPath`` before any</span>
+<span class="sd">figure exists, which lets every wrap point and the page height be fixed up front.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.font_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">FontProperties</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line2D</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rectangle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.textpath</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextPath</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathLike</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.axes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.figure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Figure</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.core.change_tracker</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChangeTrackerPipeline</span>
+
+
+<span class="c1"># Scaffolding the change tracker puts around a criterion: the leading verb, the row</span>
+<span class="c1"># count spliced in by Cohort ("Excluded 12 rows due to ...") and a trailing "(n=...)".</span>
+<span class="n">_INCLUDE_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\s*include[ds]?\s+"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
+<span class="n">_EXCLUDE_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\s*exclude[ds]?\s+"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
+<span class="n">_ROWS_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b\d[\d',]*\s+rows?\s+due\s+to\s+"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
+<span class="n">_TRAIL_N_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s*\(\s*n\s*=\s*[\d',]+\s*\)\s*$"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="FlowchartStyle">
+<a class="viewcode-back" href="../../../api/plot.html#corr_vars.plot.flowchart.FlowchartStyle">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FlowchartStyle</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Geometry, typography and number format of a flowchart.</span>
+
+<span class="sd">    All lengths are in inches and double as drawing coordinates. Override single</span>
+<span class="sd">    fields by passing them as keyword arguments to the flowchart functions, e.g.</span>
+<span class="sd">    ``create_flowchart(thousands_sep="'", page_width=7.0)``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">page_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">8.27</span>  <span class="c1"># A4 portrait; the page height is derived</span>
+    <span class="n">margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span>  <span class="c1"># left/right page margin</span>
+    <span class="n">top_margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.30</span>
+    <span class="n">bottom_margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span>
+
+    <span class="n">spine_x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.45</span>  <span class="c1"># the vertical trunk</span>
+    <span class="n">main_box_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.40</span>
+    <span class="n">side_x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.05</span>  <span class="c1"># left edge of the excluded/dropped boxes</span>
+    <span class="n">arm_box_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.00</span>
+    <span class="n">arm_gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.30</span>
+
+    <span class="n">pad_x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.10</span>  <span class="c1"># text inset inside a box</span>
+    <span class="n">pad_y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.09</span>
+    <span class="n">line_spacing</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.24</span>  <span class="c1"># baseline-to-baseline, as a multiple of the font size</span>
+    <span class="n">count_col_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.42</span>  <span class="c1"># minimum width of the right-aligned count column</span>
+    <span class="n">count_gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.10</span>  <span class="c1"># count column -&gt; reason text</span>
+    <span class="n">header_gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.09</span>  <span class="c1"># side-box header -&gt; first reason</span>
+    <span class="n">item_gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.035</span>  <span class="c1"># leading between reasons</span>
+
+    <span class="n">side_top_offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.30</span>  <span class="c1"># box above -&gt; side box top</span>
+    <span class="n">drop_after_side</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.40</span>  <span class="c1"># side box bottom -&gt; next main box top</span>
+    <span class="n">min_drop</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.70</span>  <span class="c1"># shortest main -&gt; main drop when a side box is drawn</span>
+    <span class="n">split_gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.60</span>  <span class="c1"># included box -&gt; arms</span>
+    <span class="n">split_bar_frac</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.50</span>  <span class="c1"># where in that gap the horizontal bar sits</span>
+    <span class="n">footnote_gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.32</span>
+    <span class="n">title_gap</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.20</span>  <span class="c1"># title -&gt; first box</span>
+
+    <span class="n">font_family</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"DejaVu Sans"</span>
+    <span class="n">font_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">9.0</span>
+    <span class="n">footnote_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">7.5</span>
+    <span class="n">title_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">11.0</span>
+    <span class="n">box_linewidth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span>
+    <span class="n">connector_linewidth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span>
+    <span class="n">arrow_size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">8.0</span>
+    <span class="n">ink</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"black"</span>
+    <span class="n">fill</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"white"</span>
+
+    <span class="n">thousands_sep</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">","</span>
+    <span class="n">dpi</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">300</span>  <span class="c1"># raster output only</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">line_height</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">font_size</span> <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">size</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">line_spacing</span> <span class="o">/</span> <span class="mf">72.0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fmt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">thousands_sep</span><span class="p">)</span></div>
+
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Box</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A drawn rectangle, in page inches, y measured downward from the top."""</span>
+
+    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># left edge</span>
+    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># top edge</span>
+    <span class="n">w</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">h</span><span class="p">:</span> <span class="nb">float</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">right</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bottom</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">h</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cx</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span> <span class="o">/</span> <span class="mi">2</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">h</span> <span class="o">/</span> <span class="mi">2</span>
+
+
+<div class="viewcode-block" id="ProfileCounts">
+<a class="viewcode-back" href="../../../api/plot.html#corr_vars.plot.flowchart.ProfileCounts">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProfileCounts</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Every number the ``profile`` layout draws."""</span>
+
+    <span class="n">screened</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">included</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">reasons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span>  <span class="c1"># (label, n removed), descending</span>
+    <span class="n">zero_reasons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>  <span class="c1"># steps that removed nobody</span>
+    <span class="n">arms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span>  <span class="c1"># (label, n), in display order</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">excluded</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">screened</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">included</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Text measurement</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">14</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">text_width</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"DejaVu Sans"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Rendered width of ``text`` in inches, measured with ``TextPath``."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="n">prop</span> <span class="o">=</span> <span class="n">FontProperties</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="n">family</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">TextPath</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">text</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">prop</span><span class="o">=</span><span class="n">prop</span><span class="p">)</span><span class="o">.</span><span class="n">get_extents</span><span class="p">()</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mf">72.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">wrap_text</span><span class="p">(</span>
+    <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"DejaVu Sans"</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Greedy word wrap to ``width`` inches.</span>
+
+<span class="sd">    A single word wider than the line is kept whole rather than broken mid-word.</span>
+<span class="sd">    Explicit newlines start a new line.</span>
+<span class="sd">    """</span>
+    <span class="n">lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">paragraph</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">):</span>
+        <span class="n">words</span> <span class="o">=</span> <span class="n">paragraph</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">words</span><span class="p">:</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+            <span class="n">candidate</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">current</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">word</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="n">text_width</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">family</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">width</span><span class="p">:</span>
+                <span class="n">current</span> <span class="o">=</span> <span class="n">candidate</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+                <span class="n">current</span> <span class="o">=</span> <span class="n">word</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">lines</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Drawing primitives</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_box_height</span><span class="p">(</span><span class="n">n_lines</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">,</span> <span class="n">extra</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">style</span><span class="o">.</span><span class="n">pad_y</span> <span class="o">+</span> <span class="n">n_lines</span> <span class="o">*</span> <span class="n">style</span><span class="o">.</span><span class="n">line_height</span><span class="p">()</span> <span class="o">+</span> <span class="n">extra</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_new_figure</span><span class="p">(</span><span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">,</span> <span class="n">page_height</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Figure</span><span class="p">,</span> <span class="n">Axes</span><span class="p">]:</span>
+    <span class="c1"># Created through pyplot so the active backend (e.g. the notebook's inline</span>
+    <span class="c1"># display hook) is resolved, then closed at once: pyplot does not show it</span>
+    <span class="c1"># again, and a notebook displays the returned object exactly once.</span>
+    <span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="n">style</span><span class="o">.</span><span class="n">page_width</span><span class="p">,</span> <span class="n">page_height</span><span class="p">),</span> <span class="n">facecolor</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">fill</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_axes</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">style</span><span class="o">.</span><span class="n">page_width</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">page_height</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_axis_off</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_draw_box</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="n">Box</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">dashed</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span>
+        <span class="n">Rectangle</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">),</span>
+            <span class="n">box</span><span class="o">.</span><span class="n">w</span><span class="p">,</span>
+            <span class="n">box</span><span class="o">.</span><span class="n">h</span><span class="p">,</span>
+            <span class="n">facecolor</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">fill</span><span class="p">,</span>
+            <span class="n">edgecolor</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">ink</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">box_linewidth</span><span class="p">,</span>
+            <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span> <span class="k">if</span> <span class="n">dashed</span> <span class="k">else</span> <span class="s2">"-"</span><span class="p">,</span>
+            <span class="n">joinstyle</span><span class="o">=</span><span class="s2">"miter"</span><span class="p">,</span>
+            <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_draw_lines</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
+    <span class="n">lines</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">top</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">ha</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"left"</span><span class="p">,</span>
+    <span class="n">weight</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"normal"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Draw ``lines`` on a line grid starting at ``top``; return the next free y."""</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="n">style</span><span class="o">.</span><span class="n">font_size</span> <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">size</span>
+    <span class="n">line_h</span> <span class="o">=</span> <span class="n">style</span><span class="o">.</span><span class="n">line_height</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">top</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+            <span class="n">x</span><span class="p">,</span>
+            <span class="n">y</span> <span class="o">+</span> <span class="n">line_h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+            <span class="n">line</span><span class="p">,</span>
+            <span class="n">ha</span><span class="o">=</span><span class="n">ha</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="n">size</span><span class="p">,</span>
+            <span class="n">fontfamily</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">font_family</span><span class="p">,</span>
+            <span class="n">fontweight</span><span class="o">=</span><span class="n">weight</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">ink</span><span class="p">,</span>
+            <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">y</span> <span class="o">+=</span> <span class="n">line_h</span>
+    <span class="k">return</span> <span class="n">y</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_segment</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
+    <span class="n">start</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">end</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span>
+        <span class="n">Line2D</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">start</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">end</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span>
+            <span class="p">[</span><span class="n">start</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">end</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span>
+            <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">ink</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">connector_linewidth</span><span class="p">,</span>
+            <span class="n">solid_capstyle</span><span class="o">=</span><span class="s2">"butt"</span><span class="p">,</span>
+            <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_arrow</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
+    <span class="n">start</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">end</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+        <span class="s2">""</span><span class="p">,</span>
+        <span class="n">xy</span><span class="o">=</span><span class="n">end</span><span class="p">,</span>
+        <span class="n">xytext</span><span class="o">=</span><span class="n">start</span><span class="p">,</span>
+        <span class="n">arrowprops</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"arrowstyle"</span><span class="p">:</span> <span class="s2">"-|&gt;"</span><span class="p">,</span>
+            <span class="s2">"color"</span><span class="p">:</span> <span class="n">style</span><span class="o">.</span><span class="n">ink</span><span class="p">,</span>
+            <span class="s2">"linewidth"</span><span class="p">:</span> <span class="n">style</span><span class="o">.</span><span class="n">connector_linewidth</span><span class="p">,</span>
+            <span class="s2">"shrinkA"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"shrinkB"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"mutation_scale"</span><span class="p">:</span> <span class="n">style</span><span class="o">.</span><span class="n">arrow_size</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">annotation_clip</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_split</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">y_from</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">y_bar</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">targets</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Vertical drop, a horizontal bar, then one arrowed drop per (centre_x, top)."""</span>
+    <span class="n">_segment</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y_from</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y_bar</span><span class="p">),</span> <span class="n">style</span><span class="p">)</span>
+    <span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="n">cx</span> <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">]</span>
+    <span class="n">_segment</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">xs</span> <span class="o">+</span> <span class="p">[</span><span class="n">x</span><span class="p">]),</span> <span class="n">y_bar</span><span class="p">),</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">xs</span> <span class="o">+</span> <span class="p">[</span><span class="n">x</span><span class="p">]),</span> <span class="n">y_bar</span><span class="p">),</span> <span class="n">style</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">top</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+        <span class="n">_arrow</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">y_bar</span><span class="p">),</span> <span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">top</span><span class="p">),</span> <span class="n">style</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_count_column_width</span><span class="p">(</span><span class="n">counts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="n">measured</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">text_width</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">style</span><span class="o">.</span><span class="n">font_size</span><span class="p">,</span> <span class="n">style</span><span class="o">.</span><span class="n">font_family</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">),</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">style</span><span class="o">.</span><span class="n">count_col_width</span><span class="p">,</span> <span class="n">measured</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_wrap_items</span><span class="p">(</span>
+    <span class="n">items</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span> <span class="n">text_w</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]:</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">wrap_text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">text_w</span><span class="p">,</span> <span class="n">style</span><span class="o">.</span><span class="n">font_size</span><span class="p">,</span> <span class="n">style</span><span class="o">.</span><span class="n">font_family</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">count</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">items</span>
+    <span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_items_height</span><span class="p">(</span>
+    <span class="n">wrapped</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]],</span> <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">wrapped</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="n">n_lines</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">lines</span> <span class="ow">in</span> <span class="n">wrapped</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">n_lines</span> <span class="o">*</span> <span class="n">style</span><span class="o">.</span><span class="n">line_height</span><span class="p">()</span> <span class="o">+</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wrapped</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">style</span><span class="o">.</span><span class="n">item_gap</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_draw_items</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span>
+    <span class="n">wrapped</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]],</span>
+    <span class="n">count_right</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">text_x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">top</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Hanging-indent list: counts right-aligned in their own column, text beside."""</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">top</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">lines</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">wrapped</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">i</span><span class="p">:</span>
+            <span class="n">y</span> <span class="o">+=</span> <span class="n">style</span><span class="o">.</span><span class="n">item_gap</span>
+        <span class="n">_draw_lines</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">[</span><span class="n">count</span><span class="p">],</span> <span class="n">count_right</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">style</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">_draw_lines</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">text_x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">style</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">y</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_title_height</span><span class="p">(</span><span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">float</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">title</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[],</span> <span class="mf">0.0</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">wrap_text</span><span class="p">(</span>
+        <span class="n">title</span><span class="p">,</span>
+        <span class="n">style</span><span class="o">.</span><span class="n">page_width</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">style</span><span class="o">.</span><span class="n">margin</span><span class="p">,</span>
+        <span class="n">style</span><span class="o">.</span><span class="n">title_size</span><span class="p">,</span>
+        <span class="n">style</span><span class="o">.</span><span class="n">font_family</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">lines</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">*</span> <span class="n">style</span><span class="o">.</span><span class="n">line_height</span><span class="p">(</span><span class="n">style</span><span class="o">.</span><span class="n">title_size</span><span class="p">)</span> <span class="o">+</span> <span class="n">style</span><span class="o">.</span><span class="n">title_gap</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_draw_title</span><span class="p">(</span><span class="n">ax</span><span class="p">:</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">lines</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="n">_draw_lines</span><span class="p">(</span>
+            <span class="n">ax</span><span class="p">,</span>
+            <span class="n">lines</span><span class="p">,</span>
+            <span class="n">style</span><span class="o">.</span><span class="n">page_width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+            <span class="n">style</span><span class="o">.</span><span class="n">top_margin</span><span class="p">,</span>
+            <span class="n">style</span><span class="p">,</span>
+            <span class="n">size</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">title_size</span><span class="p">,</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_finish</span><span class="p">(</span>
+    <span class="n">fig</span><span class="p">:</span> <span class="n">Figure</span><span class="p">,</span> <span class="n">output_file</span><span class="p">:</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Figure</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">output_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># No bbox_inches="tight": the page size is the layout.</span>
+        <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">dpi</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="n">style</span><span class="o">.</span><span class="n">fill</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fig</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_style</span><span class="p">(</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">overrides</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FlowchartStyle</span><span class="p">:</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">style</span> <span class="ow">or</span> <span class="n">FlowchartStyle</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="o">**</span><span class="n">overrides</span><span class="p">)</span> <span class="k">if</span> <span class="n">overrides</span> <span class="k">else</span> <span class="n">base</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Cascade layout</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<div class="viewcode-block" id="cascade_flowchart">
+<a class="viewcode-back" href="../../../api/plot.html#corr_vars.plot.flowchart.cascade_flowchart">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cascade_flowchart</span><span class="p">(</span>
+    <span class="n">tracker</span><span class="p">:</span> <span class="n">ChangeTrackerPipeline</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">output_file</span><span class="p">:</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">step_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{description}</span><span class="s2"> (n=</span><span class="si">{n}</span><span class="s2">)"</span><span class="p">,</span>
+    <span class="n">dropped_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Dropped (n=</span><span class="si">{n}</span><span class="s2">)"</span><span class="p">,</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">style_overrides</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Figure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Draw every tracker step in sequence, each with a dashed box of what it removed.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        tracker: The change tracker to draw.</span>
+<span class="sd">        title: Optional title above the chart.</span>
+<span class="sd">        output_file: If given, save the figure there; the format follows the extension.</span>
+<span class="sd">        step_text: Template of a main box; ``{description}`` and ``{n}`` (remaining).</span>
+<span class="sd">        dropped_text: Header of a dropped box; ``{n}`` (removed by the step).</span>
+<span class="sd">        style: Base style; ``style_overrides`` replace single fields of it.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        matplotlib.figure.Figure: The flowchart.</span>
+<span class="sd">    """</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">_resolve_style</span><span class="p">(</span><span class="n">style</span><span class="p">,</span> <span class="n">style_overrides</span><span class="p">)</span>
+    <span class="n">main_text_w</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">main_box_width</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span>
+    <span class="n">side_w</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">page_width</span> <span class="o">-</span> <span class="n">st</span><span class="o">.</span><span class="n">margin</span> <span class="o">-</span> <span class="n">st</span><span class="o">.</span><span class="n">side_x</span>
+    <span class="n">side_text_w</span> <span class="o">=</span> <span class="n">side_w</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">main_lines</span><span class="p">(</span><span class="n">description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">step_text</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="n">description</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">wrap_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">main_text_w</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">font_size</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">font_family</span><span class="p">)</span>
+
+    <span class="n">title_lines</span><span class="p">,</span> <span class="n">title_h</span> <span class="o">=</span> <span class="n">_title_height</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+    <span class="n">main_x</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">spine_x</span> <span class="o">-</span> <span class="n">st</span><span class="o">.</span><span class="n">main_box_width</span> <span class="o">/</span> <span class="mi">2</span>
+
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">main_lines</span><span class="p">(</span><span class="n">tracker</span><span class="o">.</span><span class="n">initial_description</span><span class="p">,</span> <span class="n">tracker</span><span class="o">.</span><span class="n">initial_snapshot</span><span class="o">.</span><span class="n">nuniques</span><span class="p">)</span>
+    <span class="n">boxes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Box</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span>
+            <span class="n">Box</span><span class="p">(</span>
+                <span class="n">main_x</span><span class="p">,</span>
+                <span class="n">st</span><span class="o">.</span><span class="n">top_margin</span> <span class="o">+</span> <span class="n">title_h</span><span class="p">,</span>
+                <span class="n">st</span><span class="o">.</span><span class="n">main_box_width</span><span class="p">,</span>
+                <span class="n">_box_height</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span> <span class="n">st</span><span class="p">),</span>
+            <span class="p">),</span>
+            <span class="n">lines</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">sides</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Box</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]],</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">tracker</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+        <span class="n">prev</span> <span class="o">=</span> <span class="n">boxes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">removed</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="n">before</span><span class="o">.</span><span class="n">nuniques</span> <span class="o">-</span> <span class="n">step</span><span class="o">.</span><span class="n">after</span><span class="o">.</span><span class="n">nuniques</span><span class="p">)</span>
+        <span class="n">header</span> <span class="o">=</span> <span class="n">wrap_text</span><span class="p">(</span>
+            <span class="n">dropped_text</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">removed</span><span class="p">)),</span>
+            <span class="n">side_text_w</span><span class="p">,</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">font_size</span><span class="p">,</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">font_family</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">sub_counts</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">sub</span><span class="o">.</span><span class="n">before</span><span class="o">.</span><span class="n">nuniques</span> <span class="o">-</span> <span class="n">sub</span><span class="o">.</span><span class="n">after</span><span class="o">.</span><span class="n">nuniques</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="n">step</span><span class="o">.</span><span class="n">substeps</span>
+        <span class="p">]</span>
+        <span class="n">count_w</span> <span class="o">=</span> <span class="n">_count_column_width</span><span class="p">(</span><span class="n">sub_counts</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+        <span class="n">wrapped</span> <span class="o">=</span> <span class="n">_wrap_items</span><span class="p">(</span>
+            <span class="p">[(</span><span class="n">c</span><span class="p">,</span> <span class="n">sub</span><span class="o">.</span><span class="n">description</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">sub</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">sub_counts</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="n">substeps</span><span class="p">)],</span>
+            <span class="n">side_text_w</span> <span class="o">-</span> <span class="n">count_w</span> <span class="o">-</span> <span class="n">st</span><span class="o">.</span><span class="n">count_gap</span><span class="p">,</span>
+            <span class="n">st</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">extra</span> <span class="o">=</span> <span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">header_gap</span> <span class="o">+</span> <span class="n">_items_height</span><span class="p">(</span><span class="n">wrapped</span><span class="p">,</span> <span class="n">st</span><span class="p">))</span> <span class="k">if</span> <span class="n">wrapped</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="n">side</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">side_x</span><span class="p">,</span>
+            <span class="n">prev</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">side_top_offset</span><span class="p">,</span>
+            <span class="n">side_w</span><span class="p">,</span>
+            <span class="n">_box_height</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">header</span><span class="p">),</span> <span class="n">st</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="n">extra</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">sides</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">side</span><span class="p">,</span> <span class="n">header</span><span class="p">,</span> <span class="n">wrapped</span><span class="p">,</span> <span class="n">count_w</span><span class="p">))</span>
+
+        <span class="n">lines</span> <span class="o">=</span> <span class="n">main_lines</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">description</span><span class="p">,</span> <span class="n">step</span><span class="o">.</span><span class="n">after</span><span class="o">.</span><span class="n">nuniques</span><span class="p">)</span>
+        <span class="n">top</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">side</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">drop_after_side</span><span class="p">,</span> <span class="n">prev</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">min_drop</span><span class="p">)</span>
+        <span class="n">boxes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">Box</span><span class="p">(</span><span class="n">main_x</span><span class="p">,</span> <span class="n">top</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">main_box_width</span><span class="p">,</span> <span class="n">_box_height</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span> <span class="n">st</span><span class="p">)),</span> <span class="n">lines</span><span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="n">page_h</span> <span class="o">=</span> <span class="n">boxes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">bottom_margin</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">_new_figure</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">page_h</span><span class="p">)</span>
+    <span class="n">_draw_title</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">title_lines</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">box</span><span class="p">,</span> <span class="n">lines</span> <span class="ow">in</span> <span class="n">boxes</span><span class="p">:</span>
+        <span class="n">_draw_box</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+        <span class="n">_draw_lines</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_y</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">prev</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="p">(</span><span class="n">nxt</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">boxes</span><span class="p">,</span> <span class="n">boxes</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+        <span class="n">_arrow</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">spine_x</span><span class="p">,</span> <span class="n">prev</span><span class="o">.</span><span class="n">bottom</span><span class="p">),</span> <span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">spine_x</span><span class="p">,</span> <span class="n">nxt</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">st</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">side</span><span class="p">,</span> <span class="n">header</span><span class="p">,</span> <span class="n">wrapped</span><span class="p">,</span> <span class="n">count_w</span> <span class="ow">in</span> <span class="n">sides</span><span class="p">:</span>
+        <span class="n">_draw_box</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">side</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="n">dashed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">_draw_lines</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">header</span><span class="p">,</span> <span class="n">side</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span><span class="p">,</span> <span class="n">side</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_y</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+        <span class="n">count_right</span> <span class="o">=</span> <span class="n">side</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span> <span class="o">+</span> <span class="n">count_w</span>
+        <span class="n">_draw_items</span><span class="p">(</span>
+            <span class="n">ax</span><span class="p">,</span> <span class="n">wrapped</span><span class="p">,</span> <span class="n">count_right</span><span class="p">,</span> <span class="n">count_right</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">count_gap</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">header_gap</span><span class="p">,</span> <span class="n">st</span>
+        <span class="p">)</span>
+        <span class="n">_arrow</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">spine_x</span><span class="p">,</span> <span class="n">side</span><span class="o">.</span><span class="n">cy</span><span class="p">),</span> <span class="p">(</span><span class="n">side</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">.</span><span class="n">cy</span><span class="p">),</span> <span class="n">st</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">output_file</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Profile layout</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_label</span><span class="p">(</span><span class="n">description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Display text for a step: the first ``labels`` key contained in the</span>
+<span class="sd">    description (case-insensitive), else the description stripped of tracker</span>
+<span class="sd">    scaffolding. An inclusion criterion reads as "not ..." since the box lists</span>
+<span class="sd">    who was removed."""</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="p">(</span><span class="n">labels</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">description</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">text</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">_TRAIL_N_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">description</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="n">negate</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">_INCLUDE_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">_ROWS_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">_EXCLUDE_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">_INCLUDE_RE</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">text</span><span class="p">)))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">description</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="c1"># Lower-case the first letter unless it starts an acronym ("SOFA", "ICU").</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">text</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">isupper</span><span class="p">():</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">+</span> <span class="n">text</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"not </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">negate</span> <span class="k">else</span> <span class="n">text</span>
+
+
+<div class="viewcode-block" id="profile_counts">
+<a class="viewcode-back" href="../../../api/plot.html#corr_vars.plot.flowchart.profile_counts">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">profile_counts</span><span class="p">(</span>
+    <span class="n">tracker</span><span class="p">:</span> <span class="n">ChangeTrackerPipeline</span><span class="p">,</span>
+    <span class="n">obs</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">screen_step</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">labels</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">groupby</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">group_labels</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">group_order</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProfileCounts</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reduce the tracker to the tiers of a trial profile and check they balance.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If ``screen_step`` matches no step, a step adds observations, the</span>
+<span class="sd">            reasons do not sum to screened − included, ``groupby`` is given without</span>
+<span class="sd">            ``obs`` or is not a column of it, or the arms do not sum to included.</span>
+<span class="sd">    """</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">tracker</span><span class="o">.</span><span class="n">steps</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">screen_step</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">screened</span> <span class="o">=</span> <span class="n">tracker</span><span class="o">.</span><span class="n">initial_snapshot</span><span class="o">.</span><span class="n">nuniques</span>
+        <span class="n">counted</span> <span class="o">=</span> <span class="n">steps</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+            <span class="p">(</span>
+                <span class="n">i</span>
+                <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">screen_step</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">step</span><span class="o">.</span><span class="n">description</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="p">),</span>
+            <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"screen_step </span><span class="si">{</span><span class="n">screen_step</span><span class="si">!r}</span><span class="s2"> matches no tracker step. Steps: "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">[</span><span class="n">step</span><span class="o">.</span><span class="n">description</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">steps</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">screened</span> <span class="o">=</span> <span class="n">steps</span><span class="p">[</span><span class="n">start</span><span class="p">]</span><span class="o">.</span><span class="n">after</span><span class="o">.</span><span class="n">nuniques</span>
+        <span class="n">counted</span> <span class="o">=</span> <span class="n">steps</span><span class="p">[</span><span class="n">start</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:]</span>
+    <span class="n">included</span> <span class="o">=</span> <span class="n">steps</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">after</span><span class="o">.</span><span class="n">nuniques</span> <span class="k">if</span> <span class="n">steps</span> <span class="k">else</span> <span class="n">screened</span>
+
+    <span class="n">reasons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">zero_reasons</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">counted</span><span class="p">:</span>
+        <span class="n">removed</span> <span class="o">=</span> <span class="n">step</span><span class="o">.</span><span class="n">before</span><span class="o">.</span><span class="n">nuniques</span> <span class="o">-</span> <span class="n">step</span><span class="o">.</span><span class="n">after</span><span class="o">.</span><span class="n">nuniques</span>
+        <span class="k">if</span> <span class="n">removed</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Step </span><span class="si">{</span><span class="n">step</span><span class="o">.</span><span class="n">description</span><span class="si">!r}</span><span class="s2"> adds </span><span class="si">{</span><span class="o">-</span><span class="n">removed</span><span class="si">}</span><span class="s2"> observations; the profile "</span>
+                <span class="sa">f</span><span class="s2">"layout requires a chain where every step only removes. Use "</span>
+                <span class="sa">f</span><span class="s2">"layout='cascade' instead."</span>
+            <span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">_label</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">description</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">removed</span><span class="p">:</span>
+            <span class="n">reasons</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">label</span><span class="p">,</span> <span class="n">removed</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">zero_reasons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+    <span class="c1"># Stable sort: equal counts keep their tracker order.</span>
+    <span class="n">reasons</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">item</span><span class="p">:</span> <span class="n">item</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">reasons</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">total</span> <span class="o">!=</span> <span class="n">screened</span> <span class="o">-</span> <span class="n">included</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Flowchart does not balance: exclusion reasons sum to </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">, but "</span>
+            <span class="sa">f</span><span class="s2">"screened - included = </span><span class="si">{</span><span class="n">screened</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">included</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">screened</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">included</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="sa">f</span><span class="s2">"The profile layout requires a simple narrowing chain (each step starts "</span>
+            <span class="sa">f</span><span class="s2">"from the previous step's result). Use layout='cascade' instead."</span>
+        <span class="p">)</span>
+
+    <span class="n">arms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">groupby</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">obs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"groupby requires obs to count the arms."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">groupby</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">obs</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"groupby column </span><span class="si">{</span><span class="n">groupby</span><span class="si">!r}</span><span class="s2"> not found in obs."</span><span class="p">)</span>
+        <span class="n">counts</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">obs</span><span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="n">groupby</span><span class="p">)</span><span class="o">.</span><span class="n">len</span><span class="p">()</span><span class="o">.</span><span class="n">iter_rows</span><span class="p">():</span>
+            <span class="n">label</span> <span class="o">=</span> <span class="p">(</span><span class="n">group_labels</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">key</span><span class="p">))</span>
+            <span class="n">counts</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">n</span>
+        <span class="n">arms</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">counts</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">label</span><span class="p">))</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">group_order</span> <span class="ow">or</span> <span class="p">()</span> <span class="k">if</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">counts</span>
+        <span class="p">]</span>
+        <span class="n">arms</span> <span class="o">+=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+        <span class="n">arm_total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">arms</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">arm_total</span> <span class="o">!=</span> <span class="n">included</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Arm sizes sum to </span><span class="si">{</span><span class="n">arm_total</span><span class="si">}</span><span class="s2">, but the tracker's final step has "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">included</span><span class="si">}</span><span class="s2"> observations; obs and the change tracker disagree."</span>
+            <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">ProfileCounts</span><span class="p">(</span>
+        <span class="n">screened</span><span class="o">=</span><span class="n">screened</span><span class="p">,</span>
+        <span class="n">included</span><span class="o">=</span><span class="n">included</span><span class="p">,</span>
+        <span class="n">reasons</span><span class="o">=</span><span class="n">reasons</span><span class="p">,</span>
+        <span class="n">zero_reasons</span><span class="o">=</span><span class="n">zero_reasons</span><span class="p">,</span>
+        <span class="n">arms</span><span class="o">=</span><span class="n">arms</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="profile_flowchart">
+<a class="viewcode-back" href="../../../api/plot.html#corr_vars.plot.flowchart.profile_flowchart">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">profile_flowchart</span><span class="p">(</span>
+    <span class="n">tracker</span><span class="p">:</span> <span class="n">ChangeTrackerPipeline</span><span class="p">,</span>
+    <span class="n">obs</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">output_file</span><span class="p">:</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">screen_step</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">labels</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">groupby</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">group_labels</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">group_order</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">screened_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{n}</span><span class="s2"> assessed for eligibility"</span><span class="p">,</span>
+    <span class="n">excluded_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{n}</span><span class="s2"> excluded"</span><span class="p">,</span>
+    <span class="n">included_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{n}</span><span class="s2"> included in the analysis"</span><span class="p">,</span>
+    <span class="n">arm_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{n}</span><span class="s2"> </span><span class="si">{label}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="n">footnote_text</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Criteria that excluded no patients: </span><span class="si">{reasons}</span><span class="s2">."</span><span class="p">,</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">FlowchartStyle</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">style_overrides</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Figure</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Draw a trial profile: screened → excluded (all reasons) → included → arms.</span>
+
+<span class="sd">    Step-level counts only: substeps are not listed, since their matches may overlap.</span>
+<span class="sd">    Steps that removed nobody are named in a footnote.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        tracker: The change tracker to draw.</span>
+<span class="sd">        obs: Observations of the final cohort; required when ``groupby`` is given.</span>
+<span class="sd">        title: Optional title above the chart.</span>
+<span class="sd">        output_file: If given, save the figure there; the format follows the extension.</span>
+<span class="sd">        screen_step: Substring of the step description whose result is the screened</span>
+<span class="sd">            population. Default: the tracker's initial snapshot.</span>
+<span class="sd">        labels: Description substring → display text for the exclusion reasons. Steps</span>
+<span class="sd">            without a match show their description without tracker scaffolding.</span>
+<span class="sd">        groupby: Column of ``obs`` that splits the included cohort into arms.</span>
+<span class="sd">        group_labels: Group value → arm label.</span>
+<span class="sd">        group_order: Arm labels in display order; unnamed arms follow, sorted.</span>
+<span class="sd">        screened_text: Template of the top box; ``{n}``.</span>
+<span class="sd">        excluded_text: Header of the exclusion box; ``{n}``.</span>
+<span class="sd">        included_text: Template of the included box; ``{n}``.</span>
+<span class="sd">        arm_text: Template of an arm box (``{n}``, ``{label}``), or a mapping from arm</span>
+<span class="sd">            label to such a template.</span>
+<span class="sd">        footnote_text: Template of the footnote; ``{reasons}``.</span>
+<span class="sd">        style: Base style; ``style_overrides`` replace single fields of it.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        matplotlib.figure.Figure: The flowchart.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: See :func:`profile_counts`.</span>
+<span class="sd">    """</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">_resolve_style</span><span class="p">(</span><span class="n">style</span><span class="p">,</span> <span class="n">style_overrides</span><span class="p">)</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">profile_counts</span><span class="p">(</span>
+        <span class="n">tracker</span><span class="p">,</span>
+        <span class="n">obs</span><span class="p">,</span>
+        <span class="n">screen_step</span><span class="o">=</span><span class="n">screen_step</span><span class="p">,</span>
+        <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span>
+        <span class="n">groupby</span><span class="o">=</span><span class="n">groupby</span><span class="p">,</span>
+        <span class="n">group_labels</span><span class="o">=</span><span class="n">group_labels</span><span class="p">,</span>
+        <span class="n">group_order</span><span class="o">=</span><span class="n">group_order</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrap</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="n">wrap_text</span><span class="p">(</span>
+            <span class="n">text</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">font_size</span> <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">size</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">font_family</span>
+        <span class="p">)</span>
+
+    <span class="c1"># --- wrap everything first: box heights follow from the line counts -----</span>
+    <span class="n">main_text_w</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">main_box_width</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span>
+    <span class="n">excl_w</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">page_width</span> <span class="o">-</span> <span class="n">st</span><span class="o">.</span><span class="n">margin</span> <span class="o">-</span> <span class="n">st</span><span class="o">.</span><span class="n">side_x</span>
+    <span class="n">reason_counts</span> <span class="o">=</span> <span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">reasons</span><span class="p">]</span>
+    <span class="n">count_w</span> <span class="o">=</span> <span class="n">_count_column_width</span><span class="p">(</span><span class="n">reason_counts</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+
+    <span class="n">screened_lines</span> <span class="o">=</span> <span class="n">wrap</span><span class="p">(</span><span class="n">screened_text</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">screened</span><span class="p">)),</span> <span class="n">main_text_w</span><span class="p">)</span>
+    <span class="n">included_lines</span> <span class="o">=</span> <span class="n">wrap</span><span class="p">(</span><span class="n">included_text</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">included</span><span class="p">)),</span> <span class="n">main_text_w</span><span class="p">)</span>
+    <span class="n">excl_header</span> <span class="o">=</span> <span class="n">wrap</span><span class="p">(</span>
+        <span class="n">excluded_text</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">excluded</span><span class="p">)),</span> <span class="n">excl_w</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span>
+    <span class="p">)</span>
+    <span class="n">wrapped_reasons</span> <span class="o">=</span> <span class="n">_wrap_items</span><span class="p">(</span>
+        <span class="p">[(</span><span class="n">c</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">reason_counts</span><span class="p">,</span> <span class="n">counts</span><span class="o">.</span><span class="n">reasons</span><span class="p">)],</span>
+        <span class="n">excl_w</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span> <span class="o">-</span> <span class="n">count_w</span> <span class="o">-</span> <span class="n">st</span><span class="o">.</span><span class="n">count_gap</span><span class="p">,</span>
+        <span class="n">st</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Arms share one width, shrunk if needed so they fit between the margins.</span>
+    <span class="n">n_arms</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">arms</span><span class="p">)</span>
+    <span class="n">arm_w</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">arm_box_width</span>
+    <span class="k">if</span> <span class="n">n_arms</span><span class="p">:</span>
+        <span class="n">avail</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">page_width</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">margin</span>
+        <span class="n">arm_w</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">arm_w</span><span class="p">,</span> <span class="p">(</span><span class="n">avail</span> <span class="o">-</span> <span class="p">(</span><span class="n">n_arms</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">arm_gap</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_arms</span><span class="p">)</span>
+    <span class="n">arm_lines</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">arms</span><span class="p">:</span>
+        <span class="n">template</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">arm_text</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">"</span><span class="si">{n}</span><span class="s2"> </span><span class="si">{label}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arm_text</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span>
+            <span class="k">else</span> <span class="n">arm_text</span>
+        <span class="p">)</span>
+        <span class="n">arm_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">wrap</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">fmt</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">),</span> <span class="n">arm_w</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span><span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="c1"># --- vertical layout, top down -------------------------------------------</span>
+    <span class="n">title_lines</span><span class="p">,</span> <span class="n">title_h</span> <span class="o">=</span> <span class="n">_title_height</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+    <span class="n">main_x</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">spine_x</span> <span class="o">-</span> <span class="n">st</span><span class="o">.</span><span class="n">main_box_width</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">screened</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span>
+        <span class="n">main_x</span><span class="p">,</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">top_margin</span> <span class="o">+</span> <span class="n">title_h</span><span class="p">,</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">main_box_width</span><span class="p">,</span>
+        <span class="n">_box_height</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">screened_lines</span><span class="p">),</span> <span class="n">st</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">excl_extra</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">header_gap</span> <span class="o">+</span> <span class="n">_items_height</span><span class="p">(</span><span class="n">wrapped_reasons</span><span class="p">,</span> <span class="n">st</span><span class="p">))</span> <span class="k">if</span> <span class="n">wrapped_reasons</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="p">)</span>
+    <span class="n">excluded</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">side_x</span><span class="p">,</span>
+        <span class="n">screened</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">side_top_offset</span><span class="p">,</span>
+        <span class="n">excl_w</span><span class="p">,</span>
+        <span class="n">_box_height</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">excl_header</span><span class="p">),</span> <span class="n">st</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="n">excl_extra</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">included</span> <span class="o">=</span> <span class="n">Box</span><span class="p">(</span>
+        <span class="n">main_x</span><span class="p">,</span>
+        <span class="nb">max</span><span class="p">(</span><span class="n">excluded</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">drop_after_side</span><span class="p">,</span> <span class="n">screened</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">min_drop</span><span class="p">),</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">main_box_width</span><span class="p">,</span>
+        <span class="n">_box_height</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">included_lines</span><span class="p">),</span> <span class="n">st</span><span class="p">),</span>
+    <span class="p">)</span>
+
+    <span class="n">arms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Box</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">n_arms</span><span class="p">:</span>
+        <span class="n">arm_top</span> <span class="o">=</span> <span class="n">included</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">split_gap</span>
+        <span class="n">arm_h</span> <span class="o">=</span> <span class="n">_box_height</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="k">for</span> <span class="n">lines</span> <span class="ow">in</span> <span class="n">arm_lines</span><span class="p">),</span> <span class="n">st</span><span class="p">)</span>
+        <span class="n">span</span> <span class="o">=</span> <span class="n">n_arms</span> <span class="o">*</span> <span class="n">arm_w</span> <span class="o">+</span> <span class="p">(</span><span class="n">n_arms</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">arm_gap</span>
+        <span class="n">x0</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">spine_x</span> <span class="o">-</span> <span class="n">span</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">x0</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">margin</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">page_width</span> <span class="o">-</span> <span class="n">st</span><span class="o">.</span><span class="n">margin</span> <span class="o">-</span> <span class="n">span</span><span class="p">))</span>
+        <span class="n">arms</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">Box</span><span class="p">(</span><span class="n">x0</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="p">(</span><span class="n">arm_w</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">arm_gap</span><span class="p">),</span> <span class="n">arm_top</span><span class="p">,</span> <span class="n">arm_w</span><span class="p">,</span> <span class="n">arm_h</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_arms</span><span class="p">)</span>
+        <span class="p">]</span>
+
+    <span class="n">content_bottom</span> <span class="o">=</span> <span class="nb">max</span><span class="p">([</span><span class="n">included</span><span class="o">.</span><span class="n">bottom</span><span class="p">,</span> <span class="n">excluded</span><span class="o">.</span><span class="n">bottom</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">bottom</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">arms</span><span class="p">])</span>
+    <span class="n">footnote_lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">counts</span><span class="o">.</span><span class="n">zero_reasons</span><span class="p">:</span>
+        <span class="n">footnote_lines</span> <span class="o">=</span> <span class="n">wrap</span><span class="p">(</span>
+            <span class="n">footnote_text</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">reasons</span><span class="o">=</span><span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">zero_reasons</span><span class="p">)),</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">page_width</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">margin</span><span class="p">,</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">footnote_size</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">footnote_h</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">st</span><span class="o">.</span><span class="n">footnote_gap</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">footnote_lines</span><span class="p">)</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">line_height</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">footnote_size</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">footnote_lines</span>
+        <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="p">)</span>
+    <span class="n">page_h</span> <span class="o">=</span> <span class="n">content_bottom</span> <span class="o">+</span> <span class="n">footnote_h</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">bottom_margin</span>
+
+    <span class="c1"># --- paint -----------------------------------------------------------------</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">_new_figure</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">page_h</span><span class="p">)</span>
+    <span class="n">_draw_title</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">title_lines</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">box</span><span class="p">,</span> <span class="n">lines</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">screened</span><span class="p">,</span> <span class="n">screened_lines</span><span class="p">),</span> <span class="p">(</span><span class="n">included</span><span class="p">,</span> <span class="n">included_lines</span><span class="p">)]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span>
+        <span class="nb">zip</span><span class="p">(</span><span class="n">arms</span><span class="p">,</span> <span class="n">arm_lines</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="n">_draw_box</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">box</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+        <span class="n">_draw_lines</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">lines</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_y</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+
+    <span class="n">_draw_box</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">excluded</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">_draw_lines</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">excl_header</span><span class="p">,</span> <span class="n">excluded</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span><span class="p">,</span> <span class="n">excluded</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_y</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+    <span class="n">count_right</span> <span class="o">=</span> <span class="n">excluded</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">pad_x</span> <span class="o">+</span> <span class="n">count_w</span>
+    <span class="n">_draw_items</span><span class="p">(</span>
+        <span class="n">ax</span><span class="p">,</span>
+        <span class="n">wrapped_reasons</span><span class="p">,</span>
+        <span class="n">count_right</span><span class="p">,</span>
+        <span class="n">count_right</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">count_gap</span><span class="p">,</span>
+        <span class="n">y</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">header_gap</span><span class="p">,</span>
+        <span class="n">st</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">_arrow</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">spine_x</span><span class="p">,</span> <span class="n">excluded</span><span class="o">.</span><span class="n">cy</span><span class="p">),</span> <span class="p">(</span><span class="n">excluded</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">excluded</span><span class="o">.</span><span class="n">cy</span><span class="p">),</span> <span class="n">st</span><span class="p">)</span>
+    <span class="n">_arrow</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">spine_x</span><span class="p">,</span> <span class="n">screened</span><span class="o">.</span><span class="n">bottom</span><span class="p">),</span> <span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">spine_x</span><span class="p">,</span> <span class="n">included</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">st</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">arms</span><span class="p">:</span>
+        <span class="n">_split</span><span class="p">(</span>
+            <span class="n">ax</span><span class="p">,</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">spine_x</span><span class="p">,</span>
+            <span class="n">included</span><span class="o">.</span><span class="n">bottom</span><span class="p">,</span>
+            <span class="n">included</span><span class="o">.</span><span class="n">bottom</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">split_gap</span> <span class="o">*</span> <span class="n">st</span><span class="o">.</span><span class="n">split_bar_frac</span><span class="p">,</span>
+            <span class="p">[(</span><span class="n">box</span><span class="o">.</span><span class="n">cx</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">box</span> <span class="ow">in</span> <span class="n">arms</span><span class="p">],</span>
+            <span class="n">st</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">footnote_lines</span><span class="p">:</span>
+        <span class="n">_draw_lines</span><span class="p">(</span>
+            <span class="n">ax</span><span class="p">,</span>
+            <span class="n">footnote_lines</span><span class="p">,</span>
+            <span class="n">st</span><span class="o">.</span><span class="n">margin</span><span class="p">,</span>
+            <span class="n">content_bottom</span> <span class="o">+</span> <span class="n">st</span><span class="o">.</span><span class="n">footnote_gap</span><span class="p">,</span>
+            <span class="n">st</span><span class="p">,</span>
+            <span class="n">size</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">footnote_size</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_finish</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="n">output_file</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Moritz Thiele, Pedram Ramezani, and Dario von Wedel
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Moritz Thiele, Pedram Ramezani, and Dario von Wedel.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

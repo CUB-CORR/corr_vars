@@ -1,0 +1,1688 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>corr_vars.concepts.client &#8212; CORR-Variables 2.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2080b43f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=ecfc290d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=ee1b9d3f"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/corr_vars/concepts/client';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/copy-button-enhancement.js?v=25b28c08"></script>
+    <link rel="icon" href="../../../_static/corr_favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">CORR-Variables 2.2.0 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Learning Resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials and Getting Started</a></li>
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/charite_demo.html">Tutorial: a first study on the Charité demo dataset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">The <code class="docutils literal notranslate"><span class="pre">corr</span></code> command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../custom_variables.html">Custom Variables Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing_variables.html">Contributing New Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guides/variable-naming.html">Variable naming guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting.html">Troubleshooting Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api/cohort.html">Cohort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/core.html">Core Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/codebook.html">Codebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/concepts.html">Concepts API</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/sources.html">Data Sources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/charite_demo.html">Charité Demo Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/reprodicu.html">reprodICU Data Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/local_datasource.html">Local Data Source (skeleton)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/aggregation.html">Aggregated Variables</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/plot.html">Plotting</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/utils.html">Utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_time.html">Time Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_base.html">Base Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_frames.html">DataFrame Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_outcomes.html">Free-Day Outcomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_helpers.html">Extraction Helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_tableone.html">TableOne Export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_debug.html">Debug</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars/issues/new?title=Issue%20on%20page%20%2F_modules/corr_vars/concepts/client.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for corr_vars.concepts.client</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars</span><span class="w"> </span><span class="kn">import</span> <span class="n">__</span><span class="p">,</span> <span class="n">logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.concepts.credentials</span><span class="w"> </span><span class="kn">import</span> <span class="n">API_KEY_ENV_VAR</span><span class="p">,</span> <span class="n">resolve_api_key</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.definitions.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AmbiguousConceptError</span><span class="p">,</span>
+    <span class="n">ConceptNotFoundError</span><span class="p">,</span>
+    <span class="n">ConceptsApiConfigurationError</span><span class="p">,</span>
+    <span class="n">ConceptsApiError</span><span class="p">,</span>
+    <span class="n">ConceptsLicenseError</span><span class="p">,</span>
+    <span class="n">ProjectNotFoundError</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.concepts.spec</span><span class="w"> </span><span class="kn">import</span> <span class="n">VersionSelector</span>
+
+<span class="n">DEFAULT_TIMEOUT</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">httpx</span><span class="o">.</span><span class="n">Timeout</span><span class="p">]</span> <span class="o">=</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Timeout</span><span class="p">(</span>
+    <span class="n">connect</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">read</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">write</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">pool</span><span class="o">=</span><span class="mf">5.0</span>
+<span class="p">)</span>
+<span class="n">DEFAULT_MAX_RETRIES</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">DEFAULT_BACKOFF</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">RETRY_STATUS_CODES</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span><span class="mi">408</span><span class="p">,</span> <span class="mi">425</span><span class="p">,</span> <span class="mi">429</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">502</span><span class="p">,</span> <span class="mi">503</span><span class="p">,</span> <span class="mi">504</span><span class="p">}</span>
+<span class="p">)</span>
+
+<span class="c1">#: Substrings that identify a 403 caused by the CORR license rather than by the</span>
+<span class="c1">#: API key. The API refuses external reads for a project whose license approval</span>
+<span class="c1">#: is missing or older than the current license version.</span>
+<span class="n">LICENSE_MARKERS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"license"</span><span class="p">,)</span>
+
+<span class="c1">#: ``detail.error`` value the API sends when a name resolves to several concepts</span>
+<span class="c1">#: and the request pins a version.</span>
+<span class="n">AMBIGUOUS_NAME_ERROR</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"ambiguous_name"</span>
+
+<span class="c1">#: Listing of the projects an API key may read. Not project-scoped: it is the</span>
+<span class="c1">#: one route that answers before a project name has been established, which is</span>
+<span class="c1">#: what makes it usable as an authentication handshake.</span>
+<span class="n">PROJECTS_PATH</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"/projects"</span>
+
+<span class="c1">#: Listing of every concept in a taxonomy. Project-scoped like the other reads;</span>
+<span class="c1">#: the ``taxonomy`` query parameter is optional and the API defaults it.</span>
+<span class="n">CONCEPTS_PATH</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"/concepts"</span>
+
+<span class="c1">#: The concept browser's table: searches names (typo-tolerant), description</span>
+<span class="c1">#: and the three documentation fields, ranked by relevance. Project-scoped.</span>
+<span class="n">TABLE_PATH</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"/concepts/table"</span>
+
+<span class="c1">#: Keys a project row may carry its name under, in preference order.</span>
+<span class="n">PROJECT_NAME_KEYS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"slug"</span><span class="p">,</span> <span class="s2">"key"</span><span class="p">,</span> <span class="s2">"project"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_license_rejection</span><span class="p">(</span><span class="n">response</span><span class="p">:</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Response</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Report whether a 403 is a license refusal rather than an auth failure.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        response (httpx.Response): The rejected response.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        bool: ``True`` when the body mentions the license.</span>
+<span class="sd">    """</span>
+    <span class="n">body</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">marker</span> <span class="ow">in</span> <span class="n">body</span> <span class="k">for</span> <span class="n">marker</span> <span class="ow">in</span> <span class="n">LICENSE_MARKERS</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ambiguous_members</span><span class="p">(</span><span class="n">response</span><span class="p">:</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Response</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Extract the group members from an ``ambiguous_name`` rejection.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        response (httpx.Response): A 400 response.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        list[dict[str, Any]] | None: The members the name resolved to, or</span>
+<span class="sd">        ``None`` when the body is an ordinary 400 rather than this one.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">detail</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"detail"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">detail</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">or</span> <span class="n">detail</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">AMBIGUOUS_NAME_ERROR</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">members</span> <span class="o">=</span> <span class="n">detail</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"members"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">member</span><span class="p">)</span> <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="n">members</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">member</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_project_names</span><span class="p">(</span><span class="n">row</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Names one project row can be addressed by.</span>
+
+<span class="sd">    A deployment may file the addressable slug under any of</span>
+<span class="sd">    :data:`PROJECT_NAME_KEYS`, so every candidate is collected rather than one</span>
+<span class="sd">    key being guessed at.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        row (Any): One element of the ``GET /projects`` payload.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        list[str]: The non-empty names, stripped.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="p">[]</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">PROJECT_NAME_KEYS</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">names</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_describe_members</span><span class="p">(</span><span class="n">members</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Render group members as ``id (name)`` pairs for an error message.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        members (Sequence[Mapping[str, Any]]): Member records from the API.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        str: A comma-separated listing, or ``"none reported"`` when empty.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">members</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"none reported"</span>
+    <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">member</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'id'</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">member</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'name'</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">member</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'display_name'</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="k">for</span> <span class="n">member</span> <span class="ow">in</span> <span class="n">members</span>
+    <span class="p">)</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">VersionWarning</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A notice that a later critical version supersedes the version served.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        type (str): Machine-readable warning kind reported by the API.</span>
+<span class="sd">        corrected_in_version (int | None): Version that carries the correction.</span>
+<span class="sd">        message (str): Human-readable explanation, shown to the user verbatim.</span>
+<span class="sd">    """</span>
+
+    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">corrected_in_version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_payload</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VersionWarning</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a warning from the ``version_info.warning`` payload.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            payload (Mapping[str, Any] | None): The raw warning object, or ``None``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            VersionWarning | None: The parsed warning, or ``None`` when absent.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">payload</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">,</span> <span class="s2">"critical_update"</span><span class="p">)),</span>
+            <span class="n">corrected_in_version</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"corrected_in_version"</span><span class="p">),</span>
+            <span class="n">message</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span>
+        <span class="p">)</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">VersionInfo</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Provenance of the source definition the API served.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        source_version (int | None): Version number of this source's definition.</span>
+<span class="sd">        type (str | None): Definition type as recorded upstream.</span>
+<span class="sd">        read_only (bool): Whether the upstream definition is frozen.</span>
+<span class="sd">        change_type (str | None): Classification of the last change.</span>
+<span class="sd">        message (str | None): Commit message of the served version.</span>
+<span class="sd">        author (str | None): Who committed the served version.</span>
+<span class="sd">        committed_at (str | None): ISO timestamp of the commit.</span>
+<span class="sd">        status (str | None): Lifecycle status, e.g. ``"committed"`` or ``"draft"``.</span>
+<span class="sd">        warning (VersionWarning | None): Set when a later critical version</span>
+<span class="sd">            supersedes the one served.</span>
+<span class="sd">    """</span>
+
+    <span class="n">source_version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">read_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">change_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">author</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">committed_at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">warning</span><span class="p">:</span> <span class="n">VersionWarning</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_payload</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VersionInfo</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build version info from the ``version_info`` payload.</span>
+
+<span class="sd">        Unknown keys are ignored so the client survives additive API changes.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            payload (Mapping[str, Any] | None): The raw ``version_info`` object.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            VersionInfo: The parsed provenance record.</span>
+<span class="sd">        """</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">payload</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="n">source_version</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"source_version"</span><span class="p">),</span>
+            <span class="nb">type</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">),</span>
+            <span class="n">read_only</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"read_only"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)),</span>
+            <span class="n">change_type</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"change_type"</span><span class="p">),</span>
+            <span class="n">message</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"message"</span><span class="p">),</span>
+            <span class="n">author</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"author"</span><span class="p">),</span>
+            <span class="n">committed_at</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"committed_at"</span><span class="p">),</span>
+            <span class="n">status</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">),</span>
+            <span class="n">warning</span><span class="o">=</span><span class="n">VersionWarning</span><span class="o">.</span><span class="n">from_payload</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"warning"</span><span class="p">)),</span>
+        <span class="p">)</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConceptFile</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One entry of a source config's file manifest.</span>
+
+<span class="sd">    Data files live in the **source's** library and are versioned there; a</span>
+<span class="sd">    snippet names one by ``uuid`` (``getfile("&lt;uuid&gt;")``) and the config version</span>
+<span class="sd">    it belongs to pins that file at ``version_no``. The manifest is therefore the</span>
+<span class="sd">    complete set of files a snippet may reach, at the exact bytes it was</span>
+<span class="sd">    published against.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        uuid (str): The file's stable id — what ``getfile("…")`` names.</span>
+<span class="sd">        path (str): Path relative to the variable's file directory, e.g.</span>
+<span class="sd">            ``"postcode/postcode_mapping.csv"``. Only a layout hint now: nothing</span>
+<span class="sd">            addresses a file by it.</span>
+<span class="sd">        version_no (int): File version this config version pins.</span>
+<span class="sd">        size (int): Size in bytes, as reported by the API.</span>
+<span class="sd">        sha256 (str): Content hash, used as the on-disk cache key.</span>
+<span class="sd">        media_type (str): MIME type reported by the API.</span>
+<span class="sd">        url (str): Absolute or endpoint-relative download URL.</span>
+<span class="sd">    """</span>
+
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">uuid</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">version_no</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">sha256</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">media_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"application/octet-stream"</span>
+    <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_payload</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ConceptFile</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a file record from one entry of the ``files`` list.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            payload (Mapping[str, Any]): The raw file object.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ConceptFile: The parsed record.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptsApiError: If the entry carries no ``uuid``. Downloads are</span>
+<span class="sd">                uuid-addressed and ``getfile`` looks a file up by it, so a</span>
+<span class="sd">                manifest entry without one names nothing.</span>
+<span class="sd">        """</span>
+        <span class="n">uuid</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"uuid"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"path"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">uuid</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Concept file entry </span><span class="si">{</span><span class="n">path</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'&lt;no path&gt;'</span><span class="si">!r}</span><span class="s2"> carries no uuid. The "</span>
+                <span class="s2">"Concepts API addresses data files by uuid; an entry without one "</span>
+                <span class="s2">"cannot be downloaded or reached by getfile()."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
+            <span class="n">uuid</span><span class="o">=</span><span class="n">uuid</span><span class="p">,</span>
+            <span class="n">version_no</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"version_no"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">),</span>
+            <span class="n">size</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
+            <span class="n">sha256</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sha256"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span>
+            <span class="n">media_type</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"media_type"</span><span class="p">,</span> <span class="s2">"application/octet-stream"</span><span class="p">)),</span>
+            <span class="n">url</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span>
+        <span class="p">)</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SourceConcept</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The per-source payload of a concept document.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        source (str): Source key this payload was filed under.</span>
+<span class="sd">        json (dict[str, Any]): The declarative definition, equivalent to a</span>
+<span class="sd">            ``vars.json`` entry.</span>
+<span class="sd">        py (str | None): Bare function source text, or ``None``.</span>
+<span class="sd">        py_locked (bool): The API withheld `py` because the key lacks the</span>
+<span class="sd">            ``can_read_detail`` permission.</span>
+<span class="sd">        files (tuple[ConceptFile, ...]): Attached data files.</span>
+<span class="sd">        version_info (VersionInfo): Provenance of the served definition.</span>
+<span class="sd">    """</span>
+
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">json</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">py</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">py_locked</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">files</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ConceptFile</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">version_info</span><span class="p">:</span> <span class="n">VersionInfo</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">VersionInfo</span><span class="p">)</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_payload</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">SourceConcept</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a source payload from one entry of the ``sources`` mapping.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            source (str): Source key.</span>
+<span class="sd">            payload (Mapping[str, Any]): The raw per-source object.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            SourceConcept: The parsed payload.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+            <span class="n">json</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"json"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}),</span>
+            <span class="n">py</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"py"</span><span class="p">),</span>
+            <span class="n">py_locked</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"py_locked"</span><span class="p">)),</span>
+            <span class="n">files</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span>
+                <span class="n">ConceptFile</span><span class="o">.</span><span class="n">from_payload</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"files"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">()</span>
+            <span class="p">),</span>
+            <span class="n">version_info</span><span class="o">=</span><span class="n">VersionInfo</span><span class="o">.</span><span class="n">from_payload</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"version_info"</span><span class="p">)),</span>
+        <span class="p">)</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConceptPointer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The taxonomy entry a concept was resolved through.</span>
+
+<span class="sd">    Taxonomy entries are append-only pointers, so one name can point at several</span>
+<span class="sd">    concepts and one concept can carry several names. The pointer records which</span>
+<span class="sd">    of those entries served this element, and whether it is still active.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        id (str | int | None): Upstream pointer id.</span>
+<span class="sd">        identifier (str): The name this pointer files the concept under.</span>
+<span class="sd">        display_name (str | None): Label shown for the pointer.</span>
+<span class="sd">        relationship (str | None): How the name relates to the concept, e.g.</span>
+<span class="sd">            ``"primary"`` or ``"alias"``.</span>
+<span class="sd">        created_at (str | None): ISO timestamp the pointer became active.</span>
+<span class="sd">        deprecated_at (str | None): ISO timestamp the pointer was retired, or</span>
+<span class="sd">            ``None`` while it is active.</span>
+<span class="sd">    """</span>
+
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">identifier</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">display_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">relationship</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">created_at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">deprecated_at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deprecated</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Report whether this pointer has been retired.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            bool: ``True`` when the pointer carries a ``deprecated_at``.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">deprecated_at</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_payload</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConceptPointer</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a pointer from the ``pointer`` payload.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            payload (Mapping[str, Any] | None): The raw pointer object.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ConceptPointer | None: The parsed pointer, or ``None`` when absent.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">payload</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="nb">id</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">),</span>
+            <span class="n">identifier</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"identifier"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span>
+            <span class="n">display_name</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"display_name"</span><span class="p">),</span>
+            <span class="n">relationship</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"relationship"</span><span class="p">),</span>
+            <span class="n">created_at</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"created_at"</span><span class="p">),</span>
+            <span class="n">deprecated_at</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"deprecated_at"</span><span class="p">),</span>
+        <span class="p">)</span>
+
+
+<div class="viewcode-block" id="Concept">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.Concept">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Concept</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One element of the list served by ``GET /concept/{taxonomy}/{name}``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        id (str | int | None): Upstream concept id, which is the concept's</span>
+<span class="sd">            identity — a name may resolve to several of them.</span>
+<span class="sd">        taxonomy (str): Taxonomy the concept lives in.</span>
+<span class="sd">        name (str): Concept name.</span>
+<span class="sd">        version (int | None): Version number of the served document.</span>
+<span class="sd">        requested (dict[str, Any]): Echo of the selector the API resolved.</span>
+<span class="sd">        sources (dict[str, SourceConcept]): Per-source definitions.</span>
+<span class="sd">        pointer (ConceptPointer | None): The taxonomy entry this element</span>
+<span class="sd">            resolved through.</span>
+<span class="sd">        deprecated_at (str | None): ISO timestamp the concept itself was</span>
+<span class="sd">            deprecated, or ``None``.</span>
+<span class="sd">        successor_id (str | int | None): Concept that replaces a deprecated one,</span>
+<span class="sd">            already resolved to the final successor.</span>
+<span class="sd">        doc_clinical (str | None): Clinical documentation.</span>
+<span class="sd">        doc_implementation (str | None): Implementation notes.</span>
+<span class="sd">        doc_caveats (str | None): Known caveats.</span>
+<span class="sd">        doc_status (str | None): Documentation status.</span>
+<span class="sd">        notion_url (str | None): Link to the upstream Notion page.</span>
+<span class="sd">    """</span>
+
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">taxonomy</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">requested</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">sources</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SourceConcept</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">pointer</span><span class="p">:</span> <span class="n">ConceptPointer</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">deprecated_at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">successor_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">doc_clinical</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">doc_implementation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">doc_caveats</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">doc_status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">notion_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deprecated</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Report whether the concept itself has been deprecated.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            bool: ``True`` when the concept carries a ``deprecated_at``.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">deprecated_at</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="Concept.from_payload">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.Concept.from_payload">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_payload</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Concept</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a concept from one element of a decoded API response body.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            payload (Mapping[str, Any]): The decoded JSON object.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Concept: The parsed document.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
+            <span class="nb">id</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">),</span>
+            <span class="n">taxonomy</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"taxonomy"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span>
+            <span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)),</span>
+            <span class="n">version</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"version"</span><span class="p">),</span>
+            <span class="n">requested</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"requested"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}),</span>
+            <span class="n">sources</span><span class="o">=</span><span class="p">{</span>
+                <span class="n">source</span><span class="p">:</span> <span class="n">SourceConcept</span><span class="o">.</span><span class="n">from_payload</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">source_payload</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">source_payload</span> <span class="ow">in</span> <span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sources"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="p">},</span>
+            <span class="n">pointer</span><span class="o">=</span><span class="n">ConceptPointer</span><span class="o">.</span><span class="n">from_payload</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"pointer"</span><span class="p">)),</span>
+            <span class="n">deprecated_at</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"deprecated_at"</span><span class="p">),</span>
+            <span class="n">successor_id</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"successor_id"</span><span class="p">),</span>
+            <span class="n">doc_clinical</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"doc_clinical"</span><span class="p">),</span>
+            <span class="n">doc_implementation</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"doc_implementation"</span><span class="p">),</span>
+            <span class="n">doc_caveats</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"doc_caveats"</span><span class="p">),</span>
+            <span class="n">doc_status</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"doc_status"</span><span class="p">),</span>
+            <span class="n">notion_url</span><span class="o">=</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"notion_url"</span><span class="p">),</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ConceptsApiClient">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.ConceptsApiClient">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConceptsApiClient</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Thin HTTP client for the Concepts API.</span>
+
+<span class="sd">    One instance serves one endpoint for one project. Concept documents are</span>
+<span class="sd">    memoised in-process under ``(endpoint, taxonomy, name, selector)`` because</span>
+<span class="sd">    ``requires`` chains request the same concepts over and over — without the</span>
+<span class="sd">    cache a single derived variable would re-fetch each dependency for every</span>
+<span class="sd">    parent that declares it. One cache entry holds the whole list a name</span>
+<span class="sd">    resolves to, so a grouped name costs a single request too.</span>
+
+<span class="sd">    Every failure is fatal: a source routed to an endpoint is never satisfied</span>
+<span class="sd">    from the bundled ``vars.json``, so callers get a</span>
+<span class="sd">    :exc:`~corr_vars.definitions.exceptions.ConceptsApiError` rather than a</span>
+<span class="sd">    cohort whose recorded version metadata does not describe its data.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        base_url (str): Endpoint base URL, e.g. ``"https://concepts.example.edu/api"``.</span>
+<span class="sd">        project (str): Project name; the API requires it on every read.</span>
+<span class="sd">        api_key (str | None): Bearer token. Falls back to the</span>
+<span class="sd">            ``CORR_CONCEPTS_API_KEY`` environment variable, then to</span>
+<span class="sd">            ``~/.config/corr/.env`` (see :mod:`corr_vars.concepts.credentials`).</span>
+<span class="sd">        timeout (httpx.Timeout | float | None): Per-request timeouts.</span>
+<span class="sd">        max_retries (int): Attempts for transient failures (network errors and</span>
+<span class="sd">            the retryable status codes in :data:`RETRY_STATUS_CODES`).</span>
+<span class="sd">        backoff (float): Base delay in seconds for exponential backoff.</span>
+<span class="sd">        transport (httpx.BaseTransport | None): Injected transport, used by the</span>
+<span class="sd">            test suite to serve responses without a live API.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ConceptsApiConfigurationError: If `project` is empty or no API key is</span>
+<span class="sd">            available.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">project</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">api_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">timeout</span><span class="p">:</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Timeout</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_retries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_MAX_RETRIES</span><span class="p">,</span>
+        <span class="n">backoff</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_BACKOFF</span><span class="p">,</span>
+        <span class="n">transport</span><span class="p">:</span> <span class="n">httpx</span><span class="o">.</span><span class="n">BaseTransport</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">project</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">ConceptsApiConfigurationError</span><span class="p">(</span>
+                <span class="s2">"The Concepts API requires a project on every read. "</span>
+                <span class="s2">"Pass Cohort(project='&lt;name&gt;')."</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Keys read from an environment file or pasted into a notebook routinely</span>
+        <span class="c1"># carry surrounding whitespace, which the endpoint answers with an</span>
+        <span class="c1"># opaque 401 rather than anything pointing at the key.</span>
+        <span class="n">resolved_key</span> <span class="o">=</span> <span class="n">resolve_api_key</span><span class="p">(</span><span class="n">api_key</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">resolved_key</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConceptsApiConfigurationError</span><span class="p">(</span>
+                <span class="s2">"No Concepts API key. Pass Cohort(api_key='...'), set the "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">API_KEY_ENV_VAR</span><span class="si">}</span><span class="s2"> environment variable or run `corr login`."</span>
+            <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">base_url</span> <span class="o">=</span> <span class="n">base_url</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">project</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_retries</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_retries</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">backoff</span> <span class="o">=</span> <span class="n">backoff</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_api_key</span> <span class="o">=</span> <span class="n">resolved_key</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_timeout</span> <span class="o">=</span> <span class="n">DEFAULT_TIMEOUT</span> <span class="k">if</span> <span class="n">timeout</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">timeout</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_transport</span> <span class="o">=</span> <span class="n">transport</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_http</span><span class="p">:</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Client</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_concept_cache</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span>
+            <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]],</span> <span class="nb">list</span><span class="p">[</span><span class="n">Concept</span><span class="p">]</span>
+        <span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_concept_name_cache</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_blob_cache</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_access_verified</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="c1"># -- HTTP plumbing -----------------------------------------------------</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">http</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Client</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The lazily created underlying HTTP client.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            httpx.Client: A client carrying the bearer token and base URL.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_http</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_http</span> <span class="o">=</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span>
+                <span class="n">base_url</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span>
+                <span class="n">timeout</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_timeout</span><span class="p">,</span>
+                <span class="n">transport</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_transport</span><span class="p">,</span>
+                <span class="n">headers</span><span class="o">=</span><span class="p">{</span>
+                    <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_api_key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="s2">"Accept"</span><span class="p">:</span> <span class="s2">"application/json"</span><span class="p">,</span>
+                <span class="p">},</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_http</span>
+
+<div class="viewcode-block" id="ConceptsApiClient.close">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.ConceptsApiClient.close">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Close the underlying HTTP client, if one was created."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_http</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_http</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_http</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_sleep</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attempt</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">delay</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">backoff</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">attempt</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">)</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">delay</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_request</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">params</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">context</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">project_scoped</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">soft_statuses</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">httpx</span><span class="o">.</span><span class="n">Response</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Issue a GET with retries, translating failures into fatal errors.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            url (str): Endpoint-relative path beginning with ``/``, or an</span>
+<span class="sd">                absolute URL served by the API. Query parameters already present</span>
+<span class="sd">                on `url` are preserved and `params` is merged on top.</span>
+<span class="sd">            params (Mapping[str, str | list[str]]): Query parameters, without</span>
+<span class="sd">                ``project``; a list repeats the parameter.</span>
+<span class="sd">            context (str): Human-readable description used in error messages.</span>
+<span class="sd">            project_scoped (bool): Whether to attribute the read to this</span>
+<span class="sd">                client's project. ``False`` for the routes that answer before a</span>
+<span class="sd">                project has been established, such as the project listing.</span>
+<span class="sd">            soft_statuses (frozenset[int]): Statuses returned to the caller</span>
+<span class="sd">                instead of raising, so it can phrase its own error. Transient</span>
+<span class="sd">                statuses stay retryable and are only handed over once the retry</span>
+<span class="sd">                budget is spent.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptNotFoundError: On 404.</span>
+<span class="sd">            ConceptsLicenseError: On a 403 caused by the CORR license.</span>
+<span class="sd">            AmbiguousConceptError: On a 400 whose body reports that the name</span>
+<span class="sd">                resolves to several concepts.</span>
+<span class="sd">            ConceptsApiError: On any other non-2xx status, or after the retry</span>
+<span class="sd">                budget for transient failures is exhausted.</span>
+<span class="sd">        """</span>
+        <span class="n">merged</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"project"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">,</span> <span class="o">**</span><span class="n">params</span><span class="p">}</span> <span class="k">if</span> <span class="n">project_scoped</span> <span class="k">else</span> <span class="nb">dict</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">httpx</span><span class="o">.</span><span class="n">URL</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">copy_merge_params</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span>
+        <span class="n">last_error</span><span class="p">:</span> <span class="ne">Exception</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">max_retries</span><span class="p">):</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">http</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">httpx</span><span class="o">.</span><span class="n">TransportError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="n">last_error</span> <span class="o">=</span> <span class="n">exc</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                    <span class="n">__</span><span class="p">(</span>
+                        <span class="s2">"Concepts API transport error for </span><span class="si">{context}</span><span class="s2"> (attempt </span><span class="si">{attempt}</span><span class="s2">/</span><span class="si">{total}</span><span class="s2">): </span><span class="si">{exc}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">,</span>
+                        <span class="n">attempt</span><span class="o">=</span><span class="n">attempt</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                        <span class="n">total</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_retries</span><span class="p">,</span>
+                        <span class="n">exc</span><span class="o">=</span><span class="n">exc</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">attempt</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_retries</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_sleep</span><span class="p">(</span><span class="n">attempt</span><span class="p">)</span>
+                    <span class="k">continue</span>
+                <span class="k">break</span>
+
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">in</span> <span class="n">soft_statuses</span>
+                <span class="ow">and</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">RETRY_STATUS_CODES</span>
+            <span class="p">):</span>
+                <span class="k">return</span> <span class="n">response</span>
+
+            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">404</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ConceptNotFoundError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"The Concepts API at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> has no </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="sa">f</span><span class="s2">"for project </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="si">!r}</span><span class="s2">."</span>
+                <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">403</span> <span class="ow">and</span> <span class="n">_is_license_rejection</span><span class="p">(</span><span class="n">response</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">ConceptsLicenseError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Project </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="si">!r}</span><span class="s2"> may not read concepts: the CORR "</span>
+                    <span class="sa">f</span><span class="s2">"license has not been accepted for it, or the accepted "</span>
+                    <span class="sa">f</span><span class="s2">"version is older than the current one. A project lead must "</span>
+                    <span class="sa">f</span><span class="s2">"re-accept the CORR license on the project page before this "</span>
+                    <span class="sa">f</span><span class="s2">"project can query definitions. "</span>
+                    <span class="sa">f</span><span class="s2">"(HTTP 403 from </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2">: "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">[:</span><span class="mi">300</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span>
+                <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">401</span><span class="p">,</span> <span class="mi">403</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"The Concepts API at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> rejected the request for "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2"> (HTTP </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">). Check the API key "</span>
+                    <span class="sa">f</span><span class="s2">"and that project </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="si">!r}</span><span class="s2"> is readable for it."</span>
+                <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">in</span> <span class="n">RETRY_STATUS_CODES</span><span class="p">:</span>
+                <span class="n">last_error</span> <span class="o">=</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"HTTP </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2"> from </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">attempt</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_retries</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_sleep</span><span class="p">(</span><span class="n">attempt</span><span class="p">)</span>
+                    <span class="k">continue</span>
+                <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">in</span> <span class="n">soft_statuses</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">response</span>
+                <span class="k">break</span>
+
+            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">400</span><span class="p">:</span>
+                <span class="n">members</span> <span class="o">=</span> <span class="n">_ambiguous_members</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">members</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">AmbiguousConceptError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"The name behind </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2"> points at several concepts: "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_describe_members</span><span class="p">(</span><span class="n">members</span><span class="p">)</span><span class="si">}</span><span class="s2">. A version pin addresses one "</span>
+                        <span class="sa">f</span><span class="s2">"concept's version counter, so it cannot target a grouped "</span>
+                        <span class="sa">f</span><span class="s2">"name. Drop the '::vN'/'::draftN' pin to load every member, "</span>
+                        <span class="sa">f</span><span class="s2">"pin by date instead, or name a single member."</span><span class="p">,</span>
+                        <span class="n">members</span><span class="o">=</span><span class="n">members</span><span class="p">,</span>
+                    <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">&gt;=</span> <span class="mi">400</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"The Concepts API at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> returned HTTP "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">[:</span><span class="mi">500</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">response</span>
+
+        <span class="k">raise</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Could not reach the Concepts API at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"after </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max_retries</span><span class="si">}</span><span class="s2"> attempts. Definitions are never served from "</span>
+            <span class="sa">f</span><span class="s2">"the bundled vars.json for a routed source, so this is fatal. "</span>
+            <span class="sa">f</span><span class="s2">"Last error: </span><span class="si">{</span><span class="n">last_error</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">last_error</span>
+
+    <span class="c1"># -- Authentication ----------------------------------------------------</span>
+
+<div class="viewcode-block" id="ConceptsApiClient.list_projects">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.ConceptsApiClient.list_projects">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_projects</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fetch the projects this API key may read.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list[dict[str, Any]] | None: One row per project, or ``None`` when</span>
+<span class="sd">            the deployment does not serve the listing (404) or refuses it to</span>
+<span class="sd">            this key (403). ``None`` means "cannot tell", never "no projects".</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptsApiError: If the key itself is rejected (401), or the</span>
+<span class="sd">                endpoint cannot be reached at all.</span>
+<span class="sd">            ConceptsLicenseError: If the refusal names the CORR license.</span>
+<span class="sd">        """</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request</span><span class="p">(</span>
+            <span class="n">PROJECTS_PATH</span><span class="p">,</span>
+            <span class="p">{},</span>
+            <span class="n">context</span><span class="o">=</span><span class="s2">"the project listing"</span><span class="p">,</span>
+            <span class="n">project_scoped</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">soft_statuses</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="mi">401</span><span class="p">,</span> <span class="mi">403</span><span class="p">,</span> <span class="mi">404</span><span class="p">}),</span>
+        <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">401</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"The Concepts API at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> rejected the API key "</span>
+                <span class="sa">f</span><span class="s2">"(HTTP 401). Pass a valid Cohort(api_key='...') or set the "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">API_KEY_ENV_VAR</span><span class="si">}</span><span class="s2"> environment variable."</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">403</span> <span class="ow">and</span> <span class="n">_is_license_rejection</span><span class="p">(</span><span class="n">response</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ConceptsLicenseError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"The Concepts API at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> refused the project "</span>
+                <span class="sa">f</span><span class="s2">"listing on license grounds: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">[:</span><span class="mi">300</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="mi">404</span><span class="p">):</span>
+            <span class="c1"># An older deployment, or a key without the permission to list.</span>
+            <span class="c1"># Either way the project name cannot be checked here; the first</span>
+            <span class="c1"># concept read will still report an unknown project.</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="n">__</span><span class="p">(</span>
+                    <span class="s2">"The Concepts API at </span><span class="si">{url}</span><span class="s2"> does not serve </span><span class="si">{path}</span><span class="s2"> (HTTP "</span>
+                    <span class="s2">"</span><span class="si">{status}</span><span class="s2">); the project name cannot be verified up front."</span><span class="p">,</span>
+                    <span class="n">url</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span>
+                    <span class="n">path</span><span class="o">=</span><span class="n">PROJECTS_PATH</span><span class="p">,</span>
+                    <span class="n">status</span><span class="o">=</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="n">payload</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="n">__</span><span class="p">(</span>
+                    <span class="s2">"The Concepts API at </span><span class="si">{url}</span><span class="s2"> answered </span><span class="si">{path}</span><span class="s2"> with a </span><span class="si">{kind}</span><span class="s2"> "</span>
+                    <span class="s2">"rather than a list; skipping the project check."</span><span class="p">,</span>
+                    <span class="n">url</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span>
+                    <span class="n">path</span><span class="o">=</span><span class="n">PROJECTS_PATH</span><span class="p">,</span>
+                    <span class="n">kind</span><span class="o">=</span><span class="nb">type</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="nb">dict</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">row</span><span class="p">}</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">payload</span>
+        <span class="p">]</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_raise_if_project_unknown</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Re-report a 404 as a project error when the project is the cause.</span>
+
+<span class="sd">        Called while a :exc:`ConceptNotFoundError` is being handled, so a</span>
+<span class="sd">        failure to answer the question leaves that error in place rather than</span>
+<span class="sd">        replacing it with a second, less relevant one.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ProjectNotFoundError: If the endpoint has no project of this name.</span>
+<span class="sd">            ConceptsLicenseError: If the project's CORR license approval is</span>
+<span class="sd">                missing or outdated.</span>
+<span class="sd">        """</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">verify_access</span><span class="p">()</span>
+        <span class="k">except</span> <span class="p">(</span><span class="n">ProjectNotFoundError</span><span class="p">,</span> <span class="n">ConceptsLicenseError</span><span class="p">):</span>
+            <span class="k">raise</span>
+        <span class="k">except</span> <span class="n">ConceptsApiError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="n">__</span><span class="p">(</span>
+                    <span class="s2">"Could not check whether project </span><span class="si">{project}</span><span class="s2"> exists: </span><span class="si">{exc}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">project</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">,</span>
+                    <span class="n">exc</span><span class="o">=</span><span class="n">exc</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+<div class="viewcode-block" id="ConceptsApiClient.verify_access">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.ConceptsApiClient.verify_access">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">verify_access</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Authenticate the key and check the project exists, before any read.</span>
+
+<span class="sd">        One request. It answers the two questions a misconfigured cohort would</span>
+<span class="sd">        otherwise ask far too late: is the key accepted, and does this project</span>
+<span class="sd">        exist for it. Both are checked up front because the endpoint answers a</span>
+<span class="sd">        read for an unknown project with the same 404 it uses for an unknown</span>
+<span class="sd">        concept — which the resolver treats as "this source does not define the</span>
+<span class="sd">        variable" and turns into an empty cohort.</span>
+
+<span class="sd">        The result is remembered, so repeated calls across a cohort's sources</span>
+<span class="sd">        cost a single request.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptsApiError: If the key is rejected or the endpoint cannot be</span>
+<span class="sd">                reached.</span>
+<span class="sd">            ProjectNotFoundError: If the endpoint has no project of this name.</span>
+<span class="sd">            ConceptsLicenseError: If the project exists but its CORR license</span>
+<span class="sd">                approval is missing or outdated.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_access_verified</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="n">projects</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">list_projects</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">projects</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_access_verified</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">return</span>
+
+        <span class="n">known</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">projects</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_project_names</span><span class="p">(</span><span class="n">row</span><span class="p">)}</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">folded</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="o">.</span><span class="n">casefold</span><span class="p">():</span> <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">known</span><span class="p">}</span>
+            <span class="n">match</span> <span class="o">=</span> <span class="n">folded</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="o">.</span><span class="n">casefold</span><span class="p">())</span>
+            <span class="n">hint</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s2">" Did you mean </span><span class="si">{</span><span class="n">match</span><span class="si">!r}</span><span class="s2">? Project names are case-sensitive."</span>
+                <span class="k">if</span> <span class="n">match</span>
+                <span class="k">else</span> <span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">" Projects readable with this key: "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">known</span><span class="p">))</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'none'</span><span class="si">}</span><span class="s2">."</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="n">ProjectNotFoundError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"The Concepts API at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> has no project "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="si">!r}</span><span class="s2">.</span><span class="si">{</span><span class="n">hint</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">project</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">,</span>
+                <span class="n">available</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="n">known</span><span class="p">),</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"license_ok"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">False</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConceptsLicenseError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Project </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="si">!r}</span><span class="s2"> may not read concepts: the CORR "</span>
+                <span class="sa">f</span><span class="s2">"license has not been accepted for it, or the accepted version "</span>
+                <span class="sa">f</span><span class="s2">"is older than the current one. A project lead must re-accept "</span>
+                <span class="sa">f</span><span class="s2">"the CORR license on the project page before this project can "</span>
+                <span class="sa">f</span><span class="s2">"query definitions."</span>
+            <span class="p">)</span>
+
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+            <span class="n">__</span><span class="p">(</span>
+                <span class="s2">"Concepts API at </span><span class="si">{url}</span><span class="s2"> authenticated for project </span><span class="si">{project}</span><span class="s2">."</span><span class="p">,</span>
+                <span class="n">url</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span>
+                <span class="n">project</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_access_verified</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+    <span class="c1"># -- Reads -------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="ConceptsApiClient.get_concepts">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.ConceptsApiClient.get_concepts">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_concepts</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">taxonomy</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">VersionSelector</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Concept</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Fetch every concept a name resolves to, serving repeats from the cache.</span>
+
+<span class="sd">        A name normally resolves to exactly one concept. It resolves to several</span>
+<span class="sd">        when the taxonomy files a group of them under one identifier, in which</span>
+<span class="sd">        case every member is returned, ordered by concept id.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            taxonomy (str): Taxonomy to resolve in.</span>
+<span class="sd">            name (str): Concept name.</span>
+<span class="sd">            version (VersionSelector): Which version to request.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list[Concept]: The parsed documents, one per resolved concept.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptNotFoundError: If the name resolves to nothing.</span>
+<span class="sd">            AmbiguousConceptError: If `version` pins a version and the name</span>
+<span class="sd">                resolves to several concepts.</span>
+<span class="sd">            ConceptsApiError: On any other API or transport failure, including a</span>
+<span class="sd">                body that is not the documented list.</span>
+<span class="sd">        """</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span> <span class="n">taxonomy</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">version</span><span class="o">.</span><span class="n">cache_key</span><span class="p">)</span>
+        <span class="n">cached</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_concept_cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">cached</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="n">__</span><span class="p">(</span>
+                    <span class="s2">"Concepts API cache hit for </span><span class="si">{taxonomy}</span><span class="s2">/</span><span class="si">{name}</span><span class="s2">::</span><span class="si">{version}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">taxonomy</span><span class="o">=</span><span class="n">taxonomy</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">version</span><span class="o">=</span><span class="n">version</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">cached</span>
+
+        <span class="n">context</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"concept </span><span class="si">{</span><span class="n">taxonomy</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">::</span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"/concept/</span><span class="si">{</span><span class="n">taxonomy</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">version</span><span class="o">.</span><span class="n">query_params</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="n">context</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">ConceptNotFoundError</span><span class="p">:</span>
+            <span class="c1"># The endpoint answers an unknown project with the same 404 as an</span>
+            <span class="c1"># unknown concept, and the resolver reads that as "this source does</span>
+            <span class="c1"># not define the variable". Ask once which of the two it was, so a</span>
+            <span class="c1"># misspelled project does not surface as a missing variable.</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_raise_if_project_unknown</span><span class="p">()</span>
+            <span class="k">raise</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"The Concepts API at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> answered </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2"> with a "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> rather than the documented list of "</span>
+                <span class="sa">f</span><span class="s2">"concepts. The endpoint is older than this client."</span>
+            <span class="p">)</span>
+
+        <span class="n">concepts</span> <span class="o">=</span> <span class="p">[</span><span class="n">Concept</span><span class="o">.</span><span class="n">from_payload</span><span class="p">(</span><span class="n">element</span><span class="p">)</span> <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">payload</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_concept_cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">concepts</span>
+        <span class="k">return</span> <span class="n">concepts</span></div>
+
+
+<div class="viewcode-block" id="ConceptsApiClient.list_concept_names">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.ConceptsApiClient.list_concept_names">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_concept_names</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">taxonomy</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""List the fully-qualified names of a taxonomy's live concepts.</span>
+
+<span class="sd">        Deprecated rows are dropped: they are still served so that an existing</span>
+<span class="sd">        pin keeps resolving, but nothing new should be written against them.</span>
+<span class="sd">        Names are returned fully qualified (``"&lt;taxonomy&gt;/&lt;name&gt;"``) because a</span>
+<span class="sd">        bare name only addresses a concept once a taxonomy is known, and</span>
+<span class="sd">        de-duplicated in order, since a taxonomy may file several concepts under</span>
+<span class="sd">        one name.</span>
+
+<span class="sd">        The listing is memoised in-process under</span>
+<span class="sd">        ``(endpoint, taxonomy, source)``, like the concept documents are.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            taxonomy (str): Taxonomy to list.</span>
+<span class="sd">            source (str | None): When given, keep only concepts that carry a</span>
+<span class="sd">                definition for this source key.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list[str]: The fully-qualified names, in the order the API served</span>
+<span class="sd">            them.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptNotFoundError: If the taxonomy is unknown to the endpoint.</span>
+<span class="sd">            ConceptsLicenseError: If the project may not read concepts.</span>
+<span class="sd">            ConceptsApiError: On any other API or transport failure, including a</span>
+<span class="sd">                body that is not the documented list.</span>
+<span class="sd">        """</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span> <span class="n">taxonomy</span><span class="p">,</span> <span class="n">source</span><span class="p">)</span>
+        <span class="n">cached</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_concept_name_cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">cached</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+                <span class="n">__</span><span class="p">(</span>
+                    <span class="s2">"Concepts API cache hit for the </span><span class="si">{taxonomy}</span><span class="s2"> listing"</span><span class="p">,</span>
+                    <span class="n">taxonomy</span><span class="o">=</span><span class="n">taxonomy</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">cached</span>
+
+        <span class="n">context</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"the concept listing of taxonomy </span><span class="si">{</span><span class="n">taxonomy</span><span class="si">!r}</span><span class="s2">"</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request</span><span class="p">(</span><span class="n">CONCEPTS_PATH</span><span class="p">,</span> <span class="p">{</span><span class="s2">"taxonomy"</span><span class="p">:</span> <span class="n">taxonomy</span><span class="p">},</span> <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">)</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"The Concepts API at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> answered </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2"> with a "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> rather than the documented list of "</span>
+                <span class="sa">f</span><span class="s2">"concepts. The endpoint is older than this client."</span>
+            <span class="p">)</span>
+
+        <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">payload</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"deprecated_at"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">source</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">source</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sources"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">()):</span>
+                <span class="k">continue</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">qualified</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">taxonomy</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="n">qualified</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">qualified</span><span class="p">)</span>
+            <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">qualified</span><span class="p">)</span>
+
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
+            <span class="n">__</span><span class="p">(</span>
+                <span class="s2">"Concepts API listed </span><span class="si">{count}</span><span class="s2"> concepts for taxonomy </span><span class="si">{taxonomy}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span>
+                <span class="n">taxonomy</span><span class="o">=</span><span class="n">taxonomy</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_concept_name_cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">names</span>
+        <span class="k">return</span> <span class="n">names</span></div>
+
+
+<div class="viewcode-block" id="ConceptsApiClient.search">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.ConceptsApiClient.search">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">taxonomy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">status</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+        <span class="n">source</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+        <span class="n">types</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+        <span class="n">page_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Search concepts like the concept browser does (``GET /concepts/table``).</span>
+
+<span class="sd">        Matches identifiers and display names (separator-insensitive, with a</span>
+<span class="sd">        small typo budget), the description and the clinical, implementation</span>
+<span class="sd">        and caveat documentation, ranked by relevance. Not the ``py`` or</span>
+<span class="sd">        ``json`` definitions.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            query (str): Search term, e.g. ``"lactate"``.</span>
+<span class="sd">            taxonomy (str | None): Taxonomy to search, default the API's.</span>
+<span class="sd">            status (Sequence[str]): Keep only these ``doc_status`` values.</span>
+<span class="sd">            source (Sequence[str]): Keep only concepts configured for these sources.</span>
+<span class="sd">            types (Sequence[str]): Keep only concepts of these config types.</span>
+<span class="sd">            page_size (int): Rows to return (the API allows up to 200).</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict[str, Any]: The first page as served: ``rows`` (``name``,</span>
+<span class="sd">            ``types``, ``sources``, ``doc_status``, ``doc_clinical_excerpt``,</span>
+<span class="sd">            …), ``total`` and the ``statuses`` / ``sources`` / ``types`` facets.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptsApiError: On any API or transport failure, including a body</span>
+<span class="sd">                that is not the documented page.</span>
+<span class="sd">        """</span>
+        <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="n">query</span><span class="p">,</span> <span class="s2">"page_size"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">page_size</span><span class="p">)}</span>
+        <span class="k">if</span> <span class="n">taxonomy</span><span class="p">:</span>
+            <span class="n">params</span><span class="p">[</span><span class="s2">"taxonomy"</span><span class="p">]</span> <span class="o">=</span> <span class="n">taxonomy</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"status"</span><span class="p">,</span> <span class="n">status</span><span class="p">),</span> <span class="p">(</span><span class="s2">"source"</span><span class="p">,</span> <span class="n">source</span><span class="p">),</span> <span class="p">(</span><span class="s2">"type"</span><span class="p">,</span> <span class="n">types</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">values</span><span class="p">:</span>
+                <span class="n">params</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">context</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"the concept search for </span><span class="si">{</span><span class="n">query</span><span class="si">!r}</span><span class="s2">"</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request</span><span class="p">(</span><span class="n">TABLE_PATH</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span>
+            <span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rows"</span><span class="p">),</span> <span class="nb">list</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"The Concepts API at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2"> answered </span><span class="si">{</span><span class="n">context</span><span class="si">}</span><span class="s2"> with a "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> rather than a page of concepts."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ConceptsApiClient.get_history">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.ConceptsApiClient.get_history">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_history</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">concept_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Fetch the version history of one concept.</span>
+
+<span class="sd">        Addressed by id rather than by name, since a name may point at several</span>
+<span class="sd">        concepts and a history belongs to exactly one of them.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            concept_id (str | int): Upstream concept id.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list[dict[str, Any]]: The history entries as returned by the API.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptNotFoundError: If the concept does not exist.</span>
+<span class="sd">            ConceptsApiError: On any other API or transport failure.</span>
+<span class="sd">        """</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"/concept/id/</span><span class="si">{</span><span class="n">concept_id</span><span class="si">}</span><span class="s2">/history"</span><span class="p">,</span>
+            <span class="p">{},</span>
+            <span class="n">context</span><span class="o">=</span><span class="sa">f</span><span class="s2">"history of concept </span><span class="si">{</span><span class="n">concept_id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"history"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ConceptsApiClient.fetch_file">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.client.ConceptsApiClient.fetch_file">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fetch_file</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">taxonomy</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">version</span><span class="p">:</span> <span class="n">VersionSelector</span><span class="p">,</span>
+        <span class="n">file</span><span class="p">:</span> <span class="n">ConceptFile</span><span class="p">,</span>
+        <span class="n">concept_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Download one file of a source config's manifest.</span>
+
+<span class="sd">        Downloads are addressed by file **uuid**, never by path: a file belongs</span>
+<span class="sd">        to the source's library and the config version pins one of its versions,</span>
+<span class="sd">        so the path is a layout hint and nothing more.</span>
+
+<span class="sd">        The ``url`` on the file record is used verbatim when present. The API</span>
+<span class="sd">        pins it to the version that was actually served — reconstructing the URL</span>
+<span class="sd">        from `taxonomy`, `name` and `version` would be both redundant and wrong,</span>
+<span class="sd">        since a ``date`` selector re-resolved later can point at other bytes.</span>
+<span class="sd">        Only ``project`` is merged in, since the API requires it on every read.</span>
+<span class="sd">        A record without a ``url`` is fetched from the id route when</span>
+<span class="sd">        `concept_id` is known, since a name may point at several concepts.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            taxonomy (str): Taxonomy to resolve in.</span>
+<span class="sd">            name (str): Concept name.</span>
+<span class="sd">            version (VersionSelector): Version the file belongs to. Used only</span>
+<span class="sd">                when the record carries no ``url``.</span>
+<span class="sd">            file (ConceptFile): The manifest entry from the concept document.</span>
+<span class="sd">            concept_id (str | int | None): Id of the concept the file belongs</span>
+<span class="sd">                to. Used only when the record carries no ``url``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            bytes: The raw file content.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptNotFoundError: If the file does not exist.</span>
+<span class="sd">            ConceptsLicenseError: If the project may not read concepts.</span>
+<span class="sd">            ConceptsApiError: On any other API or transport failure, or if the</span>
+<span class="sd">                record carries neither a ``url`` nor a ``uuid`` to build one</span>
+<span class="sd">                from.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">file</span><span class="o">.</span><span class="n">sha256</span> <span class="ow">and</span> <span class="n">file</span><span class="o">.</span><span class="n">sha256</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_blob_cache</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_blob_cache</span><span class="p">[</span><span class="n">file</span><span class="o">.</span><span class="n">sha256</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">file</span><span class="o">.</span><span class="n">url</span><span class="p">:</span>
+            <span class="n">url</span><span class="p">,</span> <span class="n">params</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="p">{}</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="n">file</span><span class="o">.</span><span class="n">uuid</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Concept file </span><span class="si">{</span><span class="n">file</span><span class="o">.</span><span class="n">path</span><span class="si">!r}</span><span class="s2"> of </span><span class="si">{</span><span class="n">taxonomy</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> carries neither a "</span>
+                <span class="s2">"download url nor a uuid to build one from."</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">concept_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"/concept/id/</span><span class="si">{</span><span class="n">concept_id</span><span class="si">}</span><span class="s2">/files/</span><span class="si">{</span><span class="n">file</span><span class="o">.</span><span class="n">uuid</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">params</span> <span class="o">=</span> <span class="n">version</span><span class="o">.</span><span class="n">query_params</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"/concept/</span><span class="si">{</span><span class="n">taxonomy</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">/files/</span><span class="si">{</span><span class="n">file</span><span class="o">.</span><span class="n">uuid</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">params</span> <span class="o">=</span> <span class="n">version</span><span class="o">.</span><span class="n">query_params</span>
+
+        <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_request</span><span class="p">(</span>
+            <span class="n">url</span><span class="p">,</span>
+            <span class="n">params</span><span class="p">,</span>
+            <span class="n">context</span><span class="o">=</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"file </span><span class="si">{</span><span class="n">file</span><span class="o">.</span><span class="n">uuid</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">file</span><span class="o">.</span><span class="n">path</span><span class="si">!r}</span><span class="s2"> of concept "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">taxonomy</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">::</span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">content</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">content</span>
+        <span class="k">if</span> <span class="n">file</span><span class="o">.</span><span class="n">sha256</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_blob_cache</span><span class="p">[</span><span class="n">file</span><span class="o">.</span><span class="n">sha256</span><span class="p">]</span> <span class="o">=</span> <span class="n">content</span>
+        <span class="k">return</span> <span class="n">content</span></div>
+
+
+    <span class="c1"># -- Lifecycle ---------------------------------------------------------</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__deepcopy__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">memo</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ConceptsApiClient</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the receiver unchanged.</span>
+
+<span class="sd">        The client wraps a live connection pool and an in-process cache; both</span>
+<span class="sd">        are shared services, and ``PyFuncStep`` deep-copies the cohort on every</span>
+<span class="sd">        ``py`` call.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            memo (dict[int, Any]): Standard :mod:`copy` memo, unused.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ConceptsApiClient: The receiver itself.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"_http"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"_transport"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"_api_key"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"_concept_cache"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"_concept_name_cache"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"_blob_cache"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"_access_verified"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="n">state</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+        <span class="c1"># Archives written before the access check carry no such flag.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"_access_verified"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="c1"># Archives written before the taxonomy listing carry no such cache.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"_concept_name_cache"</span><span class="p">,</span> <span class="p">{})</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"ConceptsApiClient(base_url=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="si">!r}</span><span class="s2">, project=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="si">!r}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"cached=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_concept_cache</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Moritz Thiele, Pedram Ramezani, and Dario von Wedel
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Moritz Thiele, Pedram Ramezani, and Dario von Wedel.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

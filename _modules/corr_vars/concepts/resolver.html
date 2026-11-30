@@ -1,0 +1,1138 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>corr_vars.concepts.resolver &#8212; CORR-Variables 2.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2080b43f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=ecfc290d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=ee1b9d3f"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/corr_vars/concepts/resolver';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/copy-button-enhancement.js?v=25b28c08"></script>
+    <link rel="icon" href="../../../_static/corr_favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">CORR-Variables 2.2.0 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Learning Resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials and Getting Started</a></li>
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials/charite_demo.html">Tutorial: a first study on the Charité demo dataset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../cli.html">The <code class="docutils literal notranslate"><span class="pre">corr</span></code> command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../custom_variables.html">Custom Variables Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing_variables.html">Contributing New Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guides/variable-naming.html">Variable naming guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../troubleshooting.html">Troubleshooting Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api/cohort.html">Cohort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/core.html">Core Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/codebook.html">Codebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/concepts.html">Concepts API</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/sources.html">Data Sources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/charite_demo.html">Charité Demo Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/reprodicu.html">reprodICU Data Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/local_datasource.html">Local Data Source (skeleton)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/aggregation.html">Aggregated Variables</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../api/plot.html">Plotting</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../api/utils.html">Utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_time.html">Time Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_base.html">Base Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_frames.html">DataFrame Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_outcomes.html">Free-Day Outcomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_helpers.html">Extraction Helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_tableone.html">TableOne Export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../api/utils_debug.html">Debug</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars/issues/new?title=Issue%20on%20page%20%2F_modules/corr_vars/concepts/resolver.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for corr_vars.concepts.resolver</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars</span><span class="w"> </span><span class="kn">import</span> <span class="n">__</span><span class="p">,</span> <span class="n">logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.concepts.client</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Concept</span><span class="p">,</span>
+    <span class="n">ConceptsApiClient</span><span class="p">,</span>
+    <span class="n">SourceConcept</span><span class="p">,</span>
+    <span class="n">VersionWarning</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.concepts.compile</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_py_compiler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.concepts.files</span><span class="w"> </span><span class="kn">import</span> <span class="n">materialise_files</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.concepts.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ApiRoute</span><span class="p">,</span> <span class="n">ConceptRouting</span><span class="p">,</span> <span class="n">Route</span><span class="p">,</span> <span class="n">load_routing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.concepts.spec</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">LATEST_SELECTOR</span><span class="p">,</span>
+    <span class="n">VariableSpec</span><span class="p">,</span>
+    <span class="n">VersionSelector</span><span class="p">,</span>
+    <span class="n">contributor_key</span><span class="p">,</span>
+    <span class="n">parse_variable_spec</span><span class="p">,</span>
+    <span class="n">resolve_default_version</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars.definitions.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AmbiguousConceptError</span><span class="p">,</span>
+    <span class="n">ConceptNotFoundError</span><span class="p">,</span>
+    <span class="n">ConceptsApiConfigurationError</span><span class="p">,</span>
+    <span class="n">ConceptsApiError</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ResolvedConcept</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What a cohort recorded about one variable from one source.</span>
+
+<span class="sd">    Persisted with the cohort so a reloaded cohort documents exactly which</span>
+<span class="sd">    definitions produced its data.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        taxonomy (str): Taxonomy the concept was resolved in.</span>
+<span class="sd">        name (str): Concept name.</span>
+<span class="sd">        source (str): Source key the definition came from.</span>
+<span class="sd">        origin (str): ``"api"`` or ``"local"``.</span>
+<span class="sd">        concept_id (str | int | None): Upstream concept id, which identifies the</span>
+<span class="sd">            member a grouped name expanded into.</span>
+<span class="sd">        endpoint (str | None): Base URL of the serving endpoint, for ``"api"``.</span>
+<span class="sd">        requested (str): The selector the user asked for, e.g. ``"latest"``.</span>
+<span class="sd">        version (int | None): Concept version the API served.</span>
+<span class="sd">        source_version (int | None): Version of this source's definition.</span>
+<span class="sd">        status (str | None): Lifecycle status of the served version.</span>
+<span class="sd">        committed_at (str | None): ISO commit timestamp of the served version.</span>
+<span class="sd">        deprecated_at (str | None): ISO timestamp the concept was deprecated.</span>
+<span class="sd">        successor_id (str | int | None): Concept that replaces a deprecated one.</span>
+<span class="sd">        pointer_deprecated_at (str | None): ISO timestamp the taxonomy entry the</span>
+<span class="sd">            name resolved through was retired.</span>
+<span class="sd">        warning (dict[str, Any] | None): ``version_info.warning``, when set.</span>
+<span class="sd">    """</span>
+
+    <span class="n">taxonomy</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">origin</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">concept_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">endpoint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">requested</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"latest"</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">source_version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">committed_at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">deprecated_at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">successor_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">pointer_deprecated_at</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">warning</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">as_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return a JSON-serialisable copy, for ``Cohort.save()``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict[str, Any]: The record as a plain dict.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">asdict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FetchedConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A variable configuration plus the provenance of where it came from.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        config (dict[str, Any]): Loader keyword arguments, equivalent to a</span>
+<span class="sd">            ``vars.json`` entry with ``py`` resolved.</span>
+<span class="sd">        resolution (ResolvedConcept): Provenance of the definition.</span>
+<span class="sd">    """</span>
+
+    <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+    <span class="n">resolution</span><span class="p">:</span> <span class="n">ResolvedConcept</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_timebounds_to_tuple</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Coerce JSON list ``tmin``/``tmax`` back into tuples, in place.</span>
+
+<span class="sd">    JSON has no tuple type, so a ``("icu_admission", "+2h")`` anchor arrives as a</span>
+<span class="sd">    two-element list. ``_transfer_time_window_from_variable_config`` and</span>
+<span class="sd">    :func:`~corr_vars.definitions.typing.is_time_anchor_column` both require a</span>
+<span class="sd">    tuple, so the API path has to restore it — the local path does the same via</span>
+<span class="sd">    the ``object_hook`` in ``mapping/loader.py``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        config (dict[str, Any]): A variable configuration, mutated in place.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        dict[str, Any]: The same dict, for chaining.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tmin"</span><span class="p">,</span> <span class="s2">"tmax"</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">config</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="n">requires</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"requires"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">requires</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">requirement</span> <span class="ow">in</span> <span class="n">requires</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">requirement</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="n">_timebounds_to_tuple</span><span class="p">(</span><span class="n">requirement</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">config</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_format_version_warning</span><span class="p">(</span>
+    <span class="n">spec</span><span class="p">:</span> <span class="n">VariableSpec</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">warning</span><span class="p">:</span> <span class="n">VersionWarning</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">corrected</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"v</span><span class="si">{</span><span class="n">warning</span><span class="o">.</span><span class="n">corrected_in_version</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="n">warning</span><span class="o">.</span><span class="n">corrected_in_version</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="s2">"a later version"</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Variable </span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> (</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">) was served at </span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">version</span><span class="si">}</span><span class="s2"> but "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">corrected</span><span class="si">}</span><span class="s2"> contains a critical correction that supersedes it. "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">warning</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="ConceptResolver">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.resolver.ConceptResolver">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConceptResolver</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Routes per-source variable definitions to an endpoint or the local mapping.</span>
+
+<span class="sd">    One resolver belongs to one cohort. It owns the routing table, the cohort's</span>
+<span class="sd">    spec defaults, and one :class:`~corr_vars.concepts.client.ConceptsApiClient`</span>
+<span class="sd">    per endpoint. The clients memoise concept documents, so a ``requires`` chain</span>
+<span class="sd">    that walks the same dependency from several parents costs one request.</span>
+
+<span class="sd">    Warning:</span>
+<span class="sd">        ``reprodicu`` routes to the Concepts API, but its definitions have not</span>
+<span class="sd">        been imported there yet. Since a routed source never falls back to the</span>
+<span class="sd">        bundled ``vars.json``, every reprodicu concept resolves to nothing until</span>
+<span class="sd">        that import lands. This is a deliberate staging decision.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        project (str): Project name, required by the API on every read.</span>
+<span class="sd">        api_key (str | None): Bearer token; falls back to ``CORR_CONCEPTS_API_KEY``.</span>
+<span class="sd">        taxonomy (str | None): Overrides the packaged default taxonomy.</span>
+<span class="sd">        version (str | None): Overrides the packaged default version selector.</span>
+<span class="sd">        date (str | datetime.date | None): Global as-of date. Mutually exclusive</span>
+<span class="sd">            with an explicit non-``latest`` `version`.</span>
+<span class="sd">        api_url (str | None): Overrides the endpoint URL from the routing file.</span>
+<span class="sd">        routing (ConceptRouting | None): Injected routing table; loaded from the</span>
+<span class="sd">            packaged ``routing.toml`` when ``None``.</span>
+<span class="sd">        client_factory (Any): Callable ``(url) -&gt; ConceptsApiClient``, injected by</span>
+<span class="sd">            the test suite to avoid a live API.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If both `version` and `date` select a version.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">project</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">api_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">taxonomy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">date</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">api_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">routing</span><span class="p">:</span> <span class="n">ConceptRouting</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">client_factory</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">base_routing</span> <span class="o">=</span> <span class="n">routing</span> <span class="k">if</span> <span class="n">routing</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">load_routing</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">routing</span> <span class="o">=</span> <span class="n">base_routing</span><span class="o">.</span><span class="n">with_overrides</span><span class="p">(</span>
+            <span class="n">taxonomy</span><span class="o">=</span><span class="n">taxonomy</span><span class="p">,</span> <span class="n">version</span><span class="o">=</span><span class="n">version</span><span class="p">,</span> <span class="n">api_url</span><span class="o">=</span><span class="n">api_url</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">project</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">project</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">default_taxonomy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">routing</span><span class="o">.</span><span class="n">taxonomy</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">default_version</span> <span class="o">=</span> <span class="n">resolve_default_version</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">routing</span><span class="o">.</span><span class="n">version</span><span class="p">,</span> <span class="n">date</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_api_key</span> <span class="o">=</span> <span class="n">api_key</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_client_factory</span> <span class="o">=</span> <span class="n">client_factory</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clients</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ConceptsApiClient</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># -- Routing -----------------------------------------------------------</span>
+
+<div class="viewcode-block" id="ConceptResolver.route">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.resolver.ConceptResolver.route">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">route</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Route</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Route a single source.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            source (str): Source name.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Route: The resolved route.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">routing</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">source</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ConceptResolver.is_remote">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.resolver.ConceptResolver.is_remote">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_remote</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Report whether `source` is served by a Concepts API endpoint.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            source (str): Source name.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            bool: ``True`` for API-routed sources.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="n">is_remote</span></div>
+
+
+<div class="viewcode-block" id="ConceptResolver.client_for">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.resolver.ConceptResolver.client_for">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">client_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">route</span><span class="p">:</span> <span class="n">ApiRoute</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConceptsApiClient</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the (cached) client for an endpoint.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            route (ApiRoute): The endpoint to talk to.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ConceptsApiClient: A client bound to the endpoint and project.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptsApiConfigurationError: If no project or API key is available.</span>
+<span class="sd">        """</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clients</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">route</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">client</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">client</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client_factory</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client_factory</span><span class="p">(</span><span class="n">route</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">client</span> <span class="o">=</span> <span class="n">ConceptsApiClient</span><span class="p">(</span>
+                <span class="n">route</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">project</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_api_key</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clients</span><span class="p">[</span><span class="n">route</span><span class="o">.</span><span class="n">url</span><span class="p">]</span> <span class="o">=</span> <span class="n">client</span>
+        <span class="k">return</span> <span class="n">client</span></div>
+
+
+<div class="viewcode-block" id="ConceptResolver.verify_credentials">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.resolver.ConceptResolver.verify_credentials">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">verify_credentials</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sources</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Check that every API-routed source in `sources` has usable credentials.</span>
+
+<span class="sd">        Building the client validates the project name and resolves the API key</span>
+<span class="sd">        — including the ``CORR_CONCEPTS_API_KEY`` fallback — without issuing a</span>
+<span class="sd">        request. Calling this while the cohort is being created turns a</span>
+<span class="sd">        misconfiguration into an immediate, actionable error instead of one that</span>
+<span class="sd">        surfaces on the first variable: after the (slow) initial data load, and</span>
+<span class="sd">        after ``load_default_vars`` has swallowed the same error once per</span>
+<span class="sd">        variable.</span>
+
+<span class="sd">        Only the presence of the credentials is checked. Whether the endpoint</span>
+<span class="sd">        accepts them is not, since that would need a request per cohort.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            sources (Iterable[str]): Source names configured on the cohort.</span>
+<span class="sd">                Sources routed local are ignored, so a</span>
+<span class="sd">                cohort built only from those needs neither a project nor a key.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptsApiConfigurationError: If a source served by an endpoint has</span>
+<span class="sd">                no project name, or no API key is available.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">route</span><span class="p">,</span> <span class="n">endpoint_sources</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_api_routes</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">client_for</span><span class="p">(</span><span class="n">route</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">ConceptsApiConfigurationError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ConceptsApiConfigurationError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2"> The source(s) </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">endpoint_sources</span><span class="p">))</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="sa">f</span><span class="s2">"are served by the Concepts API at </span><span class="si">{</span><span class="n">route</span><span class="o">.</span><span class="n">url</span><span class="si">}</span><span class="s2">."</span>
+                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span></div>
+
+
+<div class="viewcode-block" id="ConceptResolver.authenticate">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.resolver.ConceptResolver.authenticate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">authenticate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sources</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Verify credentials, then prove them against every endpoint in use.</span>
+
+<span class="sd">        Runs :meth:`verify_credentials` first, so a missing project or key is</span>
+<span class="sd">        reported without a request, and then asks each endpoint that actually</span>
+<span class="sd">        serves one of `sources` to confirm the key is accepted and the project</span>
+<span class="sd">        exists. One request per endpoint, and only for endpoints in use — a</span>
+<span class="sd">        cohort built solely from locally routed sources still touches no</span>
+<span class="sd">        network.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            sources (Iterable[str]): Source names configured on the cohort.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptsApiConfigurationError: If a source served by an endpoint has</span>
+<span class="sd">                no project name, or no API key is available.</span>
+<span class="sd">            ProjectNotFoundError: If an endpoint has no project of this name.</span>
+<span class="sd">            ConceptsLicenseError: If the project's CORR license approval is</span>
+<span class="sd">                missing or outdated.</span>
+<span class="sd">            ConceptsApiError: If an endpoint rejects the key or cannot be</span>
+<span class="sd">                reached.</span>
+<span class="sd">        """</span>
+        <span class="n">sources</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">verify_credentials</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">route</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_api_routes</span><span class="p">(</span><span class="n">sources</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">client_for</span><span class="p">(</span><span class="n">route</span><span class="p">)</span><span class="o">.</span><span class="n">verify_access</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_api_routes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sources</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">ApiRoute</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Group the API-routed members of `sources` by endpoint.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            sources (Iterable[str]): Source names configured on the cohort.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict[ApiRoute, list[str]]: Sources per endpoint. Locally routed</span>
+<span class="sd">            sources are absent.</span>
+<span class="sd">        """</span>
+        <span class="n">by_endpoint</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">ApiRoute</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">:</span>
+            <span class="n">route</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">route</span><span class="p">,</span> <span class="n">ApiRoute</span><span class="p">):</span>
+                <span class="n">by_endpoint</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">route</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">by_endpoint</span>
+
+    <span class="c1"># -- Spec --------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="ConceptResolver.parse">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.resolver.ConceptResolver.parse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">reference</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VariableSpec</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Parse a variable reference against this cohort's defaults.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            reference (str): ``[taxonomy/]var_name[::version]``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            VariableSpec: The fully resolved reference.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the reference is malformed.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">parse_variable_spec</span><span class="p">(</span>
+            <span class="n">reference</span><span class="p">,</span>
+            <span class="n">default_taxonomy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">default_taxonomy</span><span class="p">,</span>
+            <span class="n">default_version</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">default_version</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ConceptResolver.default_spec">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.resolver.ConceptResolver.default_spec">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">default_spec</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">var_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VariableSpec</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build the spec a bare variable name resolves to.</span>
+
+<span class="sd">        Used for ``requires`` dependencies, which always resolve at the cohort</span>
+<span class="sd">        default rather than inheriting a pinned parent version.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            var_name (str): Bare concept name.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            VariableSpec: The reference with cohort defaults filled in.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">VariableSpec</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">var_name</span><span class="p">,</span>
+            <span class="n">taxonomy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">default_taxonomy</span><span class="p">,</span>
+            <span class="n">version</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">default_version</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="c1"># -- Fetching ----------------------------------------------------------</span>
+
+<div class="viewcode-block" id="ConceptResolver.fetch_configs">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.resolver.ConceptResolver.fetch_configs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fetch_configs</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">spec</span><span class="p">:</span> <span class="n">VariableSpec</span><span class="p">,</span> <span class="n">sources</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">FetchedConfig</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Fetch the definition of `spec` for every API-routed source in `sources`.</span>
+
+<span class="sd">        The API serves one document per concept covering every source, so the</span>
+<span class="sd">        sources sharing an endpoint cost a single request.</span>
+
+<span class="sd">        A name resolving to several concepts is a group, and each member is</span>
+<span class="sd">        expanded into its own contributor for every source it defines — the same</span>
+<span class="sd">        shape an extra data source takes, so the frames concatenate downstream</span>
+<span class="sd">        under identical column names. Members are keyed by</span>
+<span class="sd">        :func:`~corr_vars.concepts.spec.contributor_key`, and each member's</span>
+<span class="sd">        ``py`` snippet is compiled on its own.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            spec (VariableSpec): The resolved variable reference.</span>
+<span class="sd">            sources (Iterable[str]): Sources to fetch; locally routed ones are</span>
+<span class="sd">                ignored.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict[str, FetchedConfig]: Per-contributor configuration and</span>
+<span class="sd">            provenance. A source the concept does not define is absent, exactly</span>
+<span class="sd">            as a source whose ``vars.json`` lacks the entry would be — but a</span>
+<span class="sd">            concept the endpoint does not publish at all is logged at warning</span>
+<span class="sd">            level, since that silently narrows a multi-source variable.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            AmbiguousConceptError: If `spec` pins a version and the name is a</span>
+<span class="sd">                group. ``latest`` and ``::date`` expand instead.</span>
+<span class="sd">            ConceptsApiError: On any transport, auth, or server failure. A</span>
+<span class="sd">                routed source is never satisfied from the bundled ``vars.json``.</span>
+<span class="sd">        """</span>
+        <span class="n">by_endpoint</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">sources</span><span class="p">:</span>
+            <span class="n">route</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">route</span><span class="p">,</span> <span class="n">ApiRoute</span><span class="p">):</span>
+                <span class="n">by_endpoint</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">route</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+
+        <span class="n">fetched</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">FetchedConfig</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">url</span><span class="p">,</span> <span class="n">endpoint_sources</span> <span class="ow">in</span> <span class="n">by_endpoint</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">client_for</span><span class="p">(</span><span class="n">ApiRoute</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">))</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">concepts</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_concepts</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">taxonomy</span><span class="p">,</span> <span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">spec</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">AmbiguousConceptError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">AmbiguousConceptError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Variable </span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> was requested at </span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">version</span><span class="si">}</span><span class="s2">, but "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">members</span><span class="o">=</span><span class="n">exc</span><span class="o">.</span><span class="n">members</span><span class="p">,</span>
+                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+            <span class="k">except</span> <span class="n">ConceptNotFoundError</span><span class="p">:</span>
+                <span class="c1"># A 404 is indistinguishable from "this source has no entry for the</span>
+                <span class="c1"># variable", which is the local behaviour we mirror. It is also what a</span>
+                <span class="c1"># source routed to an endpoint that has imported nothing yet returns for</span>
+                <span class="c1"># *every* concept — so the cohort would quietly be assembled from the</span>
+                <span class="c1"># remaining sources alone. Loud by default: silently dropping a source</span>
+                <span class="c1"># from a multi-source variable is the divergence the hard-fail policy</span>
+                <span class="c1"># exists to prevent.</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                    <span class="n">__</span><span class="p">(</span>
+                        <span class="s2">"Concept </span><span class="si">{spec}</span><span class="s2"> is not published at </span><span class="si">{url}</span><span class="s2">; sources </span><span class="si">{sources}</span><span class="s2"> "</span>
+                        <span class="s2">"contribute nothing to this variable. The variable is built "</span>
+                        <span class="s2">"from the remaining sources only."</span><span class="p">,</span>
+                        <span class="n">spec</span><span class="o">=</span><span class="n">spec</span><span class="p">,</span>
+                        <span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">,</span>
+                        <span class="n">sources</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="n">endpoint_sources</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+                <span class="k">continue</span>
+
+            <span class="n">grouped</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">concepts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">grouped</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                    <span class="n">__</span><span class="p">(</span>
+                        <span class="s2">"Concept </span><span class="si">{spec}</span><span class="s2"> is a group of </span><span class="si">{count}</span><span class="s2"> concepts (</span><span class="si">{ids}</span><span class="s2">); each "</span>
+                        <span class="s2">"member contributes to the variable like an additional source."</span><span class="p">,</span>
+                        <span class="n">spec</span><span class="o">=</span><span class="n">spec</span><span class="p">,</span>
+                        <span class="n">count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">concepts</span><span class="p">),</span>
+                        <span class="n">ids</span><span class="o">=</span><span class="p">[</span><span class="n">concept</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">concept</span> <span class="ow">in</span> <span class="n">concepts</span><span class="p">],</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+
+            <span class="k">for</span> <span class="n">concept</span> <span class="ow">in</span> <span class="n">concepts</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_warn_on_deprecation</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">concept</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">endpoint_sources</span><span class="p">:</span>
+                    <span class="n">source_concept</span> <span class="o">=</span> <span class="n">concept</span><span class="o">.</span><span class="n">sources</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">source_concept</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="k">continue</span>
+                    <span class="n">key</span> <span class="o">=</span> <span class="n">contributor_key</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">concept</span><span class="o">.</span><span class="n">id</span> <span class="k">if</span> <span class="n">grouped</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="n">fetched</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_config</span><span class="p">(</span>
+                        <span class="n">spec</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">source_concept</span><span class="p">,</span> <span class="n">concept</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">client</span>
+                    <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">fetched</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_warn_on_deprecation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">spec</span><span class="p">:</span> <span class="n">VariableSpec</span><span class="p">,</span> <span class="n">concept</span><span class="p">:</span> <span class="n">Concept</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Log the deprecation state a concept was served with.</span>
+
+<span class="sd">        A deprecated concept and a retired taxonomy entry both still load — a</span>
+<span class="sd">        name that once worked keeps working — so the flags only reach the user</span>
+<span class="sd">        as warnings.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            spec (VariableSpec): The resolved reference.</span>
+<span class="sd">            concept (Concept): The served document.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">concept</span><span class="o">.</span><span class="n">deprecated</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="n">__</span><span class="p">(</span>
+                    <span class="s2">"Concept </span><span class="si">{spec}</span><span class="s2"> (id </span><span class="si">{concept_id}</span><span class="s2">) was deprecated on </span><span class="si">{deprecated_at}</span><span class="s2">"</span>
+                    <span class="s2">"</span><span class="si">{successor}</span><span class="s2">. Its definition still loads."</span><span class="p">,</span>
+                    <span class="n">spec</span><span class="o">=</span><span class="n">spec</span><span class="p">,</span>
+                    <span class="n">concept_id</span><span class="o">=</span><span class="n">concept</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                    <span class="n">deprecated_at</span><span class="o">=</span><span class="n">concept</span><span class="o">.</span><span class="n">deprecated_at</span><span class="p">,</span>
+                    <span class="n">successor</span><span class="o">=</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">" and replaced by concept </span><span class="si">{</span><span class="n">concept</span><span class="o">.</span><span class="n">successor_id</span><span class="si">}</span><span class="s2">"</span>
+                        <span class="k">if</span> <span class="n">concept</span><span class="o">.</span><span class="n">successor_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                        <span class="k">else</span> <span class="s2">""</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">concept</span><span class="o">.</span><span class="n">pointer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">concept</span><span class="o">.</span><span class="n">pointer</span><span class="o">.</span><span class="n">deprecated</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="n">__</span><span class="p">(</span>
+                    <span class="s2">"Name </span><span class="si">{name!r}</span><span class="s2"> resolves to concept </span><span class="si">{concept_id}</span><span class="s2"> only through a "</span>
+                    <span class="s2">"taxonomy entry retired on </span><span class="si">{deprecated_at}</span><span class="s2">. The definition still "</span>
+                    <span class="s2">"loads under that name."</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                    <span class="n">concept_id</span><span class="o">=</span><span class="n">concept</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+                    <span class="n">deprecated_at</span><span class="o">=</span><span class="n">concept</span><span class="o">.</span><span class="n">pointer</span><span class="o">.</span><span class="n">deprecated_at</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_config</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">spec</span><span class="p">:</span> <span class="n">VariableSpec</span><span class="p">,</span>
+        <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">source_concept</span><span class="p">:</span> <span class="n">SourceConcept</span><span class="p">,</span>
+        <span class="n">concept</span><span class="p">:</span> <span class="n">Concept</span><span class="p">,</span>
+        <span class="n">endpoint</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">client</span><span class="p">:</span> <span class="n">ConceptsApiClient</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FetchedConfig</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Turn one served source payload into loader keyword arguments.</span>
+
+<span class="sd">        Runs once per concept, so a group member's ``py`` snippet is compiled</span>
+<span class="sd">        against that member's own attached files and never merged with another</span>
+<span class="sd">        member's.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            spec (VariableSpec): The resolved reference.</span>
+<span class="sd">            source (str): Source key.</span>
+<span class="sd">            source_concept (SourceConcept): The served per-source payload.</span>
+<span class="sd">            concept (Concept): The full document, for version metadata.</span>
+<span class="sd">            endpoint (str): Base URL that served the document.</span>
+<span class="sd">            client (ConceptsApiClient): Client used to download attached files.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            FetchedConfig: Configuration plus provenance.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConceptsApiError: If a ``py`` snippet is served for a source with no</span>
+<span class="sd">                ``py_env`` module, or if it fails to compile.</span>
+<span class="sd">        """</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="n">_timebounds_to_tuple</span><span class="p">(</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">source_concept</span><span class="o">.</span><span class="n">json</span><span class="p">))</span>
+
+        <span class="k">if</span> <span class="n">source_concept</span><span class="o">.</span><span class="n">py</span><span class="p">:</span>
+            <span class="n">compiler</span> <span class="o">=</span> <span class="n">get_py_compiler</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">compiler</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ConceptsApiError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Concept </span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2"> carries a py snippet for source </span><span class="si">{</span><span class="n">source</span><span class="si">!r}</span><span class="s2">, but "</span>
+                    <span class="sa">f</span><span class="s2">"corr_vars.sources.</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> ships no py_env module declaring the "</span>
+                    <span class="s2">"namespace such snippets execute against."</span>
+                <span class="p">)</span>
+            <span class="c1"># Everything the manifest pins is downloaded before the snippet is</span>
+            <span class="c1"># compiled, so `getfile` is a dict lookup at extraction time and a</span>
+            <span class="c1"># second resolve of the same definition needs no network at all.</span>
+            <span class="n">files_dir</span><span class="p">,</span> <span class="n">files_by_uuid</span> <span class="o">=</span> <span class="n">materialise_files</span><span class="p">(</span>
+                <span class="n">source_concept</span><span class="o">.</span><span class="n">files</span><span class="p">,</span>
+                <span class="n">spec</span><span class="o">=</span><span class="n">spec</span><span class="p">,</span>
+                <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+                <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+                <span class="n">concept_id</span><span class="o">=</span><span class="n">concept</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">config</span><span class="p">[</span><span class="s2">"py"</span><span class="p">]</span> <span class="o">=</span> <span class="n">compiler</span><span class="p">(</span>
+                <span class="n">source_concept</span><span class="o">.</span><span class="n">py</span><span class="p">,</span>
+                <span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="n">files_dir</span><span class="p">,</span>
+                <span class="n">files_by_uuid</span><span class="o">=</span><span class="n">files_by_uuid</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">info</span> <span class="o">=</span> <span class="n">source_concept</span><span class="o">.</span><span class="n">version_info</span>
+        <span class="n">resolution</span> <span class="o">=</span> <span class="n">ResolvedConcept</span><span class="p">(</span>
+            <span class="n">taxonomy</span><span class="o">=</span><span class="n">spec</span><span class="o">.</span><span class="n">taxonomy</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+            <span class="n">origin</span><span class="o">=</span><span class="s2">"api"</span><span class="p">,</span>
+            <span class="n">concept_id</span><span class="o">=</span><span class="n">concept</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">,</span>
+            <span class="n">requested</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">version</span><span class="p">),</span>
+            <span class="n">version</span><span class="o">=</span><span class="n">concept</span><span class="o">.</span><span class="n">version</span><span class="p">,</span>
+            <span class="n">source_version</span><span class="o">=</span><span class="n">info</span><span class="o">.</span><span class="n">source_version</span><span class="p">,</span>
+            <span class="n">status</span><span class="o">=</span><span class="n">info</span><span class="o">.</span><span class="n">status</span><span class="p">,</span>
+            <span class="n">committed_at</span><span class="o">=</span><span class="n">info</span><span class="o">.</span><span class="n">committed_at</span><span class="p">,</span>
+            <span class="n">deprecated_at</span><span class="o">=</span><span class="n">concept</span><span class="o">.</span><span class="n">deprecated_at</span><span class="p">,</span>
+            <span class="n">successor_id</span><span class="o">=</span><span class="n">concept</span><span class="o">.</span><span class="n">successor_id</span><span class="p">,</span>
+            <span class="n">pointer_deprecated_at</span><span class="o">=</span><span class="p">(</span>
+                <span class="n">concept</span><span class="o">.</span><span class="n">pointer</span><span class="o">.</span><span class="n">deprecated_at</span> <span class="k">if</span> <span class="n">concept</span><span class="o">.</span><span class="n">pointer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">),</span>
+            <span class="n">warning</span><span class="o">=</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"type"</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">warning</span><span class="o">.</span><span class="n">type</span><span class="p">,</span>
+                    <span class="s2">"corrected_in_version"</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">warning</span><span class="o">.</span><span class="n">corrected_in_version</span><span class="p">,</span>
+                    <span class="s2">"message"</span><span class="p">:</span> <span class="n">info</span><span class="o">.</span><span class="n">warning</span><span class="o">.</span><span class="n">message</span><span class="p">,</span>
+                <span class="p">}</span>
+                <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">warning</span>
+                <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">),</span>
+        <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">warning</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">_format_version_warning</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">warning</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="n">FetchedConfig</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="n">resolution</span><span class="p">)</span>
+
+    <span class="c1"># -- Lifecycle ---------------------------------------------------------</span>
+
+<div class="viewcode-block" id="ConceptResolver.settings">
+<a class="viewcode-back" href="../../../api/concepts.html#corr_vars.concepts.resolver.ConceptResolver.settings">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">settings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the JSON-serialisable settings needed to rebuild the resolver.</span>
+
+<span class="sd">        The API key is deliberately excluded so it never reaches a saved cohort.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict[str, Any]: Project, taxonomy, and the default version selector.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"project"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="p">,</span>
+            <span class="s2">"taxonomy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">default_taxonomy</span><span class="p">,</span>
+            <span class="s2">"version"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">default_version</span><span class="p">),</span>
+        <span class="p">}</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__deepcopy__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">memo</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ConceptResolver</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the receiver unchanged.</span>
+
+<span class="sd">        The resolver owns live HTTP clients and their caches, and the cohort is</span>
+<span class="sd">        deep-copied on every ``py`` call.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            memo (dict[int, Any]): Standard :mod:`copy` memo, unused.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ConceptResolver: The receiver itself.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__getstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"_api_key"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"_client_factory"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"_clients"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">return</span> <span class="n">state</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__setstate__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"ConceptResolver(project=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">project</span><span class="si">!r}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"taxonomy=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">default_taxonomy</span><span class="si">!r}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"version=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">default_version</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"endpoints=</span><span class="si">{</span><span class="p">[</span><span class="n">ep</span><span class="o">.</span><span class="n">url</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">ep</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">routing</span><span class="o">.</span><span class="n">endpoints</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="p">)</span></div>
+
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"ConceptResolver"</span><span class="p">,</span>
+    <span class="s2">"FetchedConfig"</span><span class="p">,</span>
+    <span class="s2">"ResolvedConcept"</span><span class="p">,</span>
+    <span class="s2">"LATEST_SELECTOR"</span><span class="p">,</span>
+    <span class="s2">"VersionSelector"</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Moritz Thiele, Pedram Ramezani, and Dario von Wedel
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Moritz Thiele, Pedram Ramezani, and Dario von Wedel.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

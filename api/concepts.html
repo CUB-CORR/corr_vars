@@ -1,0 +1,1531 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Concepts API &#8212; CORR-Variables 2.2.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2080b43f" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=ecfc290d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ee1b9d3f"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/concepts';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/copy-button-enhancement.js?v=25b28c08"></script>
+    <link rel="icon" href="../_static/corr_favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Data Sources" href="sources.html" />
+    <link rel="prev" title="Codebook" href="codebook.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.2.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">CORR-Variables 2.2.0 documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Learning Resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials.html">Tutorials and Getting Started</a></li>
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/charite_demo.html">Tutorial: a first study on the Charité demo dataset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">The <code class="docutils literal notranslate"><span class="pre">corr</span></code> command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../custom_variables.html">Custom Variables Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing_variables.html">Contributing New Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/variable-naming.html">Variable naming guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Troubleshooting Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="cohort.html">Cohort</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core.html">Core Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="codebook.html">Codebook</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Concepts API</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="sources.html">Data Sources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="charite_demo.html">Charité Demo Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reprodicu.html">reprodICU Data Source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="local_datasource.html">Local Data Source (skeleton)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="aggregation.html">Aggregated Variables</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="plot.html">Plotting</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="utils.html">Utils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="utils_time.html">Time Primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils_base.html">Base Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils_frames.html">DataFrame Utilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils_outcomes.html">Free-Day Outcomes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils_helpers.html">Extraction Helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils_tableone.html">TableOne Export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils_logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils_debug.html">Debug</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars/edit/main/docs/api/concepts.rst" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/CUB-CORR/corr_vars/issues/new?title=Issue%20on%20page%20%2Fapi/concepts.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/concepts.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Concepts API</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routing">Routing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-a-version">Selecting a version</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference">Reference</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.routing.load_routing"><code class="docutils literal notranslate"><span class="pre">load_routing()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.routing.ConceptRouting"><code class="docutils literal notranslate"><span class="pre">ConceptRouting</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.routing.ConceptRouting.resolve"><code class="docutils literal notranslate"><span class="pre">ConceptRouting.resolve()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.routing.ConceptRouting.resolve_all"><code class="docutils literal notranslate"><span class="pre">ConceptRouting.resolve_all()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.routing.ConceptRouting.with_overrides"><code class="docutils literal notranslate"><span class="pre">ConceptRouting.with_overrides()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.spec.parse_variable_spec"><code class="docutils literal notranslate"><span class="pre">parse_variable_spec()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.spec.parse_version_selector"><code class="docutils literal notranslate"><span class="pre">parse_version_selector()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.http"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.http</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.close"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.close()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.list_projects"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.list_projects()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.verify_access"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.verify_access()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.get_concepts"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.get_concepts()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.list_concept_names"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.list_concept_names()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.search"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.search()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.get_history"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.get_history()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.fetch_file"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.fetch_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.Concept"><code class="docutils literal notranslate"><span class="pre">Concept</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.Concept.deprecated"><code class="docutils literal notranslate"><span class="pre">Concept.deprecated</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.Concept.from_payload"><code class="docutils literal notranslate"><span class="pre">Concept.from_payload()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver"><code class="docutils literal notranslate"><span class="pre">ConceptResolver</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.route"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.route()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.is_remote"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.is_remote()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.client_for"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.client_for()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.verify_credentials"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.verify_credentials()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.authenticate"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.authenticate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.parse"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.parse()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.default_spec"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.default_spec()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.fetch_configs"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.fetch_configs()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.settings"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.settings()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.standards.check_source"><code class="docutils literal notranslate"><span class="pre">check_source()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.standards.format_findings"><code class="docutils literal notranslate"><span class="pre">format_findings()</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-corr_vars.concepts">
+<span id="concepts-api"></span><h1>Concepts API<a class="headerlink" href="#module-corr_vars.concepts" title="Link to this heading">#</a></h1>
+<p>Fetching variable definitions from the CORR Concepts API.</p>
+<p>A variable definition has two halves: a declarative <code class="docutils literal notranslate"><span class="pre">json</span></code> config (what
+<code class="docutils literal notranslate"><span class="pre">vars.json</span></code> holds locally) and an optional <code class="docutils literal notranslate"><span class="pre">py</span></code> transformation function
+(what <code class="docutils literal notranslate"><span class="pre">mapping/variables.py</span></code> holds locally). The Concepts API serves both,
+per concept and per source, together with the data files a definition needs and
+the version metadata describing exactly what was served.</p>
+<p>The package is organised as:</p>
+<ul class="simple">
+<li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">routing</span></code> — the packaged <code class="docutils literal notranslate"><span class="pre">routing.toml</span></code>, deciding
+per source whether definitions come from an endpoint or stay local.</p></li>
+<li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">spec</span></code> — parsing <code class="docutils literal notranslate"><span class="pre">[taxonomy/]var_name[::version]</span></code>.</p></li>
+<li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">client</span></code> — the HTTP client and response types.</p></li>
+<li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">files</span></code> — the content-addressed file cache.</p></li>
+<li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">compile</span></code> — executing served <code class="docutils literal notranslate"><span class="pre">py</span></code> snippets.</p></li>
+<li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">resolver</span></code> — the per-cohort façade over all of it.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Sources routed to an endpoint <strong>never</strong> fall back to the bundled
+<code class="docutils literal notranslate"><span class="pre">vars.json</span></code>. A cohort assembled from a stale local definition while
+recording a remote version number would misdescribe its own data, which is
+the problem the API exists to solve. Every failure is therefore fatal.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">reprodicu</span></code> is routed to the API but its definitions have not been
+imported there yet, so every reprodicu concept resolves to nothing until
+that import lands. This is a deliberate staging decision, not a bug.</p>
+</div>
+<section id="routing">
+<h2>Routing<a class="headerlink" href="#routing" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">src/corr_vars/concepts/routing.toml</span></code> ships with the package and decides, per
+source, where definitions come from. It is not user-scoped: there is no config
+file or environment variable that rewrites it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Definitions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">charite_demo</span></code>, <code class="docutils literal notranslate"><span class="pre">reprodicu</span></code></p></td>
+<td><p>The public demo Concepts API (<code class="docutils literal notranslate"><span class="pre">https://demo-concepts.corr.icu/api</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">local_datasource</span></code></p></td>
+<td><p>Pinned local: the source’s bundled <code class="docutils literal notranslate"><span class="pre">mapping</span></code> module, no network, no key</p></td>
+</tr>
+<tr class="row-even"><td><p>any other source</p></td>
+<td><p>The wildcard endpoint; point a cohort at your own with
+<code class="docutils literal notranslate"><span class="pre">Cohort(concepts_api_url=...)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="selecting-a-version">
+<h2>Selecting a version<a class="headerlink" href="#selecting-a-version" title="Link to this heading">#</a></h2>
+<p>A cohort authenticates against its endpoint on construction, so a missing
+<code class="docutils literal notranslate"><span class="pre">project</span></code> or a bad key fails before the data load. Every variable records the
+exact version it was served in <code class="docutils literal notranslate"><span class="pre">cohort.concept_versions</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">corr_vars</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cohort</span>
+
+<span class="n">cohort</span> <span class="o">=</span> <span class="n">Cohort</span><span class="p">(</span>
+    <span class="n">obs_level</span><span class="o">=</span><span class="s2">"icu_stay"</span><span class="p">,</span>
+    <span class="n">sources</span><span class="o">=</span><span class="p">{</span><span class="s2">"charite_demo"</span><span class="p">:</span> <span class="p">{}},</span>
+    <span class="n">project</span><span class="o">=</span><span class="s2">"demo"</span><span class="p">,</span>
+    <span class="n">api_key</span><span class="o">=</span><span class="s2">"cak_demo_0d2b53ac"</span><span class="p">,</span>
+    <span class="n">date</span><span class="o">=</span><span class="s2">"2025-06-30"</span><span class="p">,</span>          <span class="c1"># freeze every definition to a day</span>
+<span class="p">)</span>
+<span class="n">cohort</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="s2">"blood_sodium::v3"</span><span class="p">)</span>   <span class="c1"># pin one variable</span>
+<span class="n">cohort</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="s2">"corr_v1/heart_rate"</span><span class="p">)</span> <span class="c1"># explicit taxonomy</span>
+</pre></div>
+</div>
+<p>A reference has the form <code class="docutils literal notranslate"><span class="pre">[taxonomy/]var_name[::version]</span></code>, where the version is
+<code class="docutils literal notranslate"><span class="pre">latest</span></code>, <code class="docutils literal notranslate"><span class="pre">vN</span></code>, <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code> or <code class="docutils literal notranslate"><span class="pre">draftNNNN</span></code>. The key comes from
+<code class="docutils literal notranslate"><span class="pre">api_key=</span></code>, else the <code class="docutils literal notranslate"><span class="pre">CORR_CONCEPTS_API_KEY</span></code> environment variable (<code class="docutils literal notranslate"><span class="pre">corr</span>
+<span class="pre">login</span></code> stores it for you, see <a class="reference internal" href="../cli.html"><span class="doc">The corr command line</span></a>).</p>
+</section>
+<section id="reference">
+<h2>Reference<a class="headerlink" href="#reference" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="corr_vars.concepts.routing.load_routing">
+<span class="sig-prename descclassname"><span class="pre">corr_vars.concepts.routing.</span></span><span class="sig-name descname"><span class="pre">load_routing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/routing.html#load_routing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.routing.load_routing" title="Link to this definition">#</a></dt>
+<dd><p>Load and validate the packaged routing configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The global routing table, identical for every user of
+the package.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#corr_vars.concepts.routing.ConceptRouting" title="corr_vars.concepts.routing.ConceptRouting">ConceptRouting</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="corr_vars.concepts.routing.ConceptRouting">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">corr_vars.concepts.routing.</span></span><span class="sig-name descname"><span class="pre">ConceptRouting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">taxonomy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_sources</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpoints</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/routing.html#ConceptRouting"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.routing.ConceptRouting" title="Link to this definition">#</a></dt>
+<dd><p>Resolved contents of the packaged routing configuration.</p>
+<p>A source resolves to the first matching rule: pinned-local first, then the
+ordered endpoint list, then local as the fallback for anything unmatched.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">reprodicu</span></code> matches the wildcard endpoint and therefore routes to the
+Concepts API — <strong>but its definitions have not been imported there yet</strong>.
+Together with the hard-fail policy (a routed source never falls back to
+the bundled <code class="docutils literal notranslate"><span class="pre">vars.json</span></code>) this means every reprodicu variable resolves
+to nothing until that import lands, and a reprodicu-only variable raises
+<code class="xref py py-exc docutils literal notranslate"><span class="pre">ConceptNotFoundError</span></code>. This is a
+deliberate, approved staging decision — not a bug to debug.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>taxonomy</strong> (<em>str</em>) – Default taxonomy for unqualified variable references.</p></li>
+<li><p><strong>version</strong> (<em>str</em>) – Default version selector for references without <code class="docutils literal notranslate"><span class="pre">::</span></code>.</p></li>
+<li><p><strong>local_sources</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>]</em>) – Sources pinned to their bundled mapping.</p></li>
+<li><p><strong>endpoints</strong> (<em>tuple</em><em>[</em><em>Endpoint</em><em>, </em><em>...</em><em>]</em>) – Endpoint rules in file order.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.routing.ConceptRouting.resolve">
+<span class="sig-name descname"><span class="pre">resolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/routing.html#ConceptRouting.resolve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.routing.ConceptRouting.resolve" title="Link to this definition">#</a></dt>
+<dd><p>Route a single source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>source</strong> (<em>str</em>) – Source name, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;reprodicu&quot;</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ApiRoute</span></code> when an endpoint claims the source,
+<code class="xref py py-class docutils literal notranslate"><span class="pre">LocalRoute</span></code> when it is pinned or unmatched.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Route</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.routing.ConceptRouting.resolve_all">
+<span class="sig-name descname"><span class="pre">resolve_all</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sources</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/routing.html#ConceptRouting.resolve_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.routing.ConceptRouting.resolve_all" title="Link to this definition">#</a></dt>
+<dd><p>Route every source in <cite>sources</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sources</strong> (<em>Iterable</em><em>[</em><em>str</em><em>]</em>) – Source names to route.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mapping from source name to its route.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, Route]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.routing.ConceptRouting.with_overrides">
+<span class="sig-name descname"><span class="pre">with_overrides</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">taxonomy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/routing.html#ConceptRouting.with_overrides"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.routing.ConceptRouting.with_overrides" title="Link to this definition">#</a></dt>
+<dd><p>Return a copy with <code class="docutils literal notranslate"><span class="pre">Cohort</span></code> keyword arguments applied.</p>
+<p>This is the only supported way to deviate from the packaged file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>taxonomy</strong> (<em>str</em><em> | </em><em>None</em>) – Replacement default taxonomy.</p></li>
+<li><p><strong>version</strong> (<em>str</em><em> | </em><em>None</em>) – Replacement default version selector.</p></li>
+<li><p><strong>api_url</strong> (<em>str</em><em> | </em><em>None</em>) – Replacement base URL for <strong>every</strong> endpoint,
+for pointing a cohort at a staging or on-premise deployment.
+Pinned-local sources are unaffected.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new routing object; the receiver is unchanged.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#corr_vars.concepts.routing.ConceptRouting" title="corr_vars.concepts.routing.ConceptRouting">ConceptRouting</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="corr_vars.concepts.spec.parse_variable_spec">
+<span class="sig-prename descclassname"><span class="pre">corr_vars.concepts.spec.</span></span><span class="sig-name descname"><span class="pre">parse_variable_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reference</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_taxonomy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">VersionSelector(kind='latest',</span> <span class="pre">value=None)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/spec.html#parse_variable_spec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.spec.parse_variable_spec" title="Link to this definition">#</a></dt>
+<dd><p>Parse a <code class="docutils literal notranslate"><span class="pre">[taxonomy/]var_name[::version]</span></code> reference.</p>
+<p>Missing parts fall back to the cohort defaults, which themselves default to
+the values in the packaged routing configuration (<code class="docutils literal notranslate"><span class="pre">corr_v1</span></code> / <code class="docutils literal notranslate"><span class="pre">latest</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>reference</strong> (<em>str</em>) – The reference to parse, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;blood_sodium&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;corr_v1/blood_sodium&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;blood_sodium::v3&quot;</span></code>.</p></li>
+<li><p><strong>default_taxonomy</strong> (<em>str</em>) – Taxonomy used when the reference has no <code class="docutils literal notranslate"><span class="pre">/</span></code>.</p></li>
+<li><p><strong>default_version</strong> (<em>VersionSelector</em>) – Selector used when the reference has
+no <code class="docutils literal notranslate"><span class="pre">::</span></code> suffix. Defaults to <code class="xref py py-data docutils literal notranslate"><span class="pre">LATEST_SELECTOR</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The reference with every part filled in.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>VariableSpec</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the reference is empty, carries more than one <code class="docutils literal notranslate"><span class="pre">::</span></code> or
+    <code class="docutils literal notranslate"><span class="pre">/</span></code>, has an empty taxonomy or name, or has an unparsable version.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="corr_vars.concepts.spec.parse_version_selector">
+<span class="sig-prename descclassname"><span class="pre">corr_vars.concepts.spec.</span></span><span class="sig-name descname"><span class="pre">parse_version_selector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/spec.html#parse_version_selector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.spec.parse_version_selector" title="Link to this definition">#</a></dt>
+<dd><p>Parse the part of a reference that follows <code class="docutils literal notranslate"><span class="pre">::</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>str</em>) – One of <code class="docutils literal notranslate"><span class="pre">latest</span></code>, <code class="docutils literal notranslate"><span class="pre">vN</span></code>, <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>, or <code class="docutils literal notranslate"><span class="pre">draftNNNN</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The parsed selector.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>VersionSelector</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <cite>text</cite> is empty, uses an unknown form, carries a
+    non-positive number, or looks like a date but is not a real one.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.ConceptsApiClient">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">corr_vars.concepts.client.</span></span><span class="sig-name descname"><span class="pre">ConceptsApiClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_url</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">project</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_retries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transport</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#ConceptsApiClient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.ConceptsApiClient" title="Link to this definition">#</a></dt>
+<dd><p>Thin HTTP client for the Concepts API.</p>
+<p>One instance serves one endpoint for one project. Concept documents are
+memoised in-process under <code class="docutils literal notranslate"><span class="pre">(endpoint,</span> <span class="pre">taxonomy,</span> <span class="pre">name,</span> <span class="pre">selector)</span></code> because
+<code class="docutils literal notranslate"><span class="pre">requires</span></code> chains request the same concepts over and over — without the
+cache a single derived variable would re-fetch each dependency for every
+parent that declares it. One cache entry holds the whole list a name
+resolves to, so a grouped name costs a single request too.</p>
+<p>Every failure is fatal: a source routed to an endpoint is never satisfied
+from the bundled <code class="docutils literal notranslate"><span class="pre">vars.json</span></code>, so callers get a
+<code class="xref py py-exc docutils literal notranslate"><span class="pre">ConceptsApiError</span></code> rather than a
+cohort whose recorded version metadata does not describe its data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>base_url</strong> (<em>str</em>) – Endpoint base URL, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;https://concepts.example.edu/api&quot;</span></code>.</p></li>
+<li><p><strong>project</strong> (<em>str</em>) – Project name; the API requires it on every read.</p></li>
+<li><p><strong>api_key</strong> (<em>str</em><em> | </em><em>None</em>) – Bearer token. Falls back to the
+<code class="docutils literal notranslate"><span class="pre">CORR_CONCEPTS_API_KEY</span></code> environment variable, then to
+<code class="docutils literal notranslate"><span class="pre">~/.config/corr/.env</span></code> (see <code class="xref py py-mod docutils literal notranslate"><span class="pre">corr_vars.concepts.credentials</span></code>).</p></li>
+<li><p><strong>timeout</strong> (<em>httpx.Timeout</em><em> | </em><em>float</em><em> | </em><em>None</em>) – Per-request timeouts.</p></li>
+<li><p><strong>max_retries</strong> (<em>int</em>) – Attempts for transient failures (network errors and
+the retryable status codes in <code class="xref py py-data docutils literal notranslate"><span class="pre">RETRY_STATUS_CODES</span></code>).</p></li>
+<li><p><strong>backoff</strong> (<em>float</em>) – Base delay in seconds for exponential backoff.</p></li>
+<li><p><strong>transport</strong> (<em>httpx.BaseTransport</em><em> | </em><em>None</em>) – Injected transport, used by the
+test suite to serve responses without a live API.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ConceptsApiConfigurationError</strong> – If <cite>project</cite> is empty or no API key is
+    available.</p>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.ConceptsApiClient.http">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">http</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Client</span></span><a class="headerlink" href="#corr_vars.concepts.client.ConceptsApiClient.http" title="Link to this definition">#</a></dt>
+<dd><p>The lazily created underlying HTTP client.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A client carrying the bearer token and base URL.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>httpx.Client</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.ConceptsApiClient.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#ConceptsApiClient.close"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.ConceptsApiClient.close" title="Link to this definition">#</a></dt>
+<dd><p>Close the underlying HTTP client, if one was created.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.ConceptsApiClient.list_projects">
+<span class="sig-name descname"><span class="pre">list_projects</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#ConceptsApiClient.list_projects"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.ConceptsApiClient.list_projects" title="Link to this definition">#</a></dt>
+<dd><p>Fetch the projects this API key may read.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One row per project, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when
+the deployment does not serve the listing (404) or refuses it to
+this key (403). <code class="docutils literal notranslate"><span class="pre">None</span></code> means “cannot tell”, never “no projects”.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>list[dict[str, Any]] | None</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ConceptsApiError</strong> – If the key itself is rejected (401), or the
+    endpoint cannot be reached at all.</p></li>
+<li><p><strong>ConceptsLicenseError</strong> – If the refusal names the CORR license.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.ConceptsApiClient.verify_access">
+<span class="sig-name descname"><span class="pre">verify_access</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#ConceptsApiClient.verify_access"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.ConceptsApiClient.verify_access" title="Link to this definition">#</a></dt>
+<dd><p>Authenticate the key and check the project exists, before any read.</p>
+<p>One request. It answers the two questions a misconfigured cohort would
+otherwise ask far too late: is the key accepted, and does this project
+exist for it. Both are checked up front because the endpoint answers a
+read for an unknown project with the same 404 it uses for an unknown
+concept — which the resolver treats as “this source does not define the
+variable” and turns into an empty cohort.</p>
+<p>The result is remembered, so repeated calls across a cohort’s sources
+cost a single request.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ConceptsApiError</strong> – If the key is rejected or the endpoint cannot be
+    reached.</p></li>
+<li><p><strong>ProjectNotFoundError</strong> – If the endpoint has no project of this name.</p></li>
+<li><p><strong>ConceptsLicenseError</strong> – If the project exists but its CORR license
+    approval is missing or outdated.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.ConceptsApiClient.get_concepts">
+<span class="sig-name descname"><span class="pre">get_concepts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">taxonomy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#ConceptsApiClient.get_concepts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.ConceptsApiClient.get_concepts" title="Link to this definition">#</a></dt>
+<dd><p>Fetch every concept a name resolves to, serving repeats from the cache.</p>
+<p>A name normally resolves to exactly one concept. It resolves to several
+when the taxonomy files a group of them under one identifier, in which
+case every member is returned, ordered by concept id.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>taxonomy</strong> (<em>str</em>) – Taxonomy to resolve in.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Concept name.</p></li>
+<li><p><strong>version</strong> (<em>VersionSelector</em>) – Which version to request.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The parsed documents, one per resolved concept.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[<a class="reference internal" href="#corr_vars.concepts.client.Concept" title="corr_vars.concepts.client.Concept">Concept</a>]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ConceptNotFoundError</strong> – If the name resolves to nothing.</p></li>
+<li><p><strong>AmbiguousConceptError</strong> – If <cite>version</cite> pins a version and the name
+    resolves to several concepts.</p></li>
+<li><p><strong>ConceptsApiError</strong> – On any other API or transport failure, including a
+    body that is not the documented list.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.ConceptsApiClient.list_concept_names">
+<span class="sig-name descname"><span class="pre">list_concept_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">taxonomy</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#ConceptsApiClient.list_concept_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.ConceptsApiClient.list_concept_names" title="Link to this definition">#</a></dt>
+<dd><p>List the fully-qualified names of a taxonomy’s live concepts.</p>
+<p>Deprecated rows are dropped: they are still served so that an existing
+pin keeps resolving, but nothing new should be written against them.
+Names are returned fully qualified (<code class="docutils literal notranslate"><span class="pre">&quot;&lt;taxonomy&gt;/&lt;name&gt;&quot;</span></code>) because a
+bare name only addresses a concept once a taxonomy is known, and
+de-duplicated in order, since a taxonomy may file several concepts under
+one name.</p>
+<p>The listing is memoised in-process under
+<code class="docutils literal notranslate"><span class="pre">(endpoint,</span> <span class="pre">taxonomy,</span> <span class="pre">source)</span></code>, like the concept documents are.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>taxonomy</strong> (<em>str</em>) – Taxonomy to list.</p></li>
+<li><p><strong>source</strong> (<em>str</em><em> | </em><em>None</em>) – When given, keep only concepts that carry a
+definition for this source key.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The fully-qualified names, in the order the API served
+them.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ConceptNotFoundError</strong> – If the taxonomy is unknown to the endpoint.</p></li>
+<li><p><strong>ConceptsLicenseError</strong> – If the project may not read concepts.</p></li>
+<li><p><strong>ConceptsApiError</strong> – On any other API or transport failure, including a
+    body that is not the documented list.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.ConceptsApiClient.search">
+<span class="sig-name descname"><span class="pre">search</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">taxonomy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">page_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#ConceptsApiClient.search"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.ConceptsApiClient.search" title="Link to this definition">#</a></dt>
+<dd><p>Search concepts like the concept browser does (<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/concepts/table</span></code>).</p>
+<p>Matches identifiers and display names (separator-insensitive, with a
+small typo budget), the description and the clinical, implementation
+and caveat documentation, ranked by relevance. Not the <code class="docutils literal notranslate"><span class="pre">py</span></code> or
+<code class="docutils literal notranslate"><span class="pre">json</span></code> definitions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>query</strong> (<em>str</em>) – Search term, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;lactate&quot;</span></code>.</p></li>
+<li><p><strong>taxonomy</strong> (<em>str</em><em> | </em><em>None</em>) – Taxonomy to search, default the API’s.</p></li>
+<li><p><strong>status</strong> (<em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Keep only these <code class="docutils literal notranslate"><span class="pre">doc_status</span></code> values.</p></li>
+<li><p><strong>source</strong> (<em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Keep only concepts configured for these sources.</p></li>
+<li><p><strong>types</strong> (<em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Keep only concepts of these config types.</p></li>
+<li><p><strong>page_size</strong> (<em>int</em>) – Rows to return (the API allows up to 200).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The first page as served: <code class="docutils literal notranslate"><span class="pre">rows</span></code> (<code class="docutils literal notranslate"><span class="pre">name</span></code>,
+<code class="docutils literal notranslate"><span class="pre">types</span></code>, <code class="docutils literal notranslate"><span class="pre">sources</span></code>, <code class="docutils literal notranslate"><span class="pre">doc_status</span></code>, <code class="docutils literal notranslate"><span class="pre">doc_clinical_excerpt</span></code>,
+…), <code class="docutils literal notranslate"><span class="pre">total</span></code> and the <code class="docutils literal notranslate"><span class="pre">statuses</span></code> / <code class="docutils literal notranslate"><span class="pre">sources</span></code> / <code class="docutils literal notranslate"><span class="pre">types</span></code> facets.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, Any]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ConceptsApiError</strong> – On any API or transport failure, including a body
+    that is not the documented page.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.ConceptsApiClient.get_history">
+<span class="sig-name descname"><span class="pre">get_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">concept_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#ConceptsApiClient.get_history"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.ConceptsApiClient.get_history" title="Link to this definition">#</a></dt>
+<dd><p>Fetch the version history of one concept.</p>
+<p>Addressed by id rather than by name, since a name may point at several
+concepts and a history belongs to exactly one of them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>concept_id</strong> (<em>str</em><em> | </em><em>int</em>) – Upstream concept id.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The history entries as returned by the API.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[dict[str, Any]]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ConceptNotFoundError</strong> – If the concept does not exist.</p></li>
+<li><p><strong>ConceptsApiError</strong> – On any other API or transport failure.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.ConceptsApiClient.fetch_file">
+<span class="sig-name descname"><span class="pre">fetch_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">taxonomy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">concept_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#ConceptsApiClient.fetch_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.ConceptsApiClient.fetch_file" title="Link to this definition">#</a></dt>
+<dd><p>Download one file of a source config’s manifest.</p>
+<p>Downloads are addressed by file <strong>uuid</strong>, never by path: a file belongs
+to the source’s library and the config version pins one of its versions,
+so the path is a layout hint and nothing more.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">url</span></code> on the file record is used verbatim when present. The API
+pins it to the version that was actually served — reconstructing the URL
+from <cite>taxonomy</cite>, <cite>name</cite> and <cite>version</cite> would be both redundant and wrong,
+since a <code class="docutils literal notranslate"><span class="pre">date</span></code> selector re-resolved later can point at other bytes.
+Only <code class="docutils literal notranslate"><span class="pre">project</span></code> is merged in, since the API requires it on every read.
+A record without a <code class="docutils literal notranslate"><span class="pre">url</span></code> is fetched from the id route when
+<cite>concept_id</cite> is known, since a name may point at several concepts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>taxonomy</strong> (<em>str</em>) – Taxonomy to resolve in.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Concept name.</p></li>
+<li><p><strong>version</strong> (<em>VersionSelector</em>) – Version the file belongs to. Used only
+when the record carries no <code class="docutils literal notranslate"><span class="pre">url</span></code>.</p></li>
+<li><p><strong>file</strong> (<em>ConceptFile</em>) – The manifest entry from the concept document.</p></li>
+<li><p><strong>concept_id</strong> (<em>str</em><em> | </em><em>int</em><em> | </em><em>None</em>) – Id of the concept the file belongs
+to. Used only when the record carries no <code class="docutils literal notranslate"><span class="pre">url</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The raw file content.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ConceptNotFoundError</strong> – If the file does not exist.</p></li>
+<li><p><strong>ConceptsLicenseError</strong> – If the project may not read concepts.</p></li>
+<li><p><strong>ConceptsApiError</strong> – On any other API or transport failure, or if the
+    record carries neither a <code class="docutils literal notranslate"><span class="pre">url</span></code> nor a <code class="docutils literal notranslate"><span class="pre">uuid</span></code> to build one
+    from.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.Concept">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">corr_vars.concepts.client.</span></span><span class="sig-name descname"><span class="pre">Concept</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taxonomy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requested</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sources</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pointer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deprecated_at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">successor_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_clinical</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_implementation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_caveats</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc_status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notion_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#Concept"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.Concept" title="Link to this definition">#</a></dt>
+<dd><p>One element of the list served by <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/concept/{taxonomy}/{name}</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>str</em><em> | </em><em>int</em><em> | </em><em>None</em>) – Upstream concept id, which is the concept’s
+identity — a name may resolve to several of them.</p></li>
+<li><p><strong>taxonomy</strong> (<em>str</em>) – Taxonomy the concept lives in.</p></li>
+<li><p><strong>name</strong> (<em>str</em>) – Concept name.</p></li>
+<li><p><strong>version</strong> (<em>int</em><em> | </em><em>None</em>) – Version number of the served document.</p></li>
+<li><p><strong>requested</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – Echo of the selector the API resolved.</p></li>
+<li><p><strong>sources</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>SourceConcept</em><em>]</em>) – Per-source definitions.</p></li>
+<li><p><strong>pointer</strong> (<em>ConceptPointer</em><em> | </em><em>None</em>) – The taxonomy entry this element
+resolved through.</p></li>
+<li><p><strong>deprecated_at</strong> (<em>str</em><em> | </em><em>None</em>) – ISO timestamp the concept itself was
+deprecated, or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>successor_id</strong> (<em>str</em><em> | </em><em>int</em><em> | </em><em>None</em>) – Concept that replaces a deprecated one,
+already resolved to the final successor.</p></li>
+<li><p><strong>doc_clinical</strong> (<em>str</em><em> | </em><em>None</em>) – Clinical documentation.</p></li>
+<li><p><strong>doc_implementation</strong> (<em>str</em><em> | </em><em>None</em>) – Implementation notes.</p></li>
+<li><p><strong>doc_caveats</strong> (<em>str</em><em> | </em><em>None</em>) – Known caveats.</p></li>
+<li><p><strong>doc_status</strong> (<em>str</em><em> | </em><em>None</em>) – Documentation status.</p></li>
+<li><p><strong>notion_url</strong> (<em>str</em><em> | </em><em>None</em>) – Link to the upstream Notion page.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.Concept.deprecated">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">deprecated</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#corr_vars.concepts.client.Concept.deprecated" title="Link to this definition">#</a></dt>
+<dd><p>Report whether the concept itself has been deprecated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when the concept carries a <code class="docutils literal notranslate"><span class="pre">deprecated_at</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.client.Concept.from_payload">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_payload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/client.html#Concept.from_payload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.client.Concept.from_payload" title="Link to this definition">#</a></dt>
+<dd><p>Build a concept from one element of a decoded API response body.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>payload</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – The decoded JSON object.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The parsed document.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#corr_vars.concepts.client.Concept" title="corr_vars.concepts.client.Concept">Concept</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="corr_vars.concepts.resolver.ConceptResolver">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">corr_vars.concepts.resolver.</span></span><span class="sig-name descname"><span class="pre">ConceptResolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">project</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taxonomy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">date</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">routing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_factory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/resolver.html#ConceptResolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.resolver.ConceptResolver" title="Link to this definition">#</a></dt>
+<dd><p>Routes per-source variable definitions to an endpoint or the local mapping.</p>
+<p>One resolver belongs to one cohort. It owns the routing table, the cohort’s
+spec defaults, and one <a class="reference internal" href="#corr_vars.concepts.client.ConceptsApiClient" title="corr_vars.concepts.client.ConceptsApiClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConceptsApiClient</span></code></a>
+per endpoint. The clients memoise concept documents, so a <code class="docutils literal notranslate"><span class="pre">requires</span></code> chain
+that walks the same dependency from several parents costs one request.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">reprodicu</span></code> routes to the Concepts API, but its definitions have not
+been imported there yet. Since a routed source never falls back to the
+bundled <code class="docutils literal notranslate"><span class="pre">vars.json</span></code>, every reprodicu concept resolves to nothing until
+that import lands. This is a deliberate staging decision.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>project</strong> (<em>str</em>) – Project name, required by the API on every read.</p></li>
+<li><p><strong>api_key</strong> (<em>str</em><em> | </em><em>None</em>) – Bearer token; falls back to <code class="docutils literal notranslate"><span class="pre">CORR_CONCEPTS_API_KEY</span></code>.</p></li>
+<li><p><strong>taxonomy</strong> (<em>str</em><em> | </em><em>None</em>) – Overrides the packaged default taxonomy.</p></li>
+<li><p><strong>version</strong> (<em>str</em><em> | </em><em>None</em>) – Overrides the packaged default version selector.</p></li>
+<li><p><strong>date</strong> (<em>str</em><em> | </em><em>datetime.date</em><em> | </em><em>None</em>) – Global as-of date. Mutually exclusive
+with an explicit non-<code class="docutils literal notranslate"><span class="pre">latest</span></code> <cite>version</cite>.</p></li>
+<li><p><strong>api_url</strong> (<em>str</em><em> | </em><em>None</em>) – Overrides the endpoint URL from the routing file.</p></li>
+<li><p><strong>routing</strong> (<a class="reference internal" href="#corr_vars.concepts.routing.ConceptRouting" title="corr_vars.concepts.routing.ConceptRouting"><em>ConceptRouting</em></a><em> | </em><em>None</em>) – Injected routing table; loaded from the
+packaged <code class="docutils literal notranslate"><span class="pre">routing.toml</span></code> when <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>client_factory</strong> (<em>Any</em>) – Callable <code class="docutils literal notranslate"><span class="pre">(url)</span> <span class="pre">-&gt;</span> <span class="pre">ConceptsApiClient</span></code>, injected by
+the test suite to avoid a live API.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If both <cite>version</cite> and <cite>date</cite> select a version.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.resolver.ConceptResolver.route">
+<span class="sig-name descname"><span class="pre">route</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/resolver.html#ConceptResolver.route"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.resolver.ConceptResolver.route" title="Link to this definition">#</a></dt>
+<dd><p>Route a single source.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>source</strong> (<em>str</em>) – Source name.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The resolved route.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Route</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.resolver.ConceptResolver.is_remote">
+<span class="sig-name descname"><span class="pre">is_remote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/resolver.html#ConceptResolver.is_remote"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.resolver.ConceptResolver.is_remote" title="Link to this definition">#</a></dt>
+<dd><p>Report whether <cite>source</cite> is served by a Concepts API endpoint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>source</strong> (<em>str</em>) – Source name.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> for API-routed sources.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.resolver.ConceptResolver.client_for">
+<span class="sig-name descname"><span class="pre">client_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">route</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/resolver.html#ConceptResolver.client_for"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.resolver.ConceptResolver.client_for" title="Link to this definition">#</a></dt>
+<dd><p>Return the (cached) client for an endpoint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>route</strong> (<em>ApiRoute</em>) – The endpoint to talk to.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A client bound to the endpoint and project.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#corr_vars.concepts.client.ConceptsApiClient" title="corr_vars.concepts.client.ConceptsApiClient">ConceptsApiClient</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ConceptsApiConfigurationError</strong> – If no project or API key is available.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.resolver.ConceptResolver.verify_credentials">
+<span class="sig-name descname"><span class="pre">verify_credentials</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sources</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/resolver.html#ConceptResolver.verify_credentials"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.resolver.ConceptResolver.verify_credentials" title="Link to this definition">#</a></dt>
+<dd><p>Check that every API-routed source in <cite>sources</cite> has usable credentials.</p>
+<p>Building the client validates the project name and resolves the API key
+— including the <code class="docutils literal notranslate"><span class="pre">CORR_CONCEPTS_API_KEY</span></code> fallback — without issuing a
+request. Calling this while the cohort is being created turns a
+misconfiguration into an immediate, actionable error instead of one that
+surfaces on the first variable: after the (slow) initial data load, and
+after <code class="docutils literal notranslate"><span class="pre">load_default_vars</span></code> has swallowed the same error once per
+variable.</p>
+<p>Only the presence of the credentials is checked. Whether the endpoint
+accepts them is not, since that would need a request per cohort.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sources</strong> (<em>Iterable</em><em>[</em><em>str</em><em>]</em>) – Source names configured on the cohort.
+Sources routed local are ignored, so a
+cohort built only from those needs neither a project nor a key.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ConceptsApiConfigurationError</strong> – If a source served by an endpoint has
+    no project name, or no API key is available.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.resolver.ConceptResolver.authenticate">
+<span class="sig-name descname"><span class="pre">authenticate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sources</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/resolver.html#ConceptResolver.authenticate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.resolver.ConceptResolver.authenticate" title="Link to this definition">#</a></dt>
+<dd><p>Verify credentials, then prove them against every endpoint in use.</p>
+<p>Runs <a class="reference internal" href="#corr_vars.concepts.resolver.ConceptResolver.verify_credentials" title="corr_vars.concepts.resolver.ConceptResolver.verify_credentials"><code class="xref py py-meth docutils literal notranslate"><span class="pre">verify_credentials()</span></code></a> first, so a missing project or key is
+reported without a request, and then asks each endpoint that actually
+serves one of <cite>sources</cite> to confirm the key is accepted and the project
+exists. One request per endpoint, and only for endpoints in use — a
+cohort built solely from locally routed sources still touches no
+network.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>sources</strong> (<em>Iterable</em><em>[</em><em>str</em><em>]</em>) – Source names configured on the cohort.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>ConceptsApiConfigurationError</strong> – If a source served by an endpoint has
+    no project name, or no API key is available.</p></li>
+<li><p><strong>ProjectNotFoundError</strong> – If an endpoint has no project of this name.</p></li>
+<li><p><strong>ConceptsLicenseError</strong> – If the project’s CORR license approval is
+    missing or outdated.</p></li>
+<li><p><strong>ConceptsApiError</strong> – If an endpoint rejects the key or cannot be
+    reached.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.resolver.ConceptResolver.parse">
+<span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reference</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/resolver.html#ConceptResolver.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.resolver.ConceptResolver.parse" title="Link to this definition">#</a></dt>
+<dd><p>Parse a variable reference against this cohort’s defaults.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>reference</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">[taxonomy/]var_name[::version]</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The fully resolved reference.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>VariableSpec</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the reference is malformed.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.resolver.ConceptResolver.default_spec">
+<span class="sig-name descname"><span class="pre">default_spec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">var_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/resolver.html#ConceptResolver.default_spec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.resolver.ConceptResolver.default_spec" title="Link to this definition">#</a></dt>
+<dd><p>Build the spec a bare variable name resolves to.</p>
+<p>Used for <code class="docutils literal notranslate"><span class="pre">requires</span></code> dependencies, which always resolve at the cohort
+default rather than inheriting a pinned parent version.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>var_name</strong> (<em>str</em>) – Bare concept name.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The reference with cohort defaults filled in.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>VariableSpec</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.resolver.ConceptResolver.fetch_configs">
+<span class="sig-name descname"><span class="pre">fetch_configs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spec</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sources</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/resolver.html#ConceptResolver.fetch_configs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.resolver.ConceptResolver.fetch_configs" title="Link to this definition">#</a></dt>
+<dd><p>Fetch the definition of <cite>spec</cite> for every API-routed source in <cite>sources</cite>.</p>
+<p>The API serves one document per concept covering every source, so the
+sources sharing an endpoint cost a single request.</p>
+<p>A name resolving to several concepts is a group, and each member is
+expanded into its own contributor for every source it defines — the same
+shape an extra data source takes, so the frames concatenate downstream
+under identical column names. Members are keyed by
+<code class="xref py py-func docutils literal notranslate"><span class="pre">contributor_key()</span></code>, and each member’s
+<code class="docutils literal notranslate"><span class="pre">py</span></code> snippet is compiled on its own.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spec</strong> (<em>VariableSpec</em>) – The resolved variable reference.</p></li>
+<li><p><strong>sources</strong> (<em>Iterable</em><em>[</em><em>str</em><em>]</em>) – Sources to fetch; locally routed ones are
+ignored.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Per-contributor configuration and
+provenance. A source the concept does not define is absent, exactly
+as a source whose <code class="docutils literal notranslate"><span class="pre">vars.json</span></code> lacks the entry would be — but a
+concept the endpoint does not publish at all is logged at warning
+level, since that silently narrows a multi-source variable.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, FetchedConfig]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>AmbiguousConceptError</strong> – If <cite>spec</cite> pins a version and the name is a
+    group. <code class="docutils literal notranslate"><span class="pre">latest</span></code> and <code class="docutils literal notranslate"><span class="pre">::date</span></code> expand instead.</p></li>
+<li><p><strong>ConceptsApiError</strong> – On any transport, auth, or server failure. A
+    routed source is never satisfied from the bundled <code class="docutils literal notranslate"><span class="pre">vars.json</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="corr_vars.concepts.resolver.ConceptResolver.settings">
+<span class="sig-name descname"><span class="pre">settings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/resolver.html#ConceptResolver.settings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.resolver.ConceptResolver.settings" title="Link to this definition">#</a></dt>
+<dd><p>Return the JSON-serialisable settings needed to rebuild the resolver.</p>
+<p>The API key is deliberately excluded so it never reaches a saved cohort.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Project, taxonomy, and the default version selector.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict[str, Any]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="corr_vars.concepts.standards.check_source">
+<span class="sig-prename descclassname"><span class="pre">corr_vars.concepts.standards.</span></span><span class="sig-name descname"><span class="pre">check_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/standards.html#check_source"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.standards.check_source" title="Link to this definition">#</a></dt>
+<dd><p>Run every source-scoped standard against <cite>source</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source</strong> (<em>str</em>) – Source key, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;reprodicu&quot;</span></code>.</p></li>
+<li><p><strong>only</strong> (<em>Iterable</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – Restrict to these standard names.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>All findings, errors first, then sorted for stable output.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[Finding]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="corr_vars.concepts.standards.format_findings">
+<span class="sig-prename descclassname"><span class="pre">corr_vars.concepts.standards.</span></span><span class="sig-name descname"><span class="pre">format_findings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">findings</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/corr_vars/concepts/standards.html#format_findings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#corr_vars.concepts.standards.format_findings" title="Link to this definition">#</a></dt>
+<dd><p>Render findings as one line each, for a test failure or a CLI.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>findings</strong> (<em>Sequence</em><em>[</em><em>Finding</em><em>]</em>) – What to render.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One line per finding, or a short note when there are none.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="codebook.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Codebook</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sources.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Data Sources</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#routing">Routing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-a-version">Selecting a version</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference">Reference</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.routing.load_routing"><code class="docutils literal notranslate"><span class="pre">load_routing()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.routing.ConceptRouting"><code class="docutils literal notranslate"><span class="pre">ConceptRouting</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.routing.ConceptRouting.resolve"><code class="docutils literal notranslate"><span class="pre">ConceptRouting.resolve()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.routing.ConceptRouting.resolve_all"><code class="docutils literal notranslate"><span class="pre">ConceptRouting.resolve_all()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.routing.ConceptRouting.with_overrides"><code class="docutils literal notranslate"><span class="pre">ConceptRouting.with_overrides()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.spec.parse_variable_spec"><code class="docutils literal notranslate"><span class="pre">parse_variable_spec()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.spec.parse_version_selector"><code class="docutils literal notranslate"><span class="pre">parse_version_selector()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.http"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.http</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.close"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.close()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.list_projects"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.list_projects()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.verify_access"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.verify_access()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.get_concepts"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.get_concepts()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.list_concept_names"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.list_concept_names()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.search"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.search()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.get_history"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.get_history()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.ConceptsApiClient.fetch_file"><code class="docutils literal notranslate"><span class="pre">ConceptsApiClient.fetch_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.Concept"><code class="docutils literal notranslate"><span class="pre">Concept</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.Concept.deprecated"><code class="docutils literal notranslate"><span class="pre">Concept.deprecated</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.client.Concept.from_payload"><code class="docutils literal notranslate"><span class="pre">Concept.from_payload()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver"><code class="docutils literal notranslate"><span class="pre">ConceptResolver</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.route"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.route()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.is_remote"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.is_remote()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.client_for"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.client_for()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.verify_credentials"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.verify_credentials()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.authenticate"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.authenticate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.parse"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.parse()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.default_spec"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.default_spec()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.fetch_configs"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.fetch_configs()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.resolver.ConceptResolver.settings"><code class="docutils literal notranslate"><span class="pre">ConceptResolver.settings()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.standards.check_source"><code class="docutils literal notranslate"><span class="pre">check_source()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#corr_vars.concepts.standards.format_findings"><code class="docutils literal notranslate"><span class="pre">format_findings()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Moritz Thiele, Pedram Ramezani, and Dario von Wedel
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Moritz Thiele, Pedram Ramezani, and Dario von Wedel.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
