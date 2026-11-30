@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib
 import re
+import subprocess
 import sys
 
 import pytest
@@ -12,12 +13,16 @@ from corr_vars.cli.scaffold import SKILL_DIR, init_study, install_skill, package
 from corr_vars.cli.study import (
     StudyError,
     find_study,
+    parse_deletions,
     pull_argv,
     push_argv,
     require_study,
 )
 
 from typing import TYPE_CHECKING
+
+# The package exports the `main` function under the module's name.
+CLI = importlib.import_module("corr_vars.cli.main")
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -67,6 +72,14 @@ class TestTransferArgv:
         assert "--exclude=.env" in argv
         assert argv[-2:] == [f"{study.root}/", "data-server:~/studies/s/"]
 
+    def test_push_without_delete(self, tmp_path: Path) -> None:
+        study = require_study(write_study(tmp_path / "s"))
+        assert "--delete" not in push_argv(study, delete=False)
+
+    def test_parse_deletions(self) -> None:
+        itemized = "*deleting   exploration/nb.ipynb\n<f+++++++++ config.py\n*deleting   old.py\n"
+        assert parse_deletions(itemized) == ["exploration/nb.ipynb", "old.py"]
+
     def test_pull_fetches_output_agg_only(self, tmp_path: Path) -> None:
         study = require_study(write_study(tmp_path / "s"))
         argv = pull_argv(study, dry_run=True)
@@ -91,6 +104,65 @@ class TestTransferArgv:
         (root / "corr.toml").write_text('[study]\nproject = "demo"\n')
         with pytest.raises(StudyError, match="No server configured"):
             push_argv(require_study(root))
+
+
+class TestPushConfirmation:
+    """`corr push` deletes server-only files only when confirmed."""
+
+    @pytest.fixture
+    def runs(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[list[str]]:
+        monkeypatch.chdir(write_study(tmp_path / "s"))
+        calls: list[list[str]] = []
+
+        def fake_run(argv: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+            calls.append(argv)
+            out = "*deleting   exploration/nb.ipynb\n" if "--dry-run" in argv else ""
+            return subprocess.CompletedProcess(argv, 0, stdout=out)
+
+        monkeypatch.setattr(CLI.subprocess, "run", fake_run)
+        monkeypatch.setattr(CLI.shutil, "which", lambda _: "/usr/bin/rsync")
+        return calls
+
+    @pytest.mark.parametrize(
+        ("tty", "answer", "flags", "deletes"),
+        [
+            (True, "y", [], True),
+            (True, "n", [], False),
+            (False, "", [], False),
+            (False, "", ["--yes"], True),
+        ],
+    )
+    def test_confirmation(
+        self,
+        runs: list[list[str]],
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
+        tty: bool,
+        answer: str,
+        flags: list[str],
+        deletes: bool,
+    ) -> None:
+        monkeypatch.setattr(sys.stdin, "isatty", lambda: tty)
+        monkeypatch.setattr("builtins.input", lambda _: answer)
+        assert main(["push", *flags]) == 0
+        assert "exploration/nb.ipynb" in capsys.readouterr().out
+        final = runs[-1]
+        assert "--dry-run" not in final
+        assert ("--delete" in final) is deletes
+
+    def test_nothing_to_delete_does_not_ask(
+        self, runs: list[list[str]], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        def no_deletions(
+            argv: list[str], **_: object
+        ) -> subprocess.CompletedProcess[str]:
+            runs.append(argv)
+            return subprocess.CompletedProcess(argv, 0, stdout="<f+++ a.py\n")
+
+        monkeypatch.setattr(CLI.subprocess, "run", no_deletions)
+        monkeypatch.setattr("builtins.input", lambda _: pytest.fail("asked"))
+        assert main(["push"]) == 0
+        assert "--delete" not in runs[-1]
 
 
 class TestInstallSkill:

@@ -22,6 +22,7 @@ from corr_vars.cli.study import (
     CONFIG_FILE,
     StudyError,
     find_study,
+    parse_deletions,
     pull_argv,
     push_argv,
     require_study,
@@ -42,6 +43,9 @@ from typing import Any, Final
 DEFAULT_SOURCE: Final[str] = "charite_demo"
 """Source whose Concepts API endpoint is used outside a study, and the source of
 a new study, when ``--source`` is not given."""
+
+MAX_LISTED_DELETIONS: Final[int] = 30
+"""How many to-be-deleted server files ``corr push`` lists before summarising."""
 
 PROJECT_ENV_VAR: Final[str] = "CORR_CONCEPTS_PROJECT"
 """Fallback for ``--project`` outside a study."""
@@ -274,9 +278,35 @@ def _rsync(argv: list[str]) -> None:
     subprocess.run(argv, check=True)
 
 
+def _confirm_deletions(deletions: list[str], *, assume_yes: bool) -> bool:
+    shown = deletions[:MAX_LISTED_DELETIONS]
+    _out(f"This push would delete {len(deletions)} file(s) on the server:")
+    for path in shown:
+        _out(f"  {path}")
+    if len(deletions) > len(shown):
+        _out(f"  … and {len(deletions) - len(shown)} more")
+    if assume_yes:
+        return True
+    if not _interactive():
+        _out("Not deleting them (no terminal to confirm; pass --yes to delete).")
+        return False
+    answer = input("Enter y to delete them, n to push without deleting: ")
+    return answer.strip().lower() in ("y", "yes")
+
+
 def cmd_push(args: argparse.Namespace) -> None:
-    """Mirror the study's code to the server."""
-    _rsync(push_argv(require_study(), dry_run=args.dry_run))
+    """Copy the study's code to the server, deleting stale files only on confirmation."""
+    study = require_study()
+    if args.dry_run:
+        _rsync(push_argv(study, dry_run=True))
+        return
+    plan = push_argv(study, dry_run=True)
+    if shutil.which(plan[0]) is None:
+        raise StudyError("rsync not found. On Windows, run corr inside WSL.")
+    itemized = subprocess.run(plan, check=True, capture_output=True, text=True).stdout
+    deletions = parse_deletions(itemized)
+    delete = bool(deletions) and _confirm_deletions(deletions, assume_yes=args.yes)
+    _rsync(push_argv(study, delete=delete))
 
 
 def cmd_pull(args: argparse.Namespace) -> None:
@@ -365,6 +395,13 @@ def build_parser() -> argparse.ArgumentParser:
     ):
         p = sub.add_parser(name, help=text)
         p.add_argument("--dry-run", action="store_true")
+        if name == "push":
+            p.add_argument(
+                "-y",
+                "--yes",
+                action="store_true",
+                help="delete server files missing locally without asking",
+            )
         p.set_defaults(func=func)
     return parser
 

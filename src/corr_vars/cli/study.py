@@ -126,12 +126,14 @@ def _guard_not_on_server(study: Study, path: str) -> None:
         )
 
 
-def push_argv(study: Study, *, dry_run: bool = False) -> list[str]:
-    """Build the rsync command mirroring the study's code to the server.
+def push_argv(study: Study, *, dry_run: bool = False, delete: bool = True) -> list[str]:
+    """Build the rsync command copying the study's code to the server.
 
     Args:
         study (Study): The study.
         dry_run (bool): Only list what would change.
+        delete (bool): Also delete server files that no longer exist locally
+            (outside the excluded paths).
 
     Returns:
         list[str]: The command.
@@ -141,11 +143,28 @@ def push_argv(study: Study, *, dry_run: bool = False) -> list[str]:
     """
     host, path = study.server()
     _guard_not_on_server(study, path)
-    argv = ["rsync", "-az", "--delete"]
+    argv = ["rsync", "-az", *(["--delete"] if delete else [])]
     argv += [f"--exclude={pattern}" for pattern in PUSH_EXCLUDES]
     if dry_run:
         argv += ["--dry-run", "--itemize-changes"]
     return [*argv, f"{study.root}/", f"{host}:{path}/"]
+
+
+def parse_deletions(itemized: str) -> list[str]:
+    """Pick the deleted paths out of ``rsync --itemize-changes`` output.
+
+    Args:
+        itemized (str): The output of a ``--dry-run --itemize-changes`` run.
+
+    Returns:
+        list[str]: Paths rsync would delete, relative to the remote root.
+    """
+    prefix = "*deleting"
+    return [
+        line.removeprefix(prefix).strip()
+        for line in itemized.splitlines()
+        if line.startswith(prefix)
+    ]
 
 
 def pull_argv(study: Study, *, dry_run: bool = False) -> list[str]:

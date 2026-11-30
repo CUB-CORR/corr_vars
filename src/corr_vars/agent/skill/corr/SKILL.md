@@ -66,7 +66,7 @@ follow the existing layout of the study.
 | `corr concepts search <term>` | search names, description and docs, like the browser |
 | `corr concepts show <name>` | docs, caveats, per-source `json` and `py` |
 | `corr codebook <file.corr3> [-o output_agg]` | privacy-safe codebook |
-| `corr push` / `corr pull` (`--dry-run`) | code to the server / `output_agg/` back |
+| `corr push` / `corr pull` (`--dry-run`) | code to the server / `output_agg/` back; push asks before deleting server-only files; without a terminal it keeps them, `--yes` deletes them |
 | `corr login` | store the API key in `~/.config/corr/.env` |
 | `corr skill install [dir]` | refresh this skill after a corr-vars upgrade |
 
