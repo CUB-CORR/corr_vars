@@ -73,6 +73,11 @@ class Study:
         """The data source of ``[study].source``; it picks the Concepts API."""
         return self.config.get("study", {}).get("source")
 
+    @property
+    def api_key(self) -> str | None:
+        """The ``[study].api_key`` (only demo studies set it)."""
+        return self.config.get("study", {}).get("api_key")
+
     def server(self) -> tuple[str, str]:
         """Return ``(host, path)`` of ``[server]``.
 

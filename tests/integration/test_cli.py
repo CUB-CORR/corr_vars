@@ -287,6 +287,19 @@ class TestMain:
         assert main(argv) == 1
         assert not (tmp_path / "s").exists()
 
+    def test_init_demo_needs_no_key(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.delenv("CORR_CONCEPTS_API_KEY", raising=False)
+        monkeypatch.setattr(sys.stdin, "isatty", lambda: False)
+        root = tmp_path / "s"
+        assert main(["init", str(root), "--demo", "--no-git"]) == 0
+        study = require_study(root)
+        assert (study.project, study.source) == ("demo", "charite_demo")
+        assert study.api_key == "cak_demo_0d2b53ac"
+        assert '"charite_demo": {}' in (root / "config.py").read_text()
+        assert "corr-vars[charite-demo]>=2.2" in (root / "pyproject.toml").read_text()
+
     def test_push_outside_a_study(
         self,
         tmp_path: Path,

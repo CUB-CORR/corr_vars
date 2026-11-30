@@ -36,6 +36,15 @@ EMPTY_DIRS: Final[tuple[str, ...]] = (
 UNTRACKED_DIRS: Final[tuple[str, ...]] = ("output",)
 """Created empty but ignored by git: patient-level output stays on the server."""
 
+DEMO_SOURCE: Final[str] = "charite_demo"
+"""Public synthetic source of ``corr init --demo``; needs no server access."""
+
+DEMO_PROJECT: Final[str] = "demo"
+"""Project on the demo Concepts API."""
+
+DEMO_API_KEY: Final[str] = "cak_demo_0d2b53ac"
+"""Public read-only key of the demo Concepts API; safe to commit."""
+
 
 def server_block(host: str | None, remote_path: str) -> str:
     """Render the ``[server]`` table of ``corr.toml``.
@@ -131,6 +140,7 @@ def init_study(
     source: str,
     host: str | None,
     remote_path: str,
+    demo: bool = False,
 ) -> list[str]:
     """Scaffold a study in `directory` from the packaged template.
 
@@ -141,6 +151,8 @@ def init_study(
         host (str | None): Server for ``corr push`` / ``corr pull``; ``None``
             writes no ``[server]`` table.
         remote_path (str): Study root on the server.
+        demo (bool): Use the public charite_demo source and the demo API key
+            (`project` should then be :data:`DEMO_PROJECT`).
 
     Returns:
         list[str]: The top-level entries created.
@@ -152,6 +164,8 @@ def init_study(
         raise FileExistsError(f"{directory} exists and is not empty.")
     directory.mkdir(parents=True, exist_ok=True)
 
+    if demo:
+        source = DEMO_SOURCE
     values = {
         "study_name": package_name(directory),
         "project": project,
@@ -159,6 +173,9 @@ def init_study(
         "sources": f'{{"{source}": {{}}}}',
         # charite_demo's comorbidity scores need the optional extra.
         "extras": "[charite-demo]" if source == "charite_demo" else "",
+        "api_key_line": (
+            f'api_key = "{DEMO_API_KEY}"          # public demo key\n' if demo else ""
+        ),
         "server_block": server_block(host, remote_path),
     }
     _render(_agent_files() / "template", directory, values)

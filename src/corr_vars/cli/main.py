@@ -16,7 +16,13 @@ import sys
 from pathlib import Path
 
 from corr_vars import Cohort, __version__
-from corr_vars.cli.scaffold import SKILL_DIR, init_study, install_skill, package_name
+from corr_vars.cli.scaffold import (
+    DEMO_PROJECT,
+    SKILL_DIR,
+    init_study,
+    install_skill,
+    package_name,
+)
 from corr_vars.cli.study import (
     AGG_DIR,
     CONFIG_FILE,
@@ -92,7 +98,12 @@ def _project(args: argparse.Namespace) -> str:
 
 
 def _client(args: argparse.Namespace) -> ConceptsApiClient:
-    return ConceptsApiClient(_endpoint(args), project=_project(args))
+    study = find_study()
+    return ConceptsApiClient(
+        _endpoint(args),
+        project=_project(args),
+        api_key=study.api_key if study else None,
+    )
 
 
 # -- login -------------------------------------------------------------------
@@ -173,9 +184,9 @@ def cmd_init(args: argparse.Namespace) -> None:
     directory = Path(args.directory)
     if directory.exists() and any(directory.iterdir()):
         raise StudyError(f"{directory} exists and is not empty.")
-    if not args.host:
+    if not args.host and not args.demo:
         raise StudyError("Pass --host: the server that holds the data (push/pull).")
-    project = _init_project(args)
+    project = DEMO_PROJECT if args.demo else _init_project(args)
     remote_path = args.remote_path or f"~/studies/{package_name(directory)}"
     init_study(
         directory,
@@ -183,12 +194,12 @@ def cmd_init(args: argparse.Namespace) -> None:
         source=args.source or DEFAULT_SOURCE,
         host=args.host,
         remote_path=remote_path,
+        demo=args.demo,
     )
     if not args.no_git and shutil.which("git"):
         subprocess.run(["git", "init", "-q", str(directory)], check=True)
-    _out(
-        f"Created {directory} (project {project!r}, server {args.host}:{remote_path})."
-    )
+    where = f"server {args.host}:{remote_path}" if args.host else "no server"
+    _out(f"Created {directory} (project {project!r}, {where}).")
     _out(
         "Next: cd into it, `uv sync`, `uv run pre-commit install`, then ask your agent."
     )
@@ -338,10 +349,16 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("init", help="scaffold a new study")
     p.add_argument("directory")
     p.add_argument(
-        "--host", help="server for push/pull: anything ssh accepts (required)"
+        "--host",
+        help="server for push/pull: anything ssh accepts (required without --demo)",
     )
     p.add_argument("--remote-path", help="study root on the server")
     p.add_argument("--no-git", action="store_true", help="skip git init")
+    p.add_argument(
+        "--demo",
+        action="store_true",
+        help="public charite_demo data and demo Concepts API, no key needed",
+    )
     _api_options(p)
     p.set_defaults(func=cmd_init)
 

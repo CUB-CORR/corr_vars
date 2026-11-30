@@ -18,6 +18,7 @@ with (ROOT / "corr.toml").open("rb") as _f:
 
 # --- Paths ------------------------------------------------------------------
 PROJECT: str = _CORR["study"]["project"]  # Concepts API project
+API_KEY: str | None = _CORR["study"].get("api_key")  # None: ~/.config/corr/.env
 OUTPUT_DIR = ROOT / "output"  # patient-level; stays on the server
 OUTPUT_AGG_DIR = ROOT / "output_agg"  # aggregated; `corr pull` fetches it
 COHORT_FILE = OUTPUT_DIR / "cohort.corr3"
